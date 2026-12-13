@@ -11,8 +11,8 @@ public enum VelocityMode: String, Codable, CaseIterable, Sendable {
     case fixed
 }
 
-public enum PlayMode: String, Codable, Sendable {
-    case keys, pads
+public enum PlayMode: String, Codable, Sendable, CaseIterable {
+    case soundpad, pads, keys
 }
 
 /// Kalıcı ayarlar. Yeni alan eklenirse eski kayıtlar varsayılan değerle açılır.
@@ -42,7 +42,10 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var repeatOn = false
     public var repeatBpm = 120
     public var repeatDivision = 4      // vuruş başına tekrar: 1=1/4, 2=1/8, 3=1/8T, 4=1/16, 6=1/16T, 8=1/32
-    public var mode: PlayMode = .keys
+    public var mode: PlayMode = .soundpad
+    public var kitID = "boombap"
+    public var tempo: Double = 90
+    public var metronome = false
 
     public init() {}
 
@@ -57,6 +60,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
         get(.drumsOnChannel10, &drumsOnChannel10); get(.localSound, &localSound); get(.midiIn, &midiIn)
         get(.pads, &pads); get(.padStyle, &padStyle); get(.padLayout, &padLayout); get(.padBank, &padBank)
         get(.repeatOn, &repeatOn); get(.repeatBpm, &repeatBpm); get(.repeatDivision, &repeatDivision); get(.mode, &mode)
+        get(.kitID, &kitID); get(.tempo, &tempo); get(.metronome, &metronome)
+        tempo = min(max(tempo, 40), 240)
         if pads.count != PadBank.total {
             let def = PadBank.defaults()
             pads = Array((pads + def.dropFirst(pads.count)).prefix(PadBank.total))

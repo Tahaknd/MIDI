@@ -75,6 +75,38 @@ final class AudioController {
         }
     }
 
+    // MARK: Performans kaydı (çıkan sesin tamamı → .m4a)
+
+    private var captureFile: AVAudioFile?
+    private let captureLock = NSLock()
+
+    /// Uygulamanın çaldığı her şeyi (loop'lar, padler, klavye) dosyaya yazar.
+    func startCapture(to url: URL) throws {
+        stopCapture()
+        start()
+        let mixer = engine.mainMixerNode
+        let format = mixer.outputFormat(forBus: 0)
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: format.sampleRate,
+            AVNumberOfChannelsKey: 2,
+            AVEncoderBitRateKey: 256_000,
+        ]
+        let file = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+        captureLock.lock(); captureFile = file; captureLock.unlock()
+        mixer.installTap(onBus: 0, bufferSize: 4096, format: format) { [weak self] buffer, _ in
+            guard let self else { return }
+            self.captureLock.lock()
+            defer { self.captureLock.unlock() }
+            try? self.captureFile?.write(from: buffer)
+        }
+    }
+
+    func stopCapture() {
+        engine.mainMixerNode.removeTap(onBus: 0)
+        captureLock.lock(); captureFile = nil; captureLock.unlock()
+    }
+
     /// Mikrofon kaydı için oturumu değiştir (kayıt bitince geri al)
     func setRecordingMode(_ on: Bool) {
         guard on != recordingMode else { return }

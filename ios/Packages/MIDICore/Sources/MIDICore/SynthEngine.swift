@@ -150,8 +150,10 @@ public final class SynthEngine: @unchecked Sendable {
     private var volTarget: Float = 0.8, vol: Float = 0.8
     private var lfoPhase: Float = 0
     public var bendRangeCents: Float = 200
+    /// Tempoya senkron loop çalar (soundpad, ritimler)
+    public let sequencer = Sequencer()
 
-    public init(sampleRate: Double, maxVoices: Int = 48) {
+    public init(sampleRate: Double, maxVoices: Int = 96) {
         self.sampleRate = sampleRate
         sr = Float(sampleRate)
         self.maxVoices = maxVoices
@@ -264,6 +266,11 @@ public final class SynthEngine: @unchecked Sendable {
             if lfoPhase >= 1 { lfoPhase -= 1 }
             let vibCents = mod * 35 * sinf(2 * Float.pi * lfoPhase)
             let pitchMul = powf(2, (bend + vibCents) / 1200)
+            sequencer.process(frames: n, sampleRate: sampleRate,
+                              start: { self.startVoice($0) },
+                              stop: { key in
+                                  for i in 0..<self.maxVoices where self.voices[i].active && self.voices[i].key == key { self.release(i) }
+                              })
             for r in 0..<repeaterCapacity where repeaters[r].active {
                 repeaters[r].countdown -= n
                 if repeaters[r].countdown <= 0 {

@@ -104,3 +104,50 @@ enum Names {
         }
     }
 }
+
+/// Soundpad renkleri (sütun başına), matte siyah gövde
+enum PadColors {
+    static let columns: [UIColor] = [
+        0xFF4FD8, // davul – pembe
+        0xFF9A4A, // perküsyon – turuncu
+        0x3D9BFF, // bas – mavi
+        0x6CF07A, // akor – yeşil
+        0x2FEAE0, // melodi – camgöbeği
+        0xB27BFF, // doku – mor
+        0xFF5470, // vuruşlar – kırmızı
+        0xFFE14D, // efekt – sarı
+    ].map { UIColor(hex: $0) }
+
+    static func column(_ i: Int) -> UIColor { columns[((i % 8) + 8) % 8] }
+    static let body = Color(hex: 0x0E0F12)
+    static let bodyEdge = Color(hex: 0x24262C)
+    static let ring = UIColor(hex: 0x2FE6F0)
+}
+
+extension Names {
+    static func column(_ c: KitColumn) -> String {
+        switch c {
+        case .drums: return String(localized: "Drums")
+        case .perc: return String(localized: "Percussion")
+        case .bass: return String(localized: "Bass")
+        case .chords: return String(localized: "Chords")
+        case .lead: return String(localized: "Melody")
+        case .texture: return String(localized: "Texture")
+        case .hits: return String(localized: "Hits")
+        case .fx: return String(localized: "FX")
+        }
+    }
+
+    static func columnIcon(_ c: KitColumn) -> String {
+        switch c {
+        case .drums: return "circle.grid.cross.fill"
+        case .perc: return "hand.raised.fill"
+        case .bass: return "waveform.path"
+        case .chords: return "pianokeys"
+        case .lead: return "music.note"
+        case .texture: return "cloud.fill"
+        case .hits: return "bolt.fill"
+        case .fx: return "sparkles"
+        }
+    }
+}

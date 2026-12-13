@@ -10,7 +10,6 @@ struct TopPanel: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: compact ? .center : .bottom, spacing: compact ? 10 : 14) {
-                if !compact { Brand() }
                 LCDView(top: lcdTop, bottom: lcdBottom, width: compact ? 168 : 196)
                 PanelControl(caption: "Sound", compact: compact) {
                     InstrumentMenu(library: state.library)
@@ -31,16 +30,6 @@ struct TopPanel: View {
                         .buttonStyle(HardwareButtonStyle(led: state.sustain, minWidth: 52))
                         .accessibilityLabel(Text("Sustain"))
                 }
-                PanelControl(caption: "Mode", compact: compact) {
-                    HStack(spacing: 4) {
-                        Button { setMode(.keys) } label: { Image(systemName: "pianokeys") }
-                            .buttonStyle(HardwareButtonStyle(led: state.settings.mode == .keys, ledColor: Palette.ledGreen, minWidth: 48))
-                            .accessibilityLabel(Text("Keyboard"))
-                        Button { setMode(.pads) } label: { Image(systemName: "square.grid.4x3.fill") }
-                            .buttonStyle(HardwareButtonStyle(led: state.settings.mode == .pads, ledColor: Palette.ledGreen, minWidth: 48))
-                            .accessibilityLabel(Text("Pads"))
-                    }
-                }
                 PanelControl(caption: "Volume", compact: compact) {
                     KnobView(value: Binding(get: { state.settings.volume }, set: { state.settings.volume = $0 }),
                              size: compact ? 30 : 38)
@@ -50,21 +39,10 @@ struct TopPanel: View {
                         .buttonStyle(HardwareButtonStyle(minWidth: 44))
                         .accessibilityLabel(Text("My Sounds"))
                 }
-                PanelControl(caption: "Settings", compact: compact) {
-                    Button { showSettings = true } label: { Image(systemName: "gearshape.fill") }
-                        .buttonStyle(HardwareButtonStyle(minWidth: 44))
-                        .accessibilityLabel(Text("Settings"))
-                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, compact ? 6 : 10)
         }
-    }
-
-    private func setMode(_ m: PlayMode) {
-        guard state.settings.mode != m else { return }
-        state.allNotesOff()
-        state.settings.mode = m
     }
 
     private var noteText: String {
