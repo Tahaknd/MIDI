@@ -1,0 +1,64 @@
+# Xcode projesi XcodeGen ile üretilir:  brew install xcodegen && xcodegen generate
+name: MIDIKlavye
+options:
+  bundleIdPrefix: com.tahaknd
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+packages:
+  MIDICore:
+    path: Packages/MIDICore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""          # Xcode > Signing & Capabilities'den kendi takımınızı seçin
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  MIDIKlavye:
+    type: application
+    platform: iOS
+    sources:
+      - path: MIDIKlavye
+    dependencies:
+      - package: MIDICore
+    info:
+      path: MIDIKlavye/Info.plist
+      properties:
+        CFBundleDisplayName: MIDI Klavye
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr, de, es, fr, it, pt-BR, ru, ja, ko, zh-Hans]
+        LSApplicationCategoryType: public.app-category.music
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIBackgroundModes: [audio]
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: The microphone is used to record your own sounds.
+        NSBluetoothAlwaysUsageDescription: Used to connect Bluetooth MIDI keyboards and controllers.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tahaknd.midiklavye
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme: {}

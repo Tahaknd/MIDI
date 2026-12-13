@@ -1,0 +1,12 @@
+# XcodeGen ile üretilir
+MIDIKlavye.xcodeproj/
+MIDIKlavye/Info.plist
+# Xcode / SwiftPM
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.build/
+.swiftpm/
+Packages/MIDICore/.build/
+__pycache__/

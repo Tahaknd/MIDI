@@ -1,0 +1,47 @@
+name: iOS
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: MIDICore tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: swift test --package-path ios/Packages/MIDICore
+
+  ios-build:
+    name: iOS build (Simulator)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build
+        working-directory: ios
+        run: |
+          set +e
+          xcodebuild -project MIDIKlavye.xcodeproj -scheme MIDIKlavye -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1
+          status=$?
+          bash Tools/ci/annotate-errors.sh build.log
+          tail -30 build.log
+          exit $status
+      - name: Screenshots
+        if: contains(github.event.head_commit.message, '[screenshots]')
+        working-directory: ios
+        run: bash Tools/ci/screenshots.sh build/Build/Products/Debug-iphonesimulator/MIDIKlavye.app
