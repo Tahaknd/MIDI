@@ -43,7 +43,23 @@
     <div id="pads" hidden>
       <div id="padGrid"></div>
       <div id="padBar">
-        <button id="padEditBtn" class="btn toggle" aria-pressed="false">Padleri düzenle</button>
+        <div class="group" id="bankBtns" aria-label="Banka"></div>
+        <div class="group">
+          <button id="repeatBtn" class="btn toggle" aria-pressed="false" title="Basılı tutunca tempoda tekrar çalar">Note Repeat</button>
+          <input id="repeatBpm" type="number" min="40" max="240" inputmode="numeric" aria-label="BPM"><span class="hint">BPM</span>
+          <select id="repeatDiv" aria-label="Tekrar aralığı">
+            <option value="1">1/4</option><option value="2">1/8</option><option value="3">1/8T</option>
+            <option value="4">1/16</option><option value="6">1/16T</option><option value="8">1/32</option>
+          </select>
+        </div>
+        <div class="group">
+          <select id="padStyle" aria-label="Pad tipi"></select>
+          <select id="padLayoutSel" aria-label="Pad düzeni">
+            <option value="4x4">4×4 (bankalı)</option>
+            <option value="8x8">8×8 (64 pad)</option>
+          </select>
+          <button id="padEditBtn" class="btn toggle" aria-pressed="false">Düzenle</button>
+        </div>
         <span class="hint" id="padHint"></span>
       </div>
     </div>
@@ -96,6 +112,9 @@
       <option value="hold">Basılı tutunca çal</option>
     </select>
   </label>
+  <div class="field">Renk
+    <div id="padColor" class="swatches"></div>
+  </div>
   <div class="row end">
     <button id="padTest" class="btn">▶ Dene</button>
     <button id="padSave" class="btn primary">Kaydet</button>

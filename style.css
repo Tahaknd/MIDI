@@ -100,25 +100,114 @@ input[type=range] { accent-color: var(--accent); }
 #padGrid {
   flex: 1; min-height: 0;
   display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
-  gap: 10px; touch-action: none;
+  gap: 12px; touch-action: none;
 }
-@media (orientation: landscape) and (min-aspect-ratio: 16/10) {
-  #padGrid { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(2, 1fr); }
-}
+#pads.dense #padGrid { gap: 6px; }
 .pad {
-  border-radius: 14px; border: 2px solid rgba(255,255,255,.08);
-  background: var(--pad-color, #333);
-  display: flex; align-items: flex-end; justify-content: flex-start;
-  padding: 8px 10px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.9);
-  text-shadow: 0 1px 2px rgba(0,0,0,.6);
-  touch-action: none; overflow: hidden; word-break: break-word;
-  box-shadow: inset 0 -6px 0 rgba(0,0,0,.25);
-  filter: brightness(.75);
-  transition: filter 60ms, transform 60ms;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 8px 10px; touch-action: none;
+  font-size: 13px; font-weight: 600; word-break: break-word;
+  --vel: 1;
+  transition: transform 50ms, box-shadow 120ms, background-color 120ms, filter 120ms;
 }
-.pad.down { filter: brightness(1.35); transform: scale(.97); }
-#pads.editing .pad { outline: 2px dashed rgba(255,255,255,.5); outline-offset: -6px; }
-#padBar { display: flex; align-items: center; gap: 10px; }
+.pad > span { position: relative; z-index: 2; pointer-events: none; }
+.pad-num { position: absolute !important; top: 6px; left: 9px; font-size: 10px; opacity: .55; letter-spacing: .5px; }
+.pad-name { line-height: 1.15; }
+#pads.dense .pad { padding: 4px 5px; font-size: 10px; }
+#pads.dense .pad-num { top: 3px; left: 5px; font-size: 8px; }
+.ripple {
+  position: absolute; z-index: 1; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+  pointer-events: none; animation: ripple 450ms ease-out forwards; opacity: calc(.4 + var(--vel) * .6);
+}
+@keyframes ripple { from { transform: scale(.3); } to { transform: scale(7); opacity: 0; } }
+#pads.editing .pad { outline: 2px dashed rgba(255,255,255,.6); outline-offset: -6px; }
+
+/* --- Düz renkli --- */
+.style-flat .pad {
+  border-radius: 14px; border: 2px solid rgba(255,255,255,.08);
+  background: var(--pad-color); color: rgba(255,255,255,.95); text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.25); filter: brightness(.72);
+}
+.style-flat .pad.down { filter: brightness(calc(1 + var(--vel) * .4)); transform: scale(.97); }
+
+/* --- Kauçuk, noktalı yüzey (donanım pad kontrolcüsü gibi) --- */
+.style-rubber #padGrid {
+  padding: 16px; border-radius: 18px;
+  background: linear-gradient(180deg, #2c2d31, #1b1c1f);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.6);
+}
+.style-rubber .pad {
+  border-radius: 9px; color: #c9cbd1;
+  background-color: #45464c;
+  background-image:
+    radial-gradient(circle, rgba(0,0,0,.42) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,255,255,.07) 0 1.1px, transparent 1.7px),
+    linear-gradient(165deg, rgba(255,255,255,.10), rgba(0,0,0,.18));
+  background-size: 7px 7px, 7px 7px, 100% 100%;
+  background-position: 0 0, .6px .9px, 0 0;
+  border: 1px solid #0d0d0f;
+  box-shadow:
+    0 0 0 3px #141518,
+    0 0 0 5px color-mix(in srgb, var(--pad-color) 35%, #141518),
+    inset 0 2px 1px rgba(255,255,255,.14), inset 0 -4px 6px rgba(0,0,0,.45),
+    0 6px 8px rgba(0,0,0,.55);
+  text-shadow: 0 1px 0 rgba(0,0,0,.6);
+}
+.style-rubber .pad::after { /* arkadan aydınlatma */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 55%, var(--pad-color), transparent 75%);
+  opacity: 0; mix-blend-mode: screen; transition: opacity 260ms ease-out;
+}
+.style-rubber .pad.down {
+  transform: translateY(2px) scale(.985);
+  box-shadow:
+    0 0 0 3px #141518, 0 0 0 5px var(--pad-color),
+    0 0 calc(10px + var(--vel) * 22px) calc(var(--vel) * 4px) color-mix(in srgb, var(--pad-color) 70%, transparent),
+    inset 0 4px 8px rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.5);
+  transition-duration: 0s;
+}
+.style-rubber .pad.down::after { opacity: calc(.35 + var(--vel) * .5); transition-duration: 0s; }
+
+/* --- Işıklı grid --- */
+.style-grid #padGrid { padding: 12px; border-radius: 14px; background: #0b0b0d; box-shadow: inset 0 0 0 1px #222, 0 10px 24px rgba(0,0,0,.6); gap: 8px; }
+#pads.style-grid.dense #padGrid { gap: 5px; }
+.style-grid .pad {
+  border-radius: 5px; color: rgba(255,255,255,.8);
+  background: color-mix(in srgb, var(--pad-color) 20%, #19191c);
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -3px 0 rgba(0,0,0,.45);
+}
+.style-grid .pad.down {
+  background: var(--pad-color); filter: brightness(calc(.85 + var(--vel) * .35));
+  color: #111; text-shadow: none;
+  box-shadow: 0 0 calc(8px + var(--vel) * 20px) var(--pad-color), inset 0 0 14px rgba(255,255,255,.55);
+  transition-duration: 0s;
+}
+
+/* --- Neon --- */
+.style-neon #padGrid { padding: 12px; border-radius: 16px; background: radial-gradient(ellipse at top, #15151f, #07070b); }
+.style-neon .pad {
+  border-radius: 12px; color: var(--pad-color);
+  background: rgba(8,8,12,.9);
+  border: 2px solid var(--pad-color);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pad-color) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--pad-color) 30%, transparent);
+  text-shadow: 0 0 6px var(--pad-color);
+}
+.style-neon .pad.down {
+  background: color-mix(in srgb, var(--pad-color) 40%, #08080c); color: #fff;
+  box-shadow: 0 0 calc(12px + var(--vel) * 26px) var(--pad-color), inset 0 0 24px var(--pad-color);
+  transform: scale(.98); transition-duration: 0s;
+}
+
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch { width: 30px; height: 30px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.swatch.on { border-color: #fff; box-shadow: 0 0 0 2px var(--panel); }
+#repeatBpm { width: 64px; background: var(--panel2); color: var(--text); border: 1px solid #3a3f4d; border-radius: 8px; padding: 8px; font: inherit; min-height: 38px; }
+.btn.bank { min-width: 38px; font-weight: 700; }
+#bankBtns[hidden] { display: none; }
+#padBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .hint { color: var(--muted); font-size: 13px; }
 
 /* ---------- Açılış / ipucu ---------- */
@@ -172,3 +261,4 @@ h3 { margin: 18px 0 6px; font-size: 16px; }
 #soundList .ctrls .btn { min-height: 34px; padding: 4px 10px; }
 #soundList .empty { color: var(--muted); background: none; display: block; text-align: center; padding: 18px; }
 .rec-on { background: #c0392b !important; border-color: #c0392b !important; }
+#padBar .group { flex-wrap: wrap; }

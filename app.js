@@ -32,6 +32,12 @@ const DEFAULTS = {
   localSound: true,
   midiIn: true,
   pads: null,
+  padStyle: 'rubber',
+  padLayout: '4x4',
+  padBank: 0,
+  repeat: false,
+  repeatBpm: 120,
+  repeatDiv: 4,
 };
 const settings = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem('mk-settings') || '{}'));
 const saveSettings = () => localStorage.setItem('mk-settings', JSON.stringify(settings));
@@ -163,54 +169,77 @@ function playSynth(presetId, note, vel, when) {
   };
 }
 
-// Dahili davul sesleri (sentezlenmiş)
+// Dahili davul sesleri (sentezlenmiş). Her vuruşta küçük perde/seviye farkı = daha doğal.
 const DRUMS = {
-  kick: 'Kick', snare: 'Snare', hat: 'Hi-hat', openhat: 'Açık hi-hat', clap: 'Clap',
-  tomlo: 'Tom (pes)', tomhi: 'Tom (tiz)', rim: 'Rim', cowbell: 'Cowbell', crash: 'Crash',
+  kick: 'Kick', kick808: '808 Kick', snare: 'Snare', snare808: '808 Snare', rim: 'Rim', clap: 'Clap', snap: 'Snap',
+  hat: 'Hi-hat', openhat: 'Açık hi-hat', ride: 'Ride', crash: 'Crash',
+  tomlo: 'Tom (pes)', tommid: 'Tom (orta)', tomhi: 'Tom (tiz)', conga: 'Conga', shaker: 'Shaker', cowbell: 'Cowbell',
 };
+// Birbirini kesen sesler (gerçek hi-hat gibi: kapalı, açığı susturur)
+const CHOKE = { hat: 'hh', openhat: 'hh' };
+// Harici MIDI'ye gönderilirken General MIDI davul notaları
+const GM_DRUM = { kick: 36, kick808: 35, snare: 38, snare808: 40, rim: 37, clap: 39, snap: 39, hat: 42, openhat: 46,
+  ride: 51, crash: 49, tomlo: 45, tommid: 47, tomhi: 50, conga: 63, shaker: 70, cowbell: 56 };
+
 function playDrum(id, vel) {
-  const ctx = Engine.ctx, t = ctx.currentTime, M = Engine.master;
-  const v = 0.3 + vel * 0.7;
-  const env = (node, peak, dec) => {
+  const ctx = Engine.ctx, t = ctx.currentTime;
+  const out = ctx.createGain();
+  out.connect(Engine.master);
+  const v = (0.25 + vel * 0.75) * (0.94 + Math.random() * 0.12);
+  const hum = 1 + (Math.random() - 0.5) * 0.03; // ±1.5% perde
+  const bright = 0.6 + vel * 0.6;                // sert vuruş = daha parlak
+  let tail = 0.1;
+  const env = (node, peak, dec, att = 0, at = t) => {
     const g = ctx.createGain();
-    g.gain.setValueAtTime(peak * v, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-    node.connect(g).connect(M);
+    g.gain.setValueAtTime(0.0001, at);
+    if (att) g.gain.linearRampToValueAtTime(peak * v, at + att); else g.gain.setValueAtTime(peak * v, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + att + dec);
+    node.connect(g).connect(out);
+    tail = Math.max(tail, att + dec);
     return g;
   };
-  const noise = (dec, type, freq, q, peak) => {
+  const noise = (dec, type, freq, q, peak, att, at = t) => {
     const s = ctx.createBufferSource(); s.buffer = Engine.noise;
-    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
-    s.connect(f); env(f, peak, dec); s.start(t); s.stop(t + dec + 0.05);
+    s.playbackRate.value = hum;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = Math.min(16000, freq * (type === 'lowpass' ? bright : 1)); if (q) f.Q.value = q;
+    s.connect(f); env(f, peak, dec, att, at);
+    s.start(at, Math.random() * 0.5); s.stop(at + (att || 0) + dec + 0.05);
   };
-  const tone = (type, f0, f1, dec, peak) => {
+  const tone = (type, f0, f1, dec, peak, sweep = 0.6) => {
     const o = ctx.createOscillator(); o.type = type;
-    o.frequency.setValueAtTime(f0, t);
-    if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dec * 0.6);
+    o.frequency.setValueAtTime(f0 * hum, t);
+    if (f1) o.frequency.exponentialRampToValueAtTime(f1 * hum, t + dec * sweep);
     env(o, peak, dec); o.start(t); o.stop(t + dec + 0.05);
   };
+  const click = (freq, peak) => noise(0.012, 'bandpass', freq, 1, peak);
   switch (id) {
-    case 'kick': tone('sine', 160, 42, 0.5, 1.0); tone('triangle', 400, 60, 0.04, 0.4); break;
-    case 'snare': tone('triangle', 200, 160, 0.12, 0.5); noise(0.22, 'highpass', 1500, 0, 0.6); break;
-    case 'hat': noise(0.06, 'highpass', 7500, 0, 0.45); break;
-    case 'openhat': noise(0.35, 'highpass', 7000, 0, 0.4); break;
+    case 'kick': tone('sine', 150, 45, 0.45, 1.0, 0.35); tone('triangle', 380, 60, 0.035, 0.5); click(3000 * bright, 0.25); break;
+    case 'kick808': tone('sine', 120, 42, 1.4, 1.0, 0.15); click(1800, 0.2); break;
+    case 'snare': tone('triangle', 210, 170, 0.11, 0.55); tone('sine', 340, 300, 0.06, 0.25); noise(0.2 + vel * 0.08, 'highpass', 1400, 0, 0.65); noise(0.12, 'bandpass', 4500, 0.8, 0.25); break;
+    case 'snare808': tone('triangle', 185, 0, 0.18, 0.45); tone('triangle', 330, 0, 0.12, 0.25); noise(0.25, 'highpass', 2200, 0, 0.5); break;
+    case 'rim': tone('square', 830, 0, 0.025, 0.25); tone('triangle', 1700, 0, 0.02, 0.2); click(3500, 0.4); break;
     case 'clap':
-      [0, 0.012, 0.024].forEach((dt) => {
-        const s = ctx.createBufferSource(); s.buffer = Engine.noise;
-        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1200; f.Q.value = 1.2;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.7 * v, t + dt);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dt + (dt === 0.024 ? 0.2 : 0.03));
-        s.connect(f).connect(g).connect(M); s.start(t + dt); s.stop(t + dt + 0.25);
-      });
+      [0, 0.011, 0.022, 0.031].forEach((dt, i) => noise(i === 3 ? 0.22 : 0.025, 'bandpass', 1100 + Math.random() * 300, 1.4, 0.75, 0, t + dt));
       break;
-    case 'tomlo': tone('sine', 140, 80, 0.4, 0.8); break;
-    case 'tomhi': tone('sine', 240, 150, 0.3, 0.7); break;
-    case 'rim': tone('square', 800, 0, 0.03, 0.3); noise(0.02, 'bandpass', 3000, 2, 0.4); break;
-    case 'cowbell': tone('square', 545, 0, 0.3, 0.15); tone('square', 815, 0, 0.3, 0.15); break;
-    case 'crash': noise(1.4, 'highpass', 4500, 0, 0.45); noise(0.8, 'bandpass', 9000, 1, 0.2); break;
+    case 'snap': noise(0.04, 'bandpass', 2600, 3, 0.9); noise(0.08, 'highpass', 5000, 0, 0.2); break;
+    case 'hat': noise(0.045 + vel * 0.03, 'highpass', 7500, 0, 0.45); noise(0.03, 'bandpass', 10000, 1, 0.2); break;
+    case 'openhat': noise(0.55, 'highpass', 7000, 0, 0.38); noise(0.4, 'bandpass', 9500, 1, 0.18); break;
+    case 'ride': noise(1.6, 'bandpass', 6500, 1.5, 0.22); tone('square', 2550, 0, 0.9, 0.025); tone('square', 3700, 0, 0.6, 0.02); click(5000, 0.2); break;
+    case 'crash': noise(1.8, 'highpass', 4200, 0, 0.42); noise(1.0, 'bandpass', 8500, 0.8, 0.2); click(4000, 0.3); break;
+    case 'tomlo': tone('sine', 125, 85, 0.5, 0.85); click(2000, 0.15); break;
+    case 'tommid': tone('sine', 170, 115, 0.42, 0.8); click(2400, 0.15); break;
+    case 'tomhi': tone('sine', 230, 160, 0.35, 0.75); click(2800, 0.15); break;
+    case 'conga': tone('sine', 360, 320, 0.22, 0.7, 0.8); tone('sine', 720, 0, 0.03, 0.15); click(2500, 0.25); break;
+    case 'shaker': noise(0.09, 'bandpass', 6500, 1.2, 0.35, 0.025); break;
+    case 'cowbell': tone('square', 545, 0, 0.35, 0.13); tone('square', 815, 0, 0.35, 0.13); click(3000, 0.1); break;
   }
-  return { stop() {} };
+  return {
+    stop(at) { // susturma (choke) — 15 ms içinde
+      const ts = Math.max(at || ctx.currentTime, ctx.currentTime);
+      out.gain.cancelScheduledValues(ts); out.gain.setValueAtTime(out.gain.value, ts);
+      out.gain.setTargetAtTime(0, ts, 0.015);
+    },
+  };
 }
 
 // Kullanıcı sesleri (sampler)
@@ -525,17 +554,35 @@ function changeOctave(d) {
 }
 
 // ------------------------------------------------------------------
-// Padler
+// Padler — 4 banka × 16 pad, farklı pad tipleri, note repeat
 // ------------------------------------------------------------------
-const PAD_COLORS = ['#e74c3c', '#e67e22', '#f1c40f', '#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#e84393',
-                    '#c0392b', '#d35400', '#16a085', '#27ae60', '#2980b9', '#8e44ad', '#6c5ce7', '#00b894'];
+const PAD_COLORS = ['#ff4d4d', '#ff8a2a', '#ffd23f', '#5be35b', '#2ee6c5', '#3aa0ff', '#a66bff', '#ff4fb0',
+                    '#e8453c', '#f06a1a', '#19c39a', '#2fbf55', '#2f86e6', '#8e4fe0', '#6c6cff', '#00d0a0'];
+const BANKS = ['A', 'B', 'C', 'D'];
+const PAD_STYLES = { rubber: 'Kauçuk (noktalı)', grid: 'Işıklı grid', neon: 'Neon', flat: 'Düz renkli' };
+
 function defaultPads() {
-  const drums = ['kick', 'snare', 'hat', 'openhat', 'clap', 'tomlo', 'tomhi', 'crash'];
-  const pads = drums.map((id) => ({ src: 'drum:' + id, note: 60, mode: 'oneshot' }));
-  [48, 52, 55, 60, 64, 67, 71, 72].forEach((n) => pads.push({ src: 'synth:pluck', note: n, mode: 'hold' }));
+  const pads = [];
+  // A: davul seti (pad 1 sol alt köşe, cihazlardaki gibi)
+  ['kick', 'snare', 'hat', 'openhat', 'kick808', 'clap', 'rim', 'snap',
+   'tomlo', 'tommid', 'tomhi', 'crash', 'conga', 'shaker', 'cowbell', 'ride']
+    .forEach((id) => pads.push({ src: 'drum:' + id, note: GM_DRUM[id], mode: 'oneshot' }));
+  // B: pluck — pentatonik (yanlış nota yok)
+  [48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84]
+    .forEach((n) => pads.push({ src: 'synth:pluck', note: n, mode: 'hold' }));
+  // C: elektrik piyano — Do majör
+  [48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74]
+    .forEach((n) => pads.push({ src: 'synth:epiano', note: n, mode: 'hold' }));
+  // D: bas — kromatik
+  for (let n = 36; n < 52; n++) pads.push({ src: 'synth:bass', note: n, mode: 'hold' });
   return pads;
 }
-if (!Array.isArray(settings.pads) || settings.pads.length !== 16) settings.pads = defaultPads();
+(function migratePads() {
+  const def = defaultPads();
+  if (!Array.isArray(settings.pads)) settings.pads = def;
+  else if (settings.pads.length < 64) settings.pads = settings.pads.slice(0, 16).concat(def.slice(settings.pads.slice(0, 16).length));
+})();
+const padColor = (i) => settings.pads[i].color || PAD_COLORS[i % 16];
 
 let padEditing = false;
 function padLabel(p) {
@@ -545,53 +592,132 @@ function padLabel(p) {
   return (SYNTHS[id] ? SYNTHS[id].name : id) + ' ' + noteName(p.note, settings.labels === 'solfege' ? 'solfege' : 'letter');
 }
 
+// Ekrandaki ızgara: [satır][sütun] -> pad indeksi. Pad 1 sol altta.
+function padLayout() {
+  const grid = $('#padGrid');
+  const wide = grid.clientWidth / Math.max(1, grid.clientHeight) > 2.2;
+  const b = settings.padBank * 16;
+  if (settings.padLayout === '8x8') {
+    const rows = [];
+    for (let r = 0; r < 8; r++) {
+      const row = [];
+      for (let c = 0; c < 8; c++) {
+        const bank = (r < 4 ? 2 : 0) + (c >= 4 ? 1 : 0); // A sol alt, B sağ alt, C sol üst, D sağ üst
+        row.push(bank * 16 + (3 - (r % 4)) * 4 + (c % 4));
+      }
+      rows.push(row);
+    }
+    return rows;
+  }
+  if (wide) { // geniş yatay ekran: 8×2
+    return [[8, 9, 10, 11, 12, 13, 14, 15].map((i) => b + i), [0, 1, 2, 3, 4, 5, 6, 7].map((i) => b + i)];
+  }
+  return [3, 2, 1, 0].map((r) => [0, 1, 2, 3].map((c) => b + r * 4 + c));
+}
+
 function buildPads() {
   const grid = $('#padGrid');
+  const pads = $('#pads');
+  pads.className = 'style-' + settings.padStyle + (padEditing ? ' editing' : '') + (settings.padLayout === '8x8' ? ' dense' : '');
+  pads.hidden = mode !== 'pads';
+  const rows = padLayout();
+  grid.style.gridTemplateColumns = `repeat(${rows[0].length}, 1fr)`;
+  grid.style.gridTemplateRows = `repeat(${rows.length}, 1fr)`;
   grid.innerHTML = '';
-  settings.pads.forEach((p, i) => {
+  rows.flat().forEach((i) => {
+    const p = settings.pads[i];
     const el = document.createElement('div');
     el.className = 'pad';
     el.dataset.i = i;
-    el.style.setProperty('--pad-color', PAD_COLORS[i]);
-    el.textContent = padLabel(p);
+    el.style.setProperty('--pad-color', padColor(i));
+    el.innerHTML = `<span class="pad-num">${BANKS[i >> 4]}${(i % 16) + 1}</span><span class="pad-name">${escapeHtml(padLabel(p))}</span>`;
     grid.appendChild(el);
   });
+  document.querySelectorAll('#bankBtns .btn').forEach((btn, k) => btn.setAttribute('aria-pressed', k === settings.padBank));
+  $('#bankBtns').hidden = settings.padLayout === '8x8';
+  $('#repeatBtn').setAttribute('aria-pressed', settings.repeat);
 }
 
+const chokeVoices = {}; // grup -> voice
 function triggerPad(i, vel) {
   const p = settings.pads[i];
   const [kind, id] = p.src.split(':');
   let voice;
-  if (kind === 'drum') voice = playDrum(id, vel);
-  else if (kind === 'sample') voice = playSample(Sounds.byId(id), p.note, vel, p.mode === 'oneshot');
+  if (kind === 'drum') {
+    const grp = CHOKE[id];
+    if (grp && chokeVoices[grp]) chokeVoices[grp].stop();
+    voice = playDrum(id, vel);
+    if (grp) chokeVoices[grp] = voice;
+  } else if (kind === 'sample') voice = playSample(Sounds.byId(id), p.note, vel, p.mode === 'oneshot');
   else voice = playSynth(id, p.note, vel);
-  if (MIDI.out && kind !== 'drum') MIDI.noteOn(p.note, vel);
+  if (MIDI.out) MIDI.noteOn(padMidiNote(p), vel);
   return voice;
+}
+const padMidiNote = (p) => (p.src.startsWith('drum:') ? GM_DRUM[p.src.slice(5)] || 36 : p.note);
+
+function padVelocity(e, el) {
+  // Apple Pencil / kalem basıncı varsa onu kullan
+  if (e.pointerType === 'pen' && e.pressure > 0) return clamp(0.2 + e.pressure * 0.8, 0.2, 1);
+  if (!settings.velocityByPos) return 0.9;
+  // pad merkezine yakın vuruş = daha güçlü (gerçek pad gibi)
+  const r = el.getBoundingClientRect();
+  const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+  const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+  return clamp(1 - Math.hypot(dx, dy) * 0.45, 0.35, 1);
+}
+
+function ripple(el, e, vel) {
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.left = (e.clientX - r.left) + 'px';
+  s.style.top = (e.clientY - r.top) + 'px';
+  s.style.setProperty('--vel', vel);
+  el.appendChild(s);
+  s.addEventListener('animationend', () => s.remove());
+  setTimeout(() => s.remove(), 800);
+}
+
+function flashPad(el, vel) {
+  el.style.setProperty('--vel', vel.toFixed(2));
+  el.classList.remove('down'); void el.offsetWidth; el.classList.add('down');
 }
 
 function setupPadInput() {
   const grid = $('#padGrid');
-  const held = new Map(); // pointerId -> {i, voice}
+  const held = new Map(); // pointerId -> {i, voice, el, timer}
   grid.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     const el = e.target.closest('.pad');
     if (!el) return;
     const i = +el.dataset.i;
     if (padEditing) return openPadDialog(i);
-    const r = el.getBoundingClientRect();
-    const vel = settings.velocityByPos ? clamp(0.4 + ((e.clientY - r.top) / r.height) * 0.6, 0.3, 1) : 0.9;
-    const voice = triggerPad(i, vel);
-    held.set(e.pointerId, { i, voice, el });
-    el.classList.add('down');
+    if (held.has(e.pointerId)) end(e);
+    const vel = padVelocity(e, el);
+    const h = { i, el, vel, voice: triggerPad(i, vel), timer: null };
+    held.set(e.pointerId, h);
+    flashPad(el, vel);
+    ripple(el, e, vel);
+    if (settings.repeat) {
+      const ms = 60000 / settings.repeatBpm / settings.repeatDiv;
+      h.timer = setInterval(() => {
+        const p = settings.pads[i];
+        if (h.voice && p.mode === 'hold') h.voice.stop();
+        if (MIDI.out) MIDI.noteOff(padMidiNote(p));
+        h.voice = triggerPad(i, h.vel);
+        el.classList.remove('down'); void el.offsetWidth; el.classList.add('down');
+      }, ms);
+    }
   });
   const end = (e) => {
     const h = held.get(e.pointerId);
     if (!h) return;
     held.delete(e.pointerId);
-    h.el.classList.remove('down');
+    clearInterval(h.timer);
+    if (![...held.values()].some((x) => x.el === h.el)) h.el.classList.remove('down');
     const p = settings.pads[h.i];
     if (p.mode === 'hold' && h.voice) h.voice.stop();
-    if (MIDI.out && !p.src.startsWith('drum:')) MIDI.noteOff(p.note);
+    if (MIDI.out) MIDI.noteOff(padMidiNote(p));
   };
   grid.addEventListener('pointerup', end);
   grid.addEventListener('pointercancel', end);
@@ -600,9 +726,25 @@ function setupPadInput() {
   $('#padEditBtn').addEventListener('click', () => {
     padEditing = !padEditing;
     $('#padEditBtn').setAttribute('aria-pressed', padEditing);
-    $('#pads').classList.toggle('editing', padEditing);
     $('#padHint').textContent = padEditing ? 'Ayarlamak için bir pada dokunun' : '';
+    buildPads();
   });
+  BANKS.forEach((name, k) => {
+    const b = document.createElement('button');
+    b.className = 'btn toggle bank'; b.textContent = name;
+    b.addEventListener('click', () => { settings.padBank = k; saveSettings(); buildPads(); });
+    $('#bankBtns').appendChild(b);
+  });
+  $('#padStyle').innerHTML = Object.entries(PAD_STYLES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('#padStyle').value = settings.padStyle;
+  $('#padStyle').addEventListener('change', (e) => { settings.padStyle = e.target.value; saveSettings(); buildPads(); });
+  $('#padLayoutSel').value = settings.padLayout;
+  $('#padLayoutSel').addEventListener('change', (e) => { settings.padLayout = e.target.value; saveSettings(); buildPads(); });
+  $('#repeatBtn').addEventListener('click', () => { settings.repeat = !settings.repeat; saveSettings(); buildPads(); });
+  $('#repeatBpm').value = settings.repeatBpm;
+  $('#repeatBpm').addEventListener('change', (e) => { settings.repeatBpm = clamp(+e.target.value || 120, 40, 240); e.target.value = settings.repeatBpm; saveSettings(); });
+  $('#repeatDiv').value = settings.repeatDiv;
+  $('#repeatDiv').addEventListener('change', (e) => { settings.repeatDiv = +e.target.value; saveSettings(); });
 }
 
 let editingPad = -1;
@@ -615,7 +757,7 @@ function fillNoteSelect(sel, value) {
 function openPadDialog(i) {
   editingPad = i;
   const p = settings.pads[i];
-  $('#padDlgTitle').textContent = `Pad ${i + 1}`;
+  $('#padDlgTitle').textContent = `Pad ${BANKS[i >> 4]}${(i % 16) + 1}`;
   const src = $('#padSource');
   src.innerHTML =
     '<optgroup label="Davul">' + Object.entries(DRUMS).map(([k, v]) => `<option value="drum:${k}">${v}</option>`).join('') + '</optgroup>' +
@@ -623,17 +765,25 @@ function openPadDialog(i) {
     '<optgroup label="Enstrüman">' + Object.entries(SYNTHS).map(([k, v]) => `<option value="synth:${k}">${v.name}</option>`).join('') + '</optgroup>';
   src.value = p.src;
   if (!src.value) src.selectedIndex = 0;
-  fillNoteSelect($('#padNote'), p.note);
+  fillNoteSelect($('#padNote'), clamp(p.note, 21, 108));
   $('#padMode').value = p.mode;
+  $('#padColor').innerHTML = PAD_COLORS.map((c) => `<button type="button" class="swatch" data-c="${c}" style="background:${c}"></button>`).join('');
+  selectSwatch(padColor(i));
   updatePadNoteField();
   $('#padDlg').showModal();
+}
+function selectSwatch(c) {
+  $('#padColor').dataset.value = c;
+  document.querySelectorAll('#padColor .swatch').forEach((s) => s.classList.toggle('on', s.dataset.c === c));
 }
 function updatePadNoteField() {
   const v = $('#padSource').value;
   $('#padNoteField').hidden = v.startsWith('drum:');
 }
 function readPadDialog() {
-  return { src: $('#padSource').value, note: +$('#padNote').value, mode: $('#padMode').value };
+  const src = $('#padSource').value;
+  const note = src.startsWith('drum:') ? (GM_DRUM[src.slice(5)] || 36) : +$('#padNote').value;
+  return { src, note, mode: $('#padMode').value, color: $('#padColor').dataset.value };
 }
 
 // ------------------------------------------------------------------
@@ -781,6 +931,7 @@ function setMode(m) {
   Player.allOff();
   $('#keyboard').hidden = m !== 'keys';
   $('#pads').hidden = m !== 'pads';
+
   $('#octaveGroup').style.visibility = m === 'keys' ? '' : 'hidden';
   $('#modeBtn').textContent = m === 'keys' ? 'Pad' : 'Klavye';
   document.body.className = 'mode-' + m;
@@ -860,9 +1011,11 @@ async function main() {
     const backup = settings.pads[editingPad];
     settings.pads[editingPad] = readPadDialog();
     const v = triggerPad(editingPad, 0.9);
-    setTimeout(() => { v.stop(); if (MIDI.out) MIDI.noteOff(settings.pads[editingPad].note); }, 800);
+    const tp = settings.pads[editingPad];
+    setTimeout(() => { if (tp.mode === 'hold') v.stop(); if (MIDI.out) MIDI.noteOff(padMidiNote(tp)); }, 800);
     settings.pads[editingPad] = backup;
   });
+  $('#padColor').addEventListener('click', (e) => { const sw = e.target.closest('.swatch'); if (sw) selectSwatch(sw.dataset.c); });
   $('#padSave').addEventListener('click', () => {
     settings.pads[editingPad] = readPadDialog();
     saveSettings(); buildPads(); $('#padDlg').close();
@@ -876,7 +1029,7 @@ async function main() {
   MIDI.init();
 
   let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => mode === 'keys' && buildKeyboard(), 120); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => (mode === 'keys' ? buildKeyboard() : buildPads()), 120); });
 
   // Çevrimdışı kullanım
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -6,7 +6,12 @@ Tablet ve telefonda (iPad, iPhone, Android) ve bilgisayarda tarayıcıdan çalı
 - **Çoklu dokunuş klavye**: aynı anda birden fazla parmakla akor çalınır. Parmağı kaydırınca notalar art arda çalar (glissando). Tuşa basılan yer şiddeti belirler: tuşun aşağısı daha güçlü çalar.
 - **8 dahili ses**: Piyano, Elektrik Piyano, Org, Synth Lead, Pad, Bas, Pluck ve Yaylılar.
 - **Kendi seslerin**: WAV, MP3, M4A, AAC gibi dosyalar yüklenebilir ya da mikrofonla kayıt yapılabilir. Ses, seçilen kök notada orijinal perdesinde çalar, diğer tuşlarda perdesi otomatik değişir. Dosya adında nota varsa (`piano_C4.wav`, `bas-F#2.mp3`) kök nota otomatik bulunur. Döngü (loop) seçeneği var. Sesler cihazda (IndexedDB) saklanır.
-- **Pad modu**: 16 pad. Her pada davul sesi, kendi sesin veya bir enstrüman notası atanabilir. Her pad tek vuruş ya da basılı tutunca çalma şeklinde ayarlanabilir.
+- **Pad modu**: 4 banka (A–D) × 16 = 64 pad. 8×8 düzende 64 padin hepsi aynı anda görünür. Pad 1 sol alt köşededir, donanım pad cihazlarındaki gibi.
+  - **Pad tipleri**: *Kauçuk (noktalı)*: dokulu lastik yüzey, renkli LED çerçeve ve vuruşta arkadan ışık. *Işıklı grid*: arkadan aydınlatmalı kare tuşlar. *Neon*. *Düz renkli*.
+  - **Gerçekçi tepki**: pad ortasına vurmak daha güçlü çalar, kenara vurmak daha hafif. Apple Pencil basıncı da algılanır. Vurulan noktadan bir ışık dalgası yayılır ve parlaklık vuruşun şiddetine göre değişir.
+  - **17 davul sesi**: Kick, 808 Kick, Snare, 808 Snare, Rim, Clap, Snap, Hi-hat, Açık hi-hat, Ride, Crash, 3 Tom, Conga, Shaker, Cowbell. Her vuruşta perde ve seviye biraz değişir, bu yüzden makine gibi tekdüze duyulmaz. Kapalı hi-hat açık hi-hat'i susturur.
+  - **Note Repeat**: padi basılı tutunca seçilen tempoda (BPM) ve aralıkta (1/4 – 1/32, triole dahil) tekrar çalar.
+  - Her pada davul, kendi ses veya enstrüman notası atanabilir. Renk, tek vuruş veya basılı tutma davranışı da pad başına seçilir. Harici MIDI'ye davullar General MIDI davul notalarıyla gönderilir.
 - **Sustain**, oktav değiştirme, tuş genişliği ayarı ve tek/iki sıra klavye.
 - **Nota isimleri**: C D E veya Do Re Mi olarak gösterilebilir.
 - **MIDI çıkış/giriş**: Web MIDI destekleyen tarayıcılarda (Android ve masaüstü Chrome/Edge) DAW'a veya synth'e MIDI gönderilebilir. Harici bir MIDI klavyeyle bu sesler de çalınabilir.

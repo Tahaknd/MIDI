@@ -1,5 +1,5 @@
 // Çevrimdışı önbellek. Dosyaları değiştirdiğinizde VERSION'ı artırın.
-const VERSION = 'mk-v1';
+const VERSION = 'mk-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
