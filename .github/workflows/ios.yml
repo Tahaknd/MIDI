@@ -41,7 +41,43 @@ jobs:
           bash Tools/ci/annotate-errors.sh build.log
           tail -30 build.log
           exit $status
-      - name: Screenshots
+      - name: Upload app
         if: contains(github.event.head_commit.message, '[screenshots]')
-        working-directory: ios
-        run: bash Tools/ci/screenshots.sh build/Build/Products/Debug-iphonesimulator/MIDIKlavye.app
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: ios/build/Build/Products/Debug-iphonesimulator/MIDIKlavye.app
+          retention-days: 3
+
+  screenshots:
+    name: shot ${{ matrix.name }}
+    needs: ios-build
+    if: contains(github.event.head_commit.message, '[screenshots]')
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ipad-keys
+            device: iPad Pro 13
+            args: -uiLandscape YES -uiMode keys -uiPressNotes 60,64,67 -uiSustain YES -uiMod 0.4
+          - name: ipad-pads-rubber
+            device: iPad Pro 13
+            args: -uiLandscape YES -uiMode pads -uiPadStyle rubber -uiPressPads 0,5
+          - name: ipad-pads-grid-8x8
+            device: iPad Pro 13
+            args: -uiLandscape YES -uiMode pads -uiPadStyle grid -uiPadLayout eightByEight -uiPressPads 3,20,45
+          - name: iphone-keys-tr
+            device: iPhone 16 Pro
+            args: -uiLandscape YES -AppleLanguages "(tr)" -uiMode keys -uiPressNotes 62
+          - name: iphone-pads-neon-ja
+            device: iPhone 16 Pro
+            args: -uiLandscape YES -AppleLanguages "(ja)" -uiMode pads -uiPadStyle neon -uiPressPads 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+          path: MIDIKlavye.app
+      - name: Screenshot
+        run: bash ios/Tools/ci/screenshot.sh MIDIKlavye.app "${{ matrix.device }}" ${{ matrix.name }} ${{ matrix.args }}
