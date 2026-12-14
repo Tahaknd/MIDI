@@ -1,127 +1,142 @@
 import SwiftUI
 import MIDICore
 
-/// Launchpad tarzı ana ekran: 8×8 ışıklı pad, üstte sütun butonları, sağda sahne butonları, solda transport.
+private struct PadRef: Identifiable { let column: Int; let row: Int; var id: Int { column * 8 + row } }
+
+/// Soundpad: üstte sütun başlıkları (dokun = sütunu durdur), 8×8 ışıklı pad, sağda satır başlatma butonları.
 struct SoundpadArea: View {
     @EnvironmentObject var state: AppState
+    @State private var editing: PadRef?
 
     var body: some View {
         GeometryReader { geo in
             let pitch = cellPitch(geo.size)
-            let btn = pitch * 0.56
             let grid = pitch * 8 - pitch * 0.12
-            HStack(alignment: .bottom, spacing: pitch * 0.22) {
-                // sol: transport
-                VStack(spacing: 0) {
-                    ForEach(0..<8, id: \.self) { i in
-                        leftButton(i, size: btn).frame(width: pitch, height: pitch)
-                    }
-                }
-                VStack(spacing: pitch * 0.18) {
-                    // üst: sütun butonları
+            HStack(alignment: .bottom, spacing: pitch * 0.2) {
+                VStack(spacing: pitch * 0.14) {
                     HStack(spacing: 0) {
                         ForEach(0..<8, id: \.self) { c in
-                            columnButton(c, size: btn).frame(width: pitch, height: btn)
+                            ColumnHeader(column: c, width: pitch * 0.92, height: pitch * 0.62)
+                                .frame(width: pitch)
                         }
                     }
                     .frame(width: grid + pitch * 0.12)
-                    SoundpadGrid()
+                    SoundpadGrid { c, r in editing = PadRef(column: c, row: r) }
                         .frame(width: grid, height: grid)
                 }
-                // sağ: sahne
                 VStack(spacing: 0) {
                     ForEach(0..<8, id: \.self) { r in
-                        sceneButton(r, size: btn).frame(width: pitch, height: pitch)
+                        SceneButton(row: r, size: pitch * 0.62)
+                            .frame(width: pitch * 0.8, height: pitch)
                     }
                 }
             }
             .padding(.horizontal, pitch * 0.3)
-            .padding(.vertical, pitch * 0.28)
-            .background(Chassis(radius: pitch * 0.45))
+            .padding(.vertical, pitch * 0.26)
+            .background(Chassis(radius: pitch * 0.4))
+            .overlay(alignment: .top) {
+                if state.editingPads {
+                    Text("Tap a pad to choose its sound")
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 14).padding(.vertical, 6)
+                        .background(Capsule().fill(Color(PadColors.column(7))))
+                        .offset(y: -14)
+                }
+            }
             .frame(width: geo.size.width, height: geo.size.height)
         }
-        .padding(8)
+        .padding(10)
+        .sheet(item: $editing) { ref in
+            PadSetupSheet(column: ref.column, row: ref.row, library: state.library, recorder: state.recorder)
+        }
     }
 
-    /// Bir pad + boşluk; ızgara 8 hücre + 2 yan sütun + üst buton sırası sığacak şekilde
     private func cellPitch(_ s: CGSize) -> CGFloat {
-        let byWidth = (s.width - 16) / 10.9
-        let byHeight = (s.height - 16) / 9.55
+        let byWidth = (s.width - 20) / 9.6
+        let byHeight = (s.height - 20) / 9.4
         return max(24, min(byWidth, byHeight))
     }
+}
 
-    // MARK: Butonlar
+/// Sütun başlığı: renk + ad. Çalıyorsa yanar; dokununca sütunu durdurur.
+private struct ColumnHeader: View {
+    @EnvironmentObject var state: AppState
+    let column: Int
+    let width: CGFloat
+    let height: CGFloat
 
-    @ViewBuilder
-    private func leftButton(_ i: Int, size: CGFloat) -> some View {
-        switch i {
-        case 0:
-            RoundGlowButton(icon: state.transportRunning || state.anyLoopLaunched ? "stop.fill" : "play.fill",
-                            color: PadColors.ring, lit: state.transportRunning, size: size) {
-                if state.anyLoopLaunched { state.stopAllLoops() } else { state.launchScene(0) }
+    var body: some View {
+        let col = KitColumn(rawValue: column)!
+        let color = Color(PadColors.column(column))
+        let playing = state.launchedRow[column] != nil
+        Button { state.stopColumn(column) } label: {
+            VStack(spacing: 1) {
+                Image(systemName: playing ? "stop.fill" : Names.columnIcon(col))
+                    .font(.system(size: height * 0.3, weight: .heavy))
+                if width > 44 {
+                    Text(Names.column(col))
+                        .font(.system(size: max(8, min(11, width * 0.16)), weight: .heavy, design: .rounded))
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
             }
-            .accessibilityLabel(Text(state.anyLoopLaunched ? "Stop" : "Play"))
-        case 1:
-            RecordButton(size: size)
-        case 2:
-            RoundGlowButton(icon: "metronome.fill", color: PadColors.ring, lit: state.settings.metronome, size: size) {
-                state.settings.metronome.toggle()
-            }
-            .accessibilityLabel(Text("Metronome"))
-        case 3:
-            RoundGlowButton(text: "TAP", color: PadColors.ring, lit: false, size: size) { state.tapTempo() }
-                .accessibilityLabel(Text("Tap tempo"))
-        case 4:
-            RoundGlowButton(icon: "plus", color: PadColors.ring, lit: false, size: size) { state.nudgeTempo(1) }
-                .accessibilityLabel(Text("Tempo up"))
-        case 5:
-            RoundGlowButton(icon: "minus", color: PadColors.ring, lit: false, size: size) { state.nudgeTempo(-1) }
-                .accessibilityLabel(Text("Tempo down"))
-        case 6:
-            RoundGlowButton(icon: "chevron.up", color: UIColor(hex: 0xFF9A4A), lit: false, size: size) { stepKit(-1) }
-                .accessibilityLabel(Text("Previous kit"))
-        default:
-            RoundGlowButton(icon: "chevron.down", color: UIColor(hex: 0xFF9A4A), lit: false, size: size) { stepKit(1) }
-                .accessibilityLabel(Text("Next kit"))
+            .foregroundStyle(playing ? Color.black.opacity(0.8) : color)
+            .frame(width: width, height: height)
+            .background(RoundedRectangle(cornerRadius: height * 0.28, style: .continuous)
+                .fill(playing ? color : color.opacity(0.12)))
+            .shadow(color: playing ? color.opacity(0.8) : .clear, radius: 8)
         }
-    }
-
-    private func stepKit(_ d: Int) {
-        let all = SoundKits.all
-        let i = all.firstIndex { $0.id == state.kit.id } ?? 0
-        state.selectKit(all[(i + d + all.count) % all.count].id)
-    }
-
-    private func columnButton(_ c: Int, size: CGFloat) -> some View {
-        let col = KitColumn(rawValue: c)!
-        let playing = col.track.map { state.launchedRow[$0] != nil } ?? false
-        return RoundGlowButton(icon: Names.columnIcon(col), color: PadColors.column(c), lit: playing, size: size, dimIdle: col.track == nil) {
-            state.stopColumn(c)
-        }
+        .buttonStyle(.plain)
         .accessibilityLabel(Text(Names.column(col)))
         .accessibilityHint(Text("Stops this column"))
     }
+}
 
-    private func sceneButton(_ r: Int, size: CGFloat) -> some View {
-        let lit = (0..<6).allSatisfy { state.launchedRow[$0] == r }
-        return RoundGlowButton(icon: "play.fill", color: PadColors.ring, lit: lit, size: size) { state.launchScene(r) }
-            .accessibilityLabel(Text("Launch row \(r + 1)"))
+/// Satır başlatma: o satırdaki tüm loop'ları birlikte açar/kapatır
+private struct SceneButton: View {
+    @EnvironmentObject var state: AppState
+    let row: Int
+    let size: CGFloat
+
+    var body: some View {
+        let lit = state.sceneLit(row)
+        let ring = Color(PadColors.ring)
+        Button { state.launchScene(row) } label: {
+            ZStack {
+                Circle().fill(lit ? ring : ring.opacity(0.14))
+                    .overlay(Circle().strokeBorder(ring.opacity(lit ? 0 : 0.5), lineWidth: 1.2))
+                    .shadow(color: lit ? ring.opacity(0.9) : .clear, radius: 8)
+                HStack(spacing: 1) {
+                    Image(systemName: "play.fill").font(.system(size: size * 0.26, weight: .black))
+                    Text("\(row + 1)").font(.system(size: size * 0.3, weight: .black, design: .rounded))
+                }
+                .foregroundStyle(lit ? Color.black.opacity(0.8) : ring)
+            }
+            .frame(width: size, height: size)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Launch row \(row + 1)"))
     }
 }
 
 struct SoundpadGrid: UIViewRepresentable {
     @EnvironmentObject var state: AppState
+    var onEdit: (Int, Int) -> Void
 
     func makeUIView(context: Context) -> SoundpadGridUIView {
         let v = SoundpadGridUIView()
         let state = self.state
         v.sequencer = state.sequencer
-        v.onTap = { [weak state] c, r, vel in state?.tapSoundpad(column: c, row: r, velocity: vel) }
+        v.onTap = { [weak state] c, r, vel in state?.padDown(column: c, row: r, velocity: vel) }
+        v.onRelease = { [weak state] c, r in state?.padUp(column: c, row: r) }
         return v
     }
 
     func updateUIView(_ v: SoundpadGridUIView, context: Context) {
-        v.configure(kit: state.kit, launched: state.launchedRow, sounding: state.soundingRow)
+        v.onEdit = onEdit
+        let loops = (0..<64).map { state.isLoopPad(column: $0 % 8, row: $0 / 8) }
+        v.configure(faces: state.faces, loopPads: loops, launched: state.launchedRow, sounding: state.soundingRow,
+                    editing: state.editingPads)
     }
 }
 
@@ -136,68 +151,5 @@ struct Chassis: View {
             .overlay(shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.14), Color.white.opacity(0.02)],
                                                        startPoint: .top, endPoint: .bottom), lineWidth: 1.2))
             .shadow(color: .black.opacity(0.8), radius: 18, y: 10)
-    }
-}
-
-/// Yuvarlak, arkadan aydınlatmalı buton
-struct RoundGlowButton: View {
-    var icon: String? = nil
-    var text: String? = nil
-    var color: UIColor
-    var lit: Bool
-    var size: CGFloat
-    var dimIdle = false
-    var action: () -> Void
-
-    @State private var pressed = false
-
-    var body: some View {
-        let c = Color(color)
-        let on = lit || pressed
-        Button(action: action) {
-            ZStack {
-                Circle()
-                    .fill(RadialGradient(colors: on ? [Color(color.mixed(with: .white, amount: 0.55)), c]
-                                                    : [c.opacity(dimIdle ? 0.22 : 0.42), c.opacity(dimIdle ? 0.10 : 0.2)],
-                                         center: .init(x: 0.5, y: 0.4), startRadius: 0, endRadius: size * 0.6))
-                    .overlay(Circle().strokeBorder(Color.white.opacity(on ? 0.35 : 0.08), lineWidth: 1))
-                    .shadow(color: on ? c.opacity(0.9) : .clear, radius: size * 0.35)
-                Group {
-                    if let icon { Image(systemName: icon).font(.system(size: size * 0.36, weight: .heavy)) }
-                    if let text { Text(text).font(.system(size: size * 0.26, weight: .black, design: .rounded)) }
-                }
-                .foregroundStyle(on ? Color.black.opacity(0.7) : Color.white.opacity(dimIdle ? 0.35 : 0.8))
-            }
-            .frame(width: size, height: size)
-            .scaleEffect(pressed ? 0.92 : 1)
-        }
-        .buttonStyle(PressTracking(pressed: $pressed))
-    }
-}
-
-struct PressTracking: ButtonStyle {
-    @Binding var pressed: Bool
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .contentShape(Rectangle())
-            .onChange(of: configuration.isPressed) { pressed = $0 }
-            .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
-    }
-}
-
-/// Kayıt butonu: kayıttayken kırmızı yanıp söner
-struct RecordButton: View {
-    @EnvironmentObject var state: AppState
-    var size: CGFloat
-    @State private var blink = false
-
-    var body: some View {
-        RoundGlowButton(icon: "record.circle", color: UIColor(hex: 0xFF3B4E), lit: state.isRecording && blink, size: size) {
-            state.toggleRecording()
-        }
-        .accessibilityLabel(Text(state.isRecording ? "Stop recording" : "Record"))
-        .onReceive(Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()) { _ in
-            blink = state.isRecording ? !blink : false
-        }
     }
 }

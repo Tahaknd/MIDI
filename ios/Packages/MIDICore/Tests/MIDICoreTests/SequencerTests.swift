@@ -20,8 +20,8 @@ final class SequencerTests: XCTestCase {
     }
 
     func testKitsAreFull() {
-        XCTAssertGreaterThanOrEqual(SoundKits.all.count, 6)
-        for kit in SoundKits.all {
+        XCTAssertGreaterThanOrEqual(SoundKits.all.count, 7)
+        for kit in SoundKits.all where kit.id != SoundKits.customID {
             XCTAssertEqual(kit.pads.count, 8)
             for col in kit.pads { XCTAssertEqual(col.count, 8) }
             for c in 0..<6 { for r in 0..<8 {
@@ -54,6 +54,19 @@ final class SequencerTests: XCTestCase {
         e.sequencer.stopAll()
         _ = render(e, seconds: 3)
         XCTAssertFalse(e.sequencer.state.running)
+        XCTAssertLessThan(render(e, seconds: 0.2).reduce(0) { max($0, abs($1)) }, 0.01)
+    }
+
+    func testSampleLoopPlaysAndReleases() {
+        let e = SynthEngine(sampleRate: sr)
+        let data = SampleData(samples: (0..<48000).map { Float(sin(Double($0) * 0.05)) * 0.5 }, sampleRate: sr)
+        let loop = SeqLoop(steps: 16, notes: [SeqNote(step: 0, length: 16, note: 60, sound: .sample(SampleRef(data: data)))])
+        e.sequencer.setTempo(bpm: 120)
+        e.sequencer.launch(track: 7, loop: loop)
+        let out = render(e, seconds: 1)
+        XCTAssertGreaterThan(out.reduce(0) { max($0, abs($1)) }, 0.1)
+        e.sequencer.stopAll()
+        _ = render(e, seconds: 1)
         XCTAssertLessThan(render(e, seconds: 0.2).reduce(0) { max($0, abs($1)) }, 0.01)
     }
 }

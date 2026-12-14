@@ -14,7 +14,7 @@ struct SoundsSheet: View {
         NavigationStack {
             List {
                 Section {
-                    Text("Import your own sounds (WAV, MP3, M4A, AIFF, CAF…) or record with the microphone. A sound plays at its original pitch on its root note; other keys change its pitch automatically. Sounds are stored on this device.")
+                    Text("Import your own sounds (WAV, MP3, M4A, AIFF, CAF…) or record with the microphone. Then tap Edit and assign them to any pad. Sounds are stored on this device.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     HStack {
@@ -42,9 +42,7 @@ struct SoundsSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     ForEach(library.items) { item in
-                        SoundRow(item: item, failed: library.failed.contains(item.id)) {
-                            dismiss()
-                        }
+                        SoundRow(item: item, failed: library.failed.contains(item.id))
                     }
                     .onDelete { offsets in
                         for i in offsets { state.deleteSound(library.items[i].id) }
@@ -94,7 +92,7 @@ struct SoundsSheet: View {
             Task {
                 do {
                     try await library.addRecording(at: url)
-                    message = String(localized: "Recording added. You can set its root note to match its pitch.")
+                    message = String(localized: "Recording added.")
                 } catch {
                     message = String(localized: "The recording could not be read.")
                 }
@@ -112,7 +110,6 @@ struct SoundRow: View {
     @EnvironmentObject var state: AppState
     @State var item: SoundItem
     var failed: Bool
-    var onPlayOnKeyboard: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -125,20 +122,9 @@ struct SoundRow: View {
                     .accessibilityLabel(Text("Listen"))
             }
             HStack {
-                Picker("Root note", selection: $item.rootNote) {
-                    ForEach(0...127, id: \.self) { Text(Theory.name($0)).tag($0) }
-                }
-                .pickerStyle(.menu)
                 Spacer()
-                Toggle("Loop", isOn: $item.loop).fixedSize()
             }
             HStack {
-                Button("Play on keyboard") {
-                    state.settings.instrument = .sample(item.id)
-                    state.settings.mode = .keys
-                    onPlayOnKeyboard()
-                }
-                .buttonStyle(.bordered)
                 Spacer()
                 Text(String(format: "%.1f s", item.duration))
                     .font(.footnote.monospacedDigit())

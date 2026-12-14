@@ -52,7 +52,7 @@ struct RecordingsSheet: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.name).font(.body.weight(.semibold)).lineLimit(1)
                 HStack(spacing: 6) {
-                    Text(TransportBar.format(item.duration))
+                    Text(ControlBar.format(item.duration))
                     Text("·")
                     Text(item.date, style: .date)
                 }

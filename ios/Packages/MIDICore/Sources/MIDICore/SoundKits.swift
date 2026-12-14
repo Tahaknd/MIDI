@@ -4,14 +4,17 @@ import Foundation
 public enum KitColumn: Int, CaseIterable, Sendable {
     case drums, perc, bass, chords, lead, texture, hits, fx
 
-    /// Loop sütunlarının çaldığı iz; one-shot sütunlarında nil
-    public var track: Int? { rawValue < 6 ? rawValue : nil }
+    /// Bu sütundaki loop'ların çaldığı iz (her sütunun kendi izi var)
+    public var track: Int { rawValue }
+    /// Hazır kitlerde bu sütun loop mu çalar
+    public var isLoopColumn: Bool { rawValue < 6 }
 }
 
 public struct KitPad: Hashable, Sendable {
     public enum Action: Hashable, Sendable {
         case loop(SeqLoop)
         case oneShot([SeqNote])   // adım 0'dan çalınır; süre 16'lık cinsinden
+        case empty
     }
     public var label: String
     public var action: Action
@@ -69,7 +72,12 @@ struct Genre {
 // MARK: - Kit üretimi
 
 public enum SoundKits {
-    public static let all: [SoundKit] = genres.map(build)
+    public static let customID = "mykit"
+    /// Hazır türler + kullanıcının sıfırdan doldurduğu boş kit
+    public static let all: [SoundKit] = genres.map(build) + [
+        SoundKit(id: customID, name: "My Kit", bpm: 100, swing: 0, keyName: "",
+                 pads: Array(repeating: Array(repeating: KitPad(label: "", action: .empty), count: 8), count: 8)),
+    ]
 
     public static func kit(_ id: String) -> SoundKit { all.first { $0.id == id } ?? all[0] }
 

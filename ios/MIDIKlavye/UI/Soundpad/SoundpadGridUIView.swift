@@ -28,7 +28,8 @@ final class PadLightView: UIView {
         flashLayer.opacity = 0
         flashLayer.cornerCurve = .continuous
         layer.addSublayer(flashLayer)
-        label.font = .systemFont(ofSize: 9, weight: .heavy)
+        label.font = .systemFont(ofSize: 10, weight: .heavy)
+        label.numberOfLines = 2
         label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
         label.minimumScaleFactor = 0.6
@@ -48,7 +49,7 @@ final class PadLightView: UIView {
         layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: r).cgPath
         CATransaction.commit()
         label.frame = bounds.insetBy(dx: 3, dy: 3)
-        label.isHidden = bounds.width < 40
+        label.isHidden = bounds.width < 34
     }
 
     func setColor(_ c: UIColor, label text: String) {
@@ -93,18 +94,21 @@ final class PadLightView: UIView {
 /// 8×8 soundpad ızgarası. Tüm dokunuşları tek yerden yönetir; ışıkları ekran yenileme hızında ritme göre günceller.
 final class SoundpadGridUIView: UIView {
     var onTap: ((Int, Int, Float) -> Void)?   // sütun, satır, şiddet
+    var onRelease: ((Int, Int) -> Void)?
+    var onEdit: ((Int, Int) -> Void)?
+    var editing = false
     weak var sequencer: Sequencer?
 
     private var cells: [PadLightView] = []    // satır * 8 + sütun
     private var launched: [Int?] = Array(repeating: nil, count: 8)
     private var sounding: [Int?] = Array(repeating: nil, count: 8)
-    private var kitID = ""
+    private var faces: [PadFace] = []
+    private var loopPads: [Bool] = Array(repeating: false, count: 64)
     private var link: CADisplayLink?
     private var lastBeat = -1
     private var pulse: CGFloat = 0
     private var downbeat = false
-    private var held: [ObjectIdentifier: PadLightView] = [:]
-    private var heldBoost: [ObjectIdentifier: CGFloat] = [:]
+    private var held: [ObjectIdentifier: (cell: PadLightView, col: Int, row: Int)] = [:]
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -131,18 +135,15 @@ final class SoundpadGridUIView: UIView {
         }
     }
 
-    func configure(kit: SoundKit, launched: [Int?], sounding: [Int?]) {
+    func configure(faces: [PadFace], loopPads: [Bool], launched: [Int?], sounding: [Int?], editing: Bool) {
         self.launched = launched
         self.sounding = sounding
-        guard kit.id != kitID else { return }
-        kitID = kit.id
-        for r in 0..<8 {
-            for c in 0..<8 {
-                let pad = kit.pad(column: c, row: r)
-                var text = ""
-                if case .oneShot = pad.action { text = pad.label }
-                cells[r * 8 + c].setColor(PadColors.column(c), label: text)
-            }
+        self.loopPads = loopPads
+        self.editing = editing
+        guard faces != self.faces else { return }
+        self.faces = faces
+        for (i, f) in faces.enumerated() where i < cells.count {
+            cells[i].setColor(PadColors.column(f.color), label: f.label)
         }
     }
 
@@ -173,12 +174,15 @@ final class SoundpadGridUIView: UIView {
         pulse *= 0.86
         let t = CACurrentMediaTime()
         let blink = CGFloat(0.5 + 0.5 * sin(t * 2 * .pi * 3.5))
-        let pressed = Set(held.values.map { ObjectIdentifier($0) })
+        let pressed = Set(held.values.map { ObjectIdentifier($0.cell) })
         for r in 0..<8 {
             for c in 0..<8 {
                 let cell = cells[r * 8 + c]
-                var level: CGFloat = 0.24
-                if c < 6 {
+                let i = r * 8 + c
+                let face = i < faces.count ? faces[i] : nil
+                var level: CGFloat = face?.empty == true ? 0.04 : 0.24
+                if editing { level = face?.empty == true ? 0.1 : 0.42 }
+                if loopPads[i] {
                     let isLaunched = launched[c] == r
                     let isSounding = sounding[c] == r
                     if isLaunched && isSounding {
@@ -189,7 +193,7 @@ final class SoundpadGridUIView: UIView {
                         level = 0.3 + blink * 0.45          // duracak
                     }
                 }
-                if pressed.contains(ObjectIdentifier(cell)) { level = 1 }
+                if pressed.contains(ObjectIdentifier(cell)) && face?.empty != true { level = 1 }
                 cell.setLevel(level)
             }
         }
@@ -215,9 +219,16 @@ final class SoundpadGridUIView: UIView {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         for t in touches {
             guard let (c, r, cell) = cellAt(t.location(in: self)) else { continue }
+            if editing {
+                cell.flash(0.6)
+                onEdit?(c, r)
+                continue
+            }
+            let face = r * 8 + c < faces.count ? faces[r * 8 + c] : nil
+            if face?.empty == true { continue }
             let v = velocity(t, cell)
             cell.flash(CGFloat(v))
-            if c >= 6 { held[ObjectIdentifier(t)] = cell }
+            held[ObjectIdentifier(t)] = (cell, c, r)
             onTap?(c, r, v)
         }
     }
@@ -225,7 +236,9 @@ final class SoundpadGridUIView: UIView {
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { end(touches) }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { end(touches) }
     private func end(_ touches: Set<UITouch>) {
-        for t in touches { held.removeValue(forKey: ObjectIdentifier(t)) }
+        for t in touches {
+            if let h = held.removeValue(forKey: ObjectIdentifier(t)) { onRelease?(h.col, h.row) }
+        }
     }
 }
 

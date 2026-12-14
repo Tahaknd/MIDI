@@ -29,6 +29,9 @@ final class AppState: ObservableObject {
     let recordings = RecordingsStore()
     private var pollTimer: Timer?
     private var tapTimes: [Date] = []
+    private var heldKeys: [Int: Int32] = [:]
+    @Published private(set) var padOverrides: [String: PadOverride] = PadOverrideStore.load()
+    @Published var editingPads = false
 
     let audio = AudioController()
     let midi = MIDIManager()
@@ -44,7 +47,6 @@ final class AppState: ObservableObject {
     private var active: [Int32: ActiveNote] = [:]
     private var sustained: Set<Int32> = []
     private var nextKey: Int32 = 1
-    private var midiRepeatTimers: [Int32: DispatchSourceTimer] = [:]
     private var springTimer: Timer?
     private let haptic = UIImpactFeedbackGenerator(style: .rigid)
 
@@ -70,9 +72,6 @@ final class AppState: ObservableObject {
     /// Yalnızca hata ayıklama: CI'da ekran görüntüsü için başlangıç durumu (ör. `-uiMode pads -uiPadStyle grid`)
     private func applyScreenshotFlags() {
         let d = UserDefaults.standard
-        if let m = d.string(forKey: "uiMode"), let mode = PlayMode(rawValue: m) { settings.mode = mode }
-        if let s = d.string(forKey: "uiPadStyle"), let style = PadStyle(rawValue: s) { settings.padStyle = style }
-        if let l = d.string(forKey: "uiPadLayout"), let layout = PadLayout(rawValue: l) { settings.padLayout = layout }
         if let notes = d.string(forKey: "uiPressNotes") {
             pressedNotes = Set(notes.split(separator: ",").compactMap { Int($0) })
             lastNote = pressedNotes.max()
@@ -83,7 +82,7 @@ final class AppState: ObservableObject {
         if d.object(forKey: "uiMod") != nil { modulation = d.float(forKey: "uiMod") }
         if let k = d.string(forKey: "uiKit") { selectKit(k) }
         if let rows = d.string(forKey: "uiLaunch") {
-            for (c, r) in rows.split(separator: ",").enumerated() { if let r = Int(r), r >= 0 { tapSoundpad(column: c, row: r) } }
+            for (c, r) in rows.split(separator: ",").enumerated() { if let r = Int(r), r >= 0 { padDown(column: c, row: r) } }
         }
     }
     #endif
@@ -166,8 +165,6 @@ final class AppState: ObservableObject {
 
     func allNotesOff() {
         for k in Array(active.keys) { noteOff(k) }
-        for (_, t) in midiRepeatTimers { t.cancel() }
-        midiRepeatTimers.removeAll()
         sustained.removeAll()
         sustain = false
         audio.synth.allNotesOff()
@@ -206,93 +203,6 @@ final class AppState: ObservableObject {
         modulation = v
         audio.synth.setModulation(v)
         if !fromMIDI && settings.midiOut { midi.controlChange(1, value: Int(v * 127), channel: settings.midiChannel) }
-    }
-
-    // MARK: Padler
-
-    struct PadHit {
-        let key: Int32
-        let pad: Int
-        let midiNote: Int
-        let channel: Int
-        let sentMIDI: Bool
-        let mode: PadMode
-        let isDrum: Bool
-    }
-
-    func padDown(_ index: Int, velocity: Float) -> PadHit? {
-        guard settings.pads.indices.contains(index) else { return nil }
-        let pad = settings.pads[index]
-        let k = newKey()
-        let channel = pad.isDrum && settings.drumsOnChannel10 ? 10 : settings.midiChannel
-        let send = settings.midiOut
-        let repeatEvery = settings.repeatOn ? settings.repeatInterval : 0
-
-        if send {
-            midi.noteOn(pad.midiNote, velocity: velocity, channel: channel)
-            if repeatEvery > 0 { startMIDIRepeat(key: k, note: pad.midiNote, velocity: velocity, channel: channel, interval: repeatEvery) }
-        }
-        if !send || settings.localSound {
-            var instrument: EngineInstrument?
-            switch pad.source {
-            case .drum(let d): instrument = .drum(d)
-            case .synth(let p): instrument = .synth(p)
-            case .sample(let id): instrument = library.playback(id, oneShot: pad.mode == .oneShot).map { .sample($0) }
-            }
-            if let instrument {
-                audio.synth.noteOn(key: k, note: pad.note, velocity: velocity, instrument: instrument, repeatEvery: repeatEvery)
-                // tek vuruş synth padleri kendiliğinden bırakılır
-                if pad.mode == .oneShot, case .synth = pad.source, repeatEvery == 0 {
-                    let synth = audio.synth
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { synth.noteOff(key: k) }
-                }
-            }
-        }
-        if settings.haptics { haptic.impactOccurred(intensity: CGFloat(0.35 + velocity * 0.65)) }
-        lastNote = pad.midiNote
-        lastVelocity = Int((velocity * 127).rounded())
-        return PadHit(key: k, pad: index, midiNote: pad.midiNote, channel: channel, sentMIDI: send, mode: pad.mode, isDrum: pad.isDrum)
-    }
-
-    func padUp(_ hit: PadHit) {
-        midiRepeatTimers.removeValue(forKey: hit.key)?.cancel()
-        // tekrar açıksa her zaman durdur; değilse yalnızca "basılı tut" modunda
-        if hit.mode == .hold || settings.repeatOn { audio.synth.noteOff(key: hit.key) }
-        if hit.sentMIDI { midi.noteOff(hit.midiNote, channel: hit.channel) }
-    }
-
-    private func startMIDIRepeat(key: Int32, note: Int, velocity: Float, channel: Int, interval: Double) {
-        let timer = DispatchSource.makeTimerSource(queue: .main)
-        timer.schedule(deadline: .now() + interval, repeating: interval, leeway: .milliseconds(1))
-        let midi = self.midi
-        timer.setEventHandler {
-            midi.noteOff(note, channel: channel)
-            midi.noteOn(note, velocity: velocity, channel: channel)
-        }
-        timer.resume()
-        midiRepeatTimers[key] = timer
-    }
-
-    func previewPad(_ pad: Pad) {
-        let k = newKey()
-        var instrument: EngineInstrument?
-        switch pad.source {
-        case .drum(let d): instrument = .drum(d)
-        case .synth(let p): instrument = .synth(p)
-        case .sample(let id): instrument = library.playback(id, oneShot: true).map { .sample($0) }
-        }
-        guard let instrument else { return }
-        audio.synth.noteOn(key: k, note: pad.note, velocity: 0.9, instrument: instrument)
-        let synth = audio.synth
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { synth.noteOff(key: k) }
-    }
-
-    func padLabel(_ pad: Pad) -> String {
-        switch pad.source {
-        case .drum(let d): return Names.drum(d)
-        case .synth(let p): return Names.synth(p) + " " + Theory.name(pad.note, style: settings.labels == .solfege ? .solfege : .letter)
-        case .sample(let id): return library.item(id)?.name ?? String(localized: "(deleted sound)")
-        }
     }
 
     // MARK: Ses önizleme
@@ -355,31 +265,156 @@ final class AppState: ObservableObject {
         sequencer.setTempo(bpm: kit.bpm, swing: kit.swing)
         // çalan loop'lar yeni kitin aynı satırlarıyla bir sonraki ölçüde devam eder
         for t in 0..<Sequencer.trackCount {
-            if let r = launchedRow[t], case .loop(let l) = kit.pad(column: t, row: r).action {
+            guard let r = launchedRow[t] else { continue }
+            if let l = loop(column: t, row: r) {
                 sequencer.launch(track: t, loop: l)
+            } else {
+                launchedRow[t] = nil
+                sequencer.launch(track: t, loop: nil)
             }
         }
         startPolling()
     }
 
-    func tapSoundpad(column: Int, row: Int, velocity: Float = 0.9) {
-        guard (0..<8).contains(column), (0..<8).contains(row) else { return }
+    var kitDisplayName: String {
+        kit.id == SoundKits.customID ? String(localized: "My Kit") : kit.name
+    }
+
+    // MARK: Pad ayarları
+
+    func override(column: Int, row: Int) -> PadOverride? {
+        padOverrides[PadOverride.key(kit: kit.id, column: column, row: row)]
+    }
+
+    func setOverride(_ o: PadOverride?, column: Int, row: Int) {
+        let k = PadOverride.key(kit: kit.id, column: column, row: row)
+        padOverrides[k] = o
+        PadOverrideStore.save(padOverrides)
+        // çalan loop değiştiyse yenile
+        if launchedRow[column] == row {
+            if let l = loop(column: column, row: row) { sequencer.launch(track: column, loop: l) } else { stopColumn(column) }
+        }
+    }
+
+    /// Kitteki tüm özel ayarları sil
+    func resetKitOverrides() {
+        padOverrides = padOverrides.filter { !$0.key.hasPrefix(kit.id + ".") }
+        PadOverrideStore.save(padOverrides)
+    }
+
+    func face(column: Int, row: Int) -> PadFace {
+        if let o = override(column: column, row: row) {
+            let color = o.color ?? column
+            switch o.source {
+            case .empty: return PadFace(color: color, label: "", empty: true, custom: true)
+            case .drum(let d): return PadFace(color: color, label: Names.drum(d), empty: false, custom: true)
+            case .sample(let id):
+                let name = library.item(id)?.name ?? String(localized: "(deleted sound)")
+                return PadFace(color: color, label: (o.mode == .loop ? "⟳ " : "") + name, empty: false, custom: true)
+            }
+        }
         let pad = kit.pad(column: column, row: row)
         switch pad.action {
-        case .loop(let loop):
-            guard let track = KitColumn(rawValue: column)?.track else { return }
-            if launchedRow[track] == row {
-                launchedRow[track] = nil
-                sequencer.launch(track: track, loop: nil)
-            } else {
-                launchedRow[track] = row
-                sequencer.launch(track: track, loop: loop)
-            }
-            startPolling()
+        case .empty: return PadFace(color: column, label: "", empty: true, custom: false)
         case .oneShot(let notes):
-            playOneShot(notes, velocity: velocity)
+            var label = pad.label
+            if notes.count == 1, case .drum(let d) = notes[0].sound { label = Names.drum(d) }
+            else if let fx = Names.fx(pad.label) { label = fx }
+            return PadFace(color: column, label: label, empty: false, custom: false)
+        case .loop: return PadFace(color: column, label: "", empty: false, custom: false)
+        }
+    }
+
+    var faces: [PadFace] {
+        (0..<8).flatMap { r in (0..<8).map { c in face(column: c, row: r) } }
+    }
+
+    /// Bu pad loop mu çalıyor (açılıp kapanan)
+    func isLoopPad(column: Int, row: Int) -> Bool {
+        if let o = override(column: column, row: row) {
+            if case .sample = o.source { return o.mode == .loop }
+            return false
+        }
+        if case .loop = kit.pad(column: column, row: row).action { return true }
+        return false
+    }
+
+    private func loop(column: Int, row: Int) -> SeqLoop? {
+        if let o = override(column: column, row: row) {
+            guard case .sample(let id) = o.source, o.mode == .loop,
+                  let pb = library.playback(id) else { return nil }
+            // örneğin süresine en yakın ölçü sayısı (1, 2, 4, 8)
+            let barSeconds = 240 / settings.tempo
+            let usable = max(0.05, pb.data.duration - pb.trimSeconds)
+            let rawBars = usable / barSeconds
+            let bars = [1, 2, 4, 8].min { abs(Double($0) - rawBars) < abs(Double($1) - rawBars) } ?? 1
+            let steps = bars * 16
+            let ref = SampleRef(data: pb.data, trimSeconds: pb.trimSeconds)
+            return SeqLoop(steps: steps, notes: [SeqNote(step: 0, length: Double(steps), note: 60, velocity: 1, sound: .sample(ref))])
+        }
+        if case .loop(let l) = kit.pad(column: column, row: row).action { return l }
+        return nil
+    }
+
+    // MARK: Çalma
+
+    func padDown(column: Int, row: Int, velocity: Float = 0.9) {
+        guard (0..<8).contains(column), (0..<8).contains(row) else { return }
+        if let o = override(column: column, row: row) {
+            switch o.source {
+            case .empty:
+                return
+            case .drum(let d):
+                playOneShot([SeqNote(step: 0, note: d.gmNote, velocity: 0.95, sound: .drum(d))], velocity: velocity)
+            case .sample(let id):
+                switch o.mode {
+                case .loop: toggleLoop(column: column, row: row)
+                case .oneShot, .hold:
+                    guard let pb = library.playback(id, oneShot: o.mode == .oneShot) else { return }
+                    let k = newKey()
+                    heldKeys[column * 8 + row] = k
+                    audio.synth.noteOn(key: k, note: pb.rootNote, velocity: velocity, instrument: .sample(pb))
+                }
+            }
+        } else {
+            switch kit.pad(column: column, row: row).action {
+            case .empty: return
+            case .loop: toggleLoop(column: column, row: row)
+            case .oneShot(let notes): playOneShot(notes, velocity: velocity)
+            }
         }
         if settings.haptics { haptic.impactOccurred(intensity: CGFloat(0.4 + velocity * 0.6)) }
+    }
+
+    func padUp(column: Int, row: Int) {
+        guard let k = heldKeys.removeValue(forKey: column * 8 + row) else { return }
+        if override(column: column, row: row)?.mode == .hold { audio.synth.noteOff(key: k) }
+    }
+
+    func previewPad(column: Int, row: Int) {
+        if isLoopPad(column: column, row: row), let l = loop(column: column, row: row) {
+            // loop'un ilk ölçüsünü çal
+            let stepSeconds = 60 / settings.tempo / 4
+            for n in l.notes where n.step < 16 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(n.step) * stepSeconds) { [weak self] in
+                    self?.playOneShot([SeqNote(step: 0, length: min(n.length, 16), note: n.note, velocity: n.velocity, sound: n.sound)], velocity: 0.9)
+                }
+            }
+        } else {
+            padDown(column: column, row: row)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.padUp(column: column, row: row) }
+        }
+    }
+
+    private func toggleLoop(column: Int, row: Int) {
+        if launchedRow[column] == row {
+            launchedRow[column] = nil
+            sequencer.launch(track: column, loop: nil)
+        } else if let l = loop(column: column, row: row) {
+            launchedRow[column] = row
+            sequencer.launch(track: column, loop: l)
+        }
+        startPolling()
     }
 
     private func playOneShot(_ notes: [SeqNote], velocity: Float) {
@@ -390,9 +425,10 @@ final class AppState: ObservableObject {
             switch n.sound {
             case .drum(let d): inst = .drum(d)
             case .synth(let p): inst = .synth(p)
+            case .sample(let s): inst = .sample(SamplePlayback(data: s.data, rootNote: n.note, trimSeconds: s.trimSeconds))
             }
             audio.synth.noteOn(key: k, note: n.note, velocity: n.velocity * (0.55 + velocity * 0.45), instrument: inst)
-            if case .synth = n.sound {
+            if n.sound.isReleased {
                 let synth = audio.synth
                 DispatchQueue.main.asyncAfter(deadline: .now() + n.length * stepSeconds) { synth.noteOff(key: k) }
             }
@@ -404,26 +440,32 @@ final class AppState: ObservableObject {
         }
     }
 
-    /// Bir satırın tüm loop'larını başlatır (sahne). Satır zaten çalıyorsa durdurur.
+    /// Bir satırdaki tüm loop padlerini başlatır (sahne). Satır zaten çalıyorsa durdurur.
     func launchScene(_ row: Int) {
-        let loopTracks = (0..<8).compactMap { KitColumn(rawValue: $0)?.track }
-        let allOn = loopTracks.allSatisfy { launchedRow[$0] == row }
-        for t in loopTracks {
+        let cols = (0..<8).filter { isLoopPad(column: $0, row: row) }
+        guard !cols.isEmpty else { return }
+        let allOn = cols.allSatisfy { launchedRow[$0] == row }
+        for c in cols {
             if allOn {
-                launchedRow[t] = nil
-                sequencer.launch(track: t, loop: nil)
-            } else if case .loop(let l) = kit.pad(column: t, row: row).action {
-                launchedRow[t] = row
-                sequencer.launch(track: t, loop: l)
+                launchedRow[c] = nil
+                sequencer.launch(track: c, loop: nil)
+            } else if let l = loop(column: c, row: row) {
+                launchedRow[c] = row
+                sequencer.launch(track: c, loop: l)
             }
         }
         startPolling()
     }
 
+    func sceneLit(_ row: Int) -> Bool {
+        let cols = (0..<8).filter { isLoopPad(column: $0, row: row) }
+        return !cols.isEmpty && cols.allSatisfy { launchedRow[$0] == row }
+    }
+
     func stopColumn(_ column: Int) {
-        guard let t = KitColumn(rawValue: column)?.track, launchedRow[t] != nil else { return }
-        launchedRow[t] = nil
-        sequencer.launch(track: t, loop: nil)
+        guard (0..<8).contains(column), launchedRow[column] != nil else { return }
+        launchedRow[column] = nil
+        sequencer.launch(track: column, loop: nil)
         startPolling()
     }
 
@@ -433,18 +475,10 @@ final class AppState: ObservableObject {
         startPolling()
     }
 
-    /// Ritim (klavye/pad modunda): kitin davul loop'u
-    func toggleRhythm(row: Int? = nil) {
-        if let r = row ?? (launchedRow[0] == nil ? 0 : nil) {
-            if case .loop(let l) = kit.pad(column: 0, row: r).action {
-                launchedRow[0] = r
-                sequencer.launch(track: 0, loop: l)
-            }
-        } else {
-            launchedRow[0] = nil
-            sequencer.launch(track: 0, loop: nil)
-        }
-        startPolling()
+    /// Büyük Başlat butonu: bir şey çalıyorsa hepsini durdurur; yoksa ilk dolu satırı başlatır
+    func playStop() {
+        if anyLoopLaunched { stopAllLoops(); return }
+        if let r = (0..<8).first(where: { r in (0..<8).contains { isLoopPad(column: $0, row: r) } }) { launchScene(r) }
     }
 
     var anyLoopLaunched: Bool { launchedRow.contains { $0 != nil } }

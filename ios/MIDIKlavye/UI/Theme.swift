@@ -138,6 +138,17 @@ extension Names {
         }
     }
 
+    static func fx(_ id: String) -> String? {
+        switch id {
+        case "impact": return String(localized: "Impact")
+        case "rise": return String(localized: "Rise")
+        case "zap": return String(localized: "Zap")
+        case "bell": return String(localized: "Bell")
+        case "sub": return String(localized: "Sub")
+        default: return nil
+        }
+    }
+
     static func columnIcon(_ c: KitColumn) -> String {
         switch c {
         case .drums: return "circle.grid.cross.fill"

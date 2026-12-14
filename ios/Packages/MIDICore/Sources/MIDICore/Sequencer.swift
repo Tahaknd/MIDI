@@ -1,10 +1,23 @@
 import Foundation
 
 /// Bir loop içindeki tek nota. `step` 16'lık nota cinsindendir.
+/// Kullanıcı sesi (örnek) referansı: kimliğe göre karşılaştırılır
+public struct SampleRef: Hashable, @unchecked Sendable {
+    public let data: SampleData
+    public let trimSeconds: Double
+    public init(data: SampleData, trimSeconds: Double = 0) {
+        self.data = data
+        self.trimSeconds = trimSeconds
+    }
+    public static func == (a: SampleRef, b: SampleRef) -> Bool { a.data === b.data && a.trimSeconds == b.trimSeconds }
+    public func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(data)); h.combine(trimSeconds) }
+}
+
 public struct SeqNote: Hashable, Sendable {
     public enum Sound: Hashable, Sendable {
         case synth(SynthPresetID)
         case drum(DrumID)
+        case sample(SampleRef)     // orijinal perdesinde çalar (note = kök)
     }
     public var step: Int
     public var length: Double      // 16'lık cinsinden süre (davullarda yok sayılır)
@@ -203,7 +216,7 @@ public final class Sequencer: @unchecked Sendable {
                 keyCounter = keyCounter &+ 1
                 let key = -2_000_000 - (keyCounter & 0xFFFFF)
                 scheduled.append(Scheduled(countdown: offset + swingDelay, on: true, key: key, note: n))
-                if case .synth = n.sound {
+                if n.sound.needsRelease {
                     let len = max(1, Int(n.length * sps * 0.95))
                     scheduled.append(Scheduled(countdown: offset + swingDelay + len, on: false, key: key, note: n))
                 }
@@ -259,7 +272,25 @@ public final class Sequencer: @unchecked Sendable {
         case .drum(let d):
             e.instrument = 1
             e.preset = Int32(DrumID.allCases.firstIndex(of: d) ?? 0)
+        case .sample(let s):
+            e.instrument = 2
+            e.data = UnsafePointer(s.data.pointer)
+            e.frames = s.data.frames
+            e.srcRate = s.data.sampleRate
+            e.root = Float(n.note)
+            e.loop = false
+            e.oneShot = false
+            e.trimFrames = min(s.data.frames - 1, max(0, Int(s.trimSeconds * s.data.sampleRate)))
         }
         return e
     }
+}
+
+extension SeqNote.Sound {
+    /// Süresi dolunca bırakılması gereken sesler
+    public var isReleased: Bool {
+        if case .drum = self { return false }
+        return true
+    }
+    var needsRelease: Bool { isReleased }
 }

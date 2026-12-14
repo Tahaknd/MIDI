@@ -10,24 +10,10 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Keyboard") {
-                    Picker("Note names", selection: $state.settings.labels) {
-                        ForEach(NoteLabelStyle.allCases, id: \.self) { Text(Names.labelStyle($0)).tag($0) }
-                    }
-                    VStack(alignment: .leading) {
-                        Text("Key width: \(Int(state.settings.keyWidth)) pt")
-                        Slider(value: $state.settings.keyWidth, in: 32...110, step: 1)
-                    }
-                    Picker("Rows", selection: $state.settings.rows) {
-                        Text("Single row").tag(1)
-                        Text("Two rows").tag(2)
-                    }
-                    Toggle("Pitch & mod wheels", isOn: $state.settings.showWheels)
-                    Picker("Pitch bend range", selection: $state.settings.bendRange) {
-                        ForEach([1, 2, 3, 5, 7, 12], id: \.self) { Text("± \($0) semitones").tag($0) }
-                    }
-                    Picker("Velocity", selection: $state.settings.velocityMode) {
-                        ForEach(VelocityMode.allCases, id: \.self) { Text(Names.velocityMode($0)).tag($0) }
+                Section {
+                    NavigationLink { SoundsSheetContent() } label: { Label("My Sounds", systemImage: "waveform") }
+                    Button(role: .destructive) { state.resetKitOverrides() } label: {
+                        Label("Reset all pads in this kit", systemImage: "arrow.uturn.backward")
                     }
                 }
 
@@ -87,6 +73,12 @@ struct SettingsSheet: View {
             }
         }
     }
+}
+
+/// Ayarlar içinden ses kütüphanesi
+private struct SoundsSheetContent: View {
+    @EnvironmentObject var state: AppState
+    var body: some View { SoundsSheet(library: state.library, recorder: state.recorder) }
 }
 
 /// Apple'ın Bluetooth MIDI cihaz eşleştirme ekranı
