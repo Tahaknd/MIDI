@@ -88,7 +88,34 @@ struct PadSetupSheet: View {
                     Text("WAV, MP3, M4A, AIFF… from Files, or record with the microphone. Your sounds stay on this device.")
                 }
 
-                if case .sample = current?.source {
+                if case .sample(let sid) = current?.source, let o = current {
+                    Section {
+                        if let data = library.playback(sid)?.data {
+                            WaveformView(data: data, start: o.start, end: o.end, reverse: o.reverse,
+                                         color: Color(PadColors.column(o.color ?? column)))
+                                .frame(height: 70)
+                                .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                        }
+                        LabeledSlider(title: "Start", value: Binding(get: { o.start }, set: { v in edit { $0.start = min(v, $0.end - 0.02) } }),
+                                      text: percent(o.start))
+                        LabeledSlider(title: "End", value: Binding(get: { o.end }, set: { v in edit { $0.end = max(v, $0.start + 0.02) } }),
+                                      text: percent(o.end))
+                        LabeledSlider(title: "Volume", value: Binding(get: { Double(o.gain) }, set: { v in edit { $0.gain = Float(v) } }),
+                                      text: percent(Double(o.gain)))
+                        Stepper(value: Binding(get: { o.pitch }, set: { v in edit { $0.pitch = v } }), in: -12...12) {
+                            HStack {
+                                Text("Pitch")
+                                Spacer()
+                                Text(o.pitch == 0 ? "0" : String(format: "%+d", o.pitch)).monospacedDigit().foregroundStyle(.secondary)
+                            }
+                        }
+                        Toggle("Reverse", isOn: Binding(get: { o.reverse }, set: { v in edit { $0.reverse = v } }))
+                    } header: {
+                        Text("Edit Sound")
+                    } footer: {
+                        Text("Cut the silence at the start with Start. Pitch is in semitones.")
+                    }
+
                     Section {
                         Picker("Play mode", selection: Binding(get: { current?.mode ?? .oneShot }, set: { setMode($0) })) {
                             Text("One shot").tag(PadOverride.PlayMode.oneShot)
@@ -203,6 +230,14 @@ struct PadSetupSheet: View {
         state.setOverride(o, column: column, row: row)
     }
 
+    private func edit(_ change: (inout PadOverride) -> Void) {
+        guard var o = current else { return }
+        change(&o)
+        state.setOverride(o, column: column, row: row)
+    }
+
+    private func percent(_ v: Double) -> String { "\(Int((v * 100).rounded()))%" }
+
     private func setMode(_ m: PadOverride.PlayMode) {
         guard var o = current else { return }
         o.mode = m
@@ -233,5 +268,50 @@ struct PadSetupSheet: View {
                 if !ok { message = String(localized: "Microphone access was denied. You can allow it in Settings.") }
             }
         }
+    }
+}
+
+private struct LabeledSlider: View {
+    let title: LocalizedStringKey
+    @Binding var value: Double
+    let text: String
+
+    var body: some View {
+        HStack {
+            Text(title).frame(width: 70, alignment: .leading)
+            Slider(value: $value, in: 0...1).accessibilityLabel(Text(title))
+            Text(text).font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(width: 40, alignment: .trailing)
+        }
+    }
+}
+
+/// Ses dalga şekli; kırpılan kısımlar soluk
+struct WaveformView: View {
+    let data: SampleData
+    let start: Double
+    let end: Double
+    let reverse: Bool
+    let color: Color
+
+    var body: some View {
+        Canvas { ctx, size in
+            let bars = max(1, Int(size.width / 3))
+            let per = max(1, data.frames / bars)
+            for b in 0..<bars {
+                let src = reverse ? bars - 1 - b : b
+                var peak: Float = 0
+                let from = src * per
+                var i = from
+                let stride = max(1, per / 64)
+                while i < min(data.frames, from + per) { peak = max(peak, abs(data[i])); i += stride }
+                let h = max(1, CGFloat(min(1, peak)) * size.height)
+                let x = CGFloat(b) * 3
+                let frac = Double(b) / Double(bars)
+                let inside = frac >= start && frac <= end
+                ctx.fill(Path(roundedRect: CGRect(x: x, y: (size.height - h) / 2, width: 2, height: h), cornerRadius: 1),
+                         with: .color(inside ? color : Color.secondary.opacity(0.3)))
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

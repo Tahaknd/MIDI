@@ -17,6 +17,14 @@ struct SettingsSheet: View {
                     }
                 }
 
+                if !state.userKits.isEmpty {
+                    Section("Saved Kits") {
+                        ForEach(state.userKits) { k in
+                            KitRow(kit: k)
+                        }
+                    }
+                }
+
                 Section("Pads") {
                     Toggle("Haptic feedback", isOn: $state.settings.haptics)
                     Toggle("Send drums on MIDI channel 10", isOn: $state.settings.drumsOnChannel10)
@@ -71,6 +79,38 @@ struct SettingsSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+        }
+    }
+}
+
+/// Kayıtlı kit: yeniden adlandır / sil
+private struct KitRow: View {
+    @EnvironmentObject var state: AppState
+    let kit: UserKit
+    @State private var renaming = false
+    @State private var name = ""
+    @State private var confirmDelete = false
+
+    var body: some View {
+        HStack {
+            Image(systemName: "star.fill").foregroundStyle(.yellow)
+            Text(kit.name)
+            Spacer()
+            Text("\(Int(kit.tempo)) BPM").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            Menu {
+                Button { name = kit.name; renaming = true } label: { Label("Rename", systemImage: "pencil") }
+                Button(role: .destructive) { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
+            } label: { Image(systemName: "ellipsis.circle") }
+        }
+        .alert("Rename", isPresented: $renaming) {
+            TextField("Kit name", text: $name)
+            Button("Save") { state.renameKit(kit.id, to: name) }
+            Button("Cancel", role: .cancel) {}
+        }
+        .confirmationDialog("Delete this kit?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { state.deleteKit(kit.id) }
+        } message: {
+            Text("Your sounds stay in My Sounds.")
         }
     }
 }

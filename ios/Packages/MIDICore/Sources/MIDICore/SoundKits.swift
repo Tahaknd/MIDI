@@ -31,6 +31,15 @@ public struct SoundKit: Identifiable, Sendable {
     public let pads: [[KitPad]]
 
     public func pad(column: Int, row: Int) -> KitPad { pads[column][row] }
+
+    public init(id: String, name: String, bpm: Double, swing: Double, keyName: String, pads: [[KitPad]]) {
+        self.id = id
+        self.name = name
+        self.bpm = bpm
+        self.swing = swing
+        self.keyName = keyName
+        self.pads = pads
+    }
 }
 
 // MARK: - Tür tanımları

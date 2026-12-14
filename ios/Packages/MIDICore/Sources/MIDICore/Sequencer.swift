@@ -5,11 +5,18 @@ import Foundation
 public struct SampleRef: Hashable, @unchecked Sendable {
     public let data: SampleData
     public let trimSeconds: Double
-    public init(data: SampleData, trimSeconds: Double = 0) {
+    public let endSeconds: Double?
+    /// Perde kaydırma (yarım ses)
+    public let pitch: Int
+    public init(data: SampleData, trimSeconds: Double = 0, endSeconds: Double? = nil, pitch: Int = 0) {
         self.data = data
         self.trimSeconds = trimSeconds
+        self.endSeconds = endSeconds
+        self.pitch = pitch
     }
-    public static func == (a: SampleRef, b: SampleRef) -> Bool { a.data === b.data && a.trimSeconds == b.trimSeconds }
+    public static func == (a: SampleRef, b: SampleRef) -> Bool {
+        a.data === b.data && a.trimSeconds == b.trimSeconds && a.endSeconds == b.endSeconds && a.pitch == b.pitch
+    }
     public func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(data)); h.combine(trimSeconds) }
 }
 
@@ -50,7 +57,9 @@ public struct SeqLoop: Hashable, Sendable {
 /// - Loop'lar global ölçüye hizalıdır: akor yürüyüşleri izler arasında hep uyumlu kalır.
 /// Arayüz metotları herhangi bir iş parçacığından çağrılabilir; `process` yalnızca ses iş parçacığındandır.
 public final class Sequencer: @unchecked Sendable {
-    public static let trackCount = 8
+    /// 8 sütun izi + 1 looper izi
+    public static let trackCount = 9
+    public static let looperTrack = 8
 
     private let lock = NSLock()
 
@@ -61,6 +70,8 @@ public final class Sequencer: @unchecked Sendable {
     private var pendingSwing: Double = 0
     private var pendingMetronome = false
     private var pendingStopAll = false
+    private var pendingGain: [Float] = Array(repeating: 1, count: trackCount)
+    private var pendingMute: [Bool] = Array(repeating: false, count: trackCount)
     private var dirty = true
 
     // ses iş parçacığı durumu
@@ -70,10 +81,13 @@ public final class Sequencer: @unchecked Sendable {
     private var bpm: Double = 120
     private var swing: Double = 0
     private var metronome = false
+    private var gain: [Float] = Array(repeating: 1, count: trackCount)
+    private var mute: [Bool] = Array(repeating: false, count: trackCount)
     private var running = false
     private var stepCounter = 0          // çalınmış 16'lık sayısı (bir sonraki çalınacak adım)
     private var samplesToNextStep: Double = 0
     private var keyCounter: Int32 = 0
+    private var lastSPS: Double = 0
 
     private struct Scheduled {
         var countdown: Int
@@ -89,6 +103,8 @@ public final class Sequencer: @unchecked Sendable {
         public var queuedOn: [Bool] = Array(repeating: false, count: Sequencer.trackCount)
         public var queuedOff: [Bool] = Array(repeating: false, count: Sequencer.trackCount)
         public var step = 0
+        /// 16'lık cinsinden kesirli konum (kayıt için)
+        public var position: Double = 0
         public var running = false
     }
     private var snapshot = Snapshot()
@@ -121,6 +137,16 @@ public final class Sequencer: @unchecked Sendable {
         lock.unlock()
     }
 
+    /// İz ses seviyesi (0...1) ve sessize alma; bir sonraki notadan itibaren geçerli
+    public func setMix(track: Int, gain g: Float, muted: Bool) {
+        guard (0..<Sequencer.trackCount).contains(track) else { return }
+        lock.lock()
+        pendingGain[track] = min(max(g, 0), 1)
+        pendingMute[track] = muted
+        dirty = true
+        lock.unlock()
+    }
+
     public func stopAll() {
         lock.lock()
         pendingStopAll = true
@@ -143,6 +169,8 @@ public final class Sequencer: @unchecked Sendable {
                 bpm = pendingBPM
                 swing = pendingSwing
                 metronome = pendingMetronome
+                gain = pendingGain
+                mute = pendingMute
                 if pendingStopAll {
                     pendingStopAll = false
                     for i in 0..<Sequencer.trackCount { loops[i] = nil; queued[i] = nil; queuedSet[i] = false }
@@ -176,6 +204,7 @@ public final class Sequencer: @unchecked Sendable {
         }
 
         let sps = sampleRate * 60 / bpm / 4
+        lastSPS = sps
         var offset = 0
         while true {
             let wait = Int(samplesToNextStep.rounded(.up))
@@ -210,9 +239,10 @@ public final class Sequencer: @unchecked Sendable {
         // swing: tek numaralı 16'lıklar geciktirilir
         let swingDelay = step % 2 == 1 ? Int(swing * sps * 0.5) : 0
         for t in 0..<Sequencer.trackCount {
-            guard let loop = loops[t] else { continue }
+            guard let loop = loops[t], !mute[t] else { continue }
             let local = step % loop.steps
-            for n in loop.notes where n.step == local {
+            for var n in loop.notes where n.step == local {
+                n.velocity *= gain[t]
                 keyCounter = keyCounter &+ 1
                 let key = -2_000_000 - (keyCounter & 0xFFFFF)
                 scheduled.append(Scheduled(countdown: offset + swingDelay, on: true, key: key, note: n))
@@ -255,6 +285,8 @@ public final class Sequencer: @unchecked Sendable {
             snapshot.queuedOff[i] = q && target == nil && loops[i] != nil
         }
         snapshot.step = max(0, stepCounter - 1)
+        let sps = lastSPS > 0 ? lastSPS : 1
+        snapshot.position = running ? Double(stepCounter) - samplesToNextStep / sps : 0
         snapshot.running = running
         lock.unlock()
     }
@@ -275,9 +307,9 @@ public final class Sequencer: @unchecked Sendable {
         case .sample(let s):
             e.instrument = 2
             e.data = UnsafePointer(s.data.pointer)
-            e.frames = s.data.frames
+            e.frames = SynthEngine.endFrame(s.data, s.endSeconds)
             e.srcRate = s.data.sampleRate
-            e.root = Float(n.note)
+            e.root = Float(n.note - s.pitch)
             e.loop = false
             e.oneShot = false
             e.trimFrames = min(s.data.frames - 1, max(0, Int(s.trimSeconds * s.data.sampleRate)))

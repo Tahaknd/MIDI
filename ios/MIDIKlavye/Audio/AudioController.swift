@@ -8,6 +8,9 @@ final class AudioController {
     private(set) var synth: SynthEngine
     private var observers: [NSObjectProtocol] = []
     private var recordingMode = false
+    private let filter = AVAudioUnitEQ(numberOfBands: 1)
+    private let delay = AVAudioUnitDelay()
+    private let reverb = AVAudioUnitReverb()
 
     init() {
         let session = AVAudioSession.sharedInstance()
@@ -60,7 +63,23 @@ final class AudioController {
             return noErr
         }
         engine.attach(node)
-        engine.connect(node, to: engine.mainMixerNode, format: format)
+        // efekt zinciri: kaynak → filtre → delay → reverb → mikser
+        let band = filter.bands[0]
+        band.filterType = .lowPass
+        band.frequency = 20000
+        band.bandwidth = 0.6
+        band.bypass = false
+        filter.globalGain = 0
+        delay.wetDryMix = 0
+        delay.feedback = 35
+        delay.lowPassCutoff = 6000
+        reverb.loadFactoryPreset(.largeHall)
+        reverb.wetDryMix = 0
+        for u in [filter, delay, reverb] as [AVAudioNode] { engine.attach(u) }
+        engine.connect(node, to: filter, format: format)
+        engine.connect(filter, to: delay, format: format)
+        engine.connect(delay, to: reverb, format: format)
+        engine.connect(reverb, to: engine.mainMixerNode, format: format)
         sourceNode = node
     }
 
@@ -73,6 +92,24 @@ final class AudioController {
         } catch {
             print("Ses motoru başlatılamadı: \(error)")
         }
+    }
+
+    // MARK: Efektler
+
+    /// 0 = kapalı (filtre tamamen açık), 1 = çok boğuk
+    func setFilter(_ amount: Float) {
+        let a = min(max(amount, 0), 1)
+        // logaritmik: 20 kHz → 250 Hz
+        filter.bands[0].frequency = 20000 * powf(250 / 20000, a)
+        filter.bands[0].bandwidth = 0.5 + a * 0.8
+    }
+
+    func setReverb(_ amount: Float) { reverb.wetDryMix = min(max(amount, 0), 1) * 60 }
+
+    /// Delay süresi tempoya göre (noktalı 8'lik)
+    func setDelay(_ amount: Float, bpm: Double) {
+        delay.delayTime = min(2, 60 / bpm * 0.75)
+        delay.wetDryMix = min(max(amount, 0), 1) * 45
     }
 
     // MARK: Performans kaydı (çıkan sesin tamamı → .m4a)

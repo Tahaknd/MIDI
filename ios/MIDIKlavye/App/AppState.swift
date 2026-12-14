@@ -17,7 +17,7 @@ final class AppState: ObservableObject {
     @Published var padEditing = false
 
     // Soundpad / ritim
-    @Published private(set) var kit: SoundKit
+    @Published var kit: SoundKit
     @Published private(set) var launchedRow: [Int?] = Array(repeating: nil, count: Sequencer.trackCount)
     @Published private(set) var soundingRow: [Int?] = Array(repeating: nil, count: Sequencer.trackCount)
     @Published private(set) var transportRunning = false
@@ -29,8 +29,23 @@ final class AppState: ObservableObject {
     let recordings = RecordingsStore()
     private var pollTimer: Timer?
     private var tapTimes: [Date] = []
-    private var heldKeys: [Int: Int32] = [:]
-    @Published private(set) var padOverrides: [String: PadOverride] = PadOverrideStore.load()
+    var heldKeys: [Int: Int32] = [:]
+    @Published var padOverrides: [String: PadOverride] = PadOverrideStore.load()
+    @Published var userKits: [UserKit] = UserKit.load()
+    @Published var mix: [MixChannel] = AppState.loadMix() { didSet { applyMix(); AppState.saveMix(mix) } }
+    @Published var fxFilter: Float = 0 { didSet { audio.setFilter(fxFilter) } }
+    @Published var fxReverb: Float = 0 { didSet { audio.setReverb(fxReverb) } }
+    @Published var fxDelay: Float = 0 { didSet { audio.setDelay(fxDelay, bpm: settings.tempo) } }
+    // looper
+    @Published var looperState: LooperState = .idle
+    @Published var looperBars = 2
+    @Published var looperLayers: [[SeqNote]] = []
+    @Published var looperProgress: Double = 0
+    var looperStart: Double = 0
+    var looperTake: [SeqNote] = []
+    var looperHeld: [Int: (index: Int, start: Double)] = [:]
+    var reversedCache: [UUID: SampleData] = [:]
+    @Published var showOnboarding = !UserDefaults.standard.bool(forKey: "onboarded.v1")
     @Published var editingPads = false
 
     let audio = AudioController()
@@ -48,7 +63,7 @@ final class AppState: ObservableObject {
     private var sustained: Set<Int32> = []
     private var nextKey: Int32 = 1
     private var springTimer: Timer?
-    private let haptic = UIImpactFeedbackGenerator(style: .rigid)
+    let haptic = UIImpactFeedbackGenerator(style: .rigid)
 
     init() {
         let loaded = AppSettings.load()
@@ -63,6 +78,8 @@ final class AppState: ObservableObject {
         haptic.prepare()
         sequencer.setTempo(bpm: settings.tempo, swing: kit.swing)
         sequencer.setMetronome(settings.metronome)
+        applyMix()
+        if kit.id != settings.kitID, let uk = userKits.first(where: { $0.id == settings.kitID }) { kit = AppState.makeKit(uk) }
         #if DEBUG
         applyScreenshotFlags()
         #endif
@@ -80,6 +97,7 @@ final class AppState: ObservableObject {
         if d.bool(forKey: "uiSustain") { sustain = true }
         if d.object(forKey: "uiPitch") != nil { pitchBend = d.float(forKey: "uiPitch") }
         if d.object(forKey: "uiMod") != nil { modulation = d.float(forKey: "uiMod") }
+        if d.string(forKey: "uiKit") != nil || d.bool(forKey: "uiNoOnboarding") { showOnboarding = false }
         if let k = d.string(forKey: "uiKit") { selectKit(k) }
         if let rows = d.string(forKey: "uiLaunch") {
             for (c, r) in rows.split(separator: ",").enumerated() { if let r = Int(r), r >= 0 { padDown(column: c, row: r) } }
@@ -91,7 +109,11 @@ final class AppState: ObservableObject {
         settings.save()
         if settings.volume != old.volume { audio.synth.setVolume(settings.volume) }
         if settings.bendRange != old.bendRange { audio.synth.bendRangeCents = Float(settings.bendRange * 100) }
-        if settings.tempo != old.tempo { sequencer.setTempo(bpm: settings.tempo, swing: kit.swing) }
+        if settings.tempo != old.tempo {
+            sequencer.setTempo(bpm: settings.tempo, swing: kit.swing)
+            audio.setDelay(fxDelay, bpm: settings.tempo)
+            storeKitTempo()
+        }
         if settings.metronome != old.metronome { sequencer.setMetronome(settings.metronome) }
         if settings.instrument != old.instrument || settings.midiOut != old.midiOut || settings.midiChannel != old.midiChannel {
             allNotesOff()
@@ -104,7 +126,7 @@ final class AppState: ObservableObject {
         midi.destinationID = settings.midiDestination
     }
 
-    private func newKey() -> Int32 {
+    func newKey() -> Int32 {
         nextKey = nextKey >= Int32.max - 1 ? 1 : nextKey + 1
         return nextKey
     }
@@ -259,7 +281,7 @@ final class AppState: ObservableObject {
 
     func selectKit(_ id: String) {
         guard id != kit.id || settings.kitID != id else { return }
-        kit = SoundKits.kit(id)
+        kit = lookupKit(id)
         settings.kitID = id
         settings.tempo = kit.bpm
         sequencer.setTempo(bpm: kit.bpm, swing: kit.swing)
@@ -341,16 +363,15 @@ final class AppState: ObservableObject {
 
     private func loop(column: Int, row: Int) -> SeqLoop? {
         if let o = override(column: column, row: row) {
-            guard case .sample(let id) = o.source, o.mode == .loop,
-                  let pb = library.playback(id) else { return nil }
+            guard o.mode == .loop, var note = sampleNote(o), case .sample(let ref) = note.sound else { return nil }
             // örneğin süresine en yakın ölçü sayısı (1, 2, 4, 8)
             let barSeconds = 240 / settings.tempo
-            let usable = max(0.05, pb.data.duration - pb.trimSeconds)
+            let usable = max(0.05, (ref.endSeconds ?? ref.data.duration) - ref.trimSeconds) * pow(2, -Double(o.pitch) / 12)
             let rawBars = usable / barSeconds
             let bars = [1, 2, 4, 8].min { abs(Double($0) - rawBars) < abs(Double($1) - rawBars) } ?? 1
             let steps = bars * 16
-            let ref = SampleRef(data: pb.data, trimSeconds: pb.trimSeconds)
-            return SeqLoop(steps: steps, notes: [SeqNote(step: 0, length: Double(steps), note: 60, velocity: 1, sound: .sample(ref))])
+            note.length = Double(steps)
+            return SeqLoop(steps: steps, notes: [note])
         }
         if case .loop(let l) = kit.pad(column: column, row: row).action { return l }
         return nil
@@ -365,28 +386,40 @@ final class AppState: ObservableObject {
             case .empty:
                 return
             case .drum(let d):
-                playOneShot([SeqNote(step: 0, note: d.gmNote, velocity: 0.95, sound: .drum(d))], velocity: velocity)
-            case .sample(let id):
+                let notes = [SeqNote(step: 0, note: d.gmNote, velocity: 0.95, sound: .drum(d))]
+                playOneShot(notes, velocity: velocity, column: column)
+                recordHit(notes, velocity: velocity, column: column, row: row, hold: false)
+            case .sample:
                 switch o.mode {
                 case .loop: toggleLoop(column: column, row: row)
                 case .oneShot, .hold:
-                    guard let pb = library.playback(id, oneShot: o.mode == .oneShot) else { return }
+                    guard let note = sampleNote(o) else { return }
+                    if mix[column].muted { break }
                     let k = newKey()
                     heldKeys[column * 8 + row] = k
-                    audio.synth.noteOn(key: k, note: pb.rootNote, velocity: velocity, instrument: .sample(pb))
+                    let inst: EngineInstrument
+                    if case .sample(let ref) = note.sound {
+                        inst = .sample(SamplePlayback(data: ref.data, rootNote: 60 - o.pitch, trimSeconds: ref.trimSeconds,
+                                                      oneShot: o.mode == .oneShot, endSeconds: ref.endSeconds))
+                    } else { return }
+                    audio.synth.noteOn(key: k, note: 60, velocity: velocity * o.gain * mix[column].gain, instrument: inst)
+                    recordHit([note], velocity: velocity, column: column, row: row, hold: o.mode == .hold)
                 }
             }
         } else {
             switch kit.pad(column: column, row: row).action {
             case .empty: return
             case .loop: toggleLoop(column: column, row: row)
-            case .oneShot(let notes): playOneShot(notes, velocity: velocity)
+            case .oneShot(let notes):
+                playOneShot(notes, velocity: velocity, column: column)
+                recordHit(notes, velocity: velocity, column: column, row: row, hold: false)
             }
         }
         if settings.haptics { haptic.impactOccurred(intensity: CGFloat(0.4 + velocity * 0.6)) }
     }
 
     func padUp(column: Int, row: Int) {
+        finishHeldHit(column: column, row: row)
         guard let k = heldKeys.removeValue(forKey: column * 8 + row) else { return }
         if override(column: column, row: row)?.mode == .hold { audio.synth.noteOff(key: k) }
     }
@@ -417,7 +450,7 @@ final class AppState: ObservableObject {
         startPolling()
     }
 
-    private func playOneShot(_ notes: [SeqNote], velocity: Float) {
+    func playOneShot(_ notes: [SeqNote], velocity: Float, column: Int? = nil) {
         let stepSeconds = 60 / settings.tempo / 4
         for n in notes {
             let k = newKey()
@@ -427,7 +460,12 @@ final class AppState: ObservableObject {
             case .synth(let p): inst = .synth(p)
             case .sample(let s): inst = .sample(SamplePlayback(data: s.data, rootNote: n.note, trimSeconds: s.trimSeconds))
             }
-            audio.synth.noteOn(key: k, note: n.note, velocity: n.velocity * (0.55 + velocity * 0.45), instrument: inst)
+            var vel = n.velocity * (0.55 + velocity * 0.45)
+            if let column {
+                if mix[column].muted { continue }
+                vel *= mix[column].gain
+            }
+            audio.synth.noteOn(key: k, note: n.note, velocity: vel, instrument: inst)
             if n.sound.isReleased {
                 let synth = audio.synth
                 DispatchQueue.main.asyncAfter(deadline: .now() + n.length * stepSeconds) { synth.noteOff(key: k) }
@@ -472,12 +510,20 @@ final class AppState: ObservableObject {
     func stopAllLoops() {
         launchedRow = Array(repeating: nil, count: Sequencer.trackCount)
         sequencer.stopAll()
+        // looper katmanları saklanır; Looper butonu ya da Başlat tekrar çalar
+        if (looperState == .recording || looperState == .overdub) && !looperTake.isEmpty { looperLayers.append(looperTake) }
+        looperTake = []
+        looperHeld = [:]
+        looperState = .idle
         startPolling()
     }
 
     /// Büyük Başlat butonu: bir şey çalıyorsa hepsini durdurur; yoksa ilk dolu satırı başlatır
+    func playStopAll() { playStop() }
+
     func playStop() {
-        if anyLoopLaunched { stopAllLoops(); return }
+        if anyLoopLaunched || looperState != .idle { stopAllLoops(); return }
+        if !looperLayers.isEmpty { looperButton(); return }
         if let r = (0..<8).first(where: { r in (0..<8).contains { isLoopPad(column: $0, row: r) } }) { launchScene(r) }
     }
 
@@ -496,7 +542,7 @@ final class AppState: ObservableObject {
         settings.tempo = min(240, max(40, (60 / avg).rounded()))
     }
 
-    private func startPolling() {
+    func startPolling() {
         guard pollTimer == nil else { pollOnce(); return }
         pollTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.pollOnce() }
@@ -511,8 +557,9 @@ final class AppState: ObservableObject {
             sounding[t] = st.playing[t] ? (launchedRow[t] ?? sounding[t]) : nil
         }
         if sounding != soundingRow { soundingRow = sounding }
+        looperTick(st)
         if st.running != transportRunning { transportRunning = st.running }
-        let idle = !st.running && !anyLoopLaunched && !st.queuedOn.contains(true)
+        let idle = !st.running && !anyLoopLaunched && !st.queuedOn.contains(true) && !looperActive
         if idle {
             pollTimer?.invalidate()
             pollTimer = nil

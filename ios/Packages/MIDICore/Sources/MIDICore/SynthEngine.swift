@@ -21,6 +21,11 @@ public final class SampleData: @unchecked Sendable {
 
     public subscript(i: Int) -> Float { pointer[i] }
 
+    /// Ters çevrilmiş kopya
+    public func reversed() -> SampleData {
+        SampleData(samples: (0..<frames).reversed().map { pointer[$0] }, sampleRate: sampleRate)
+    }
+
     deinit { pointer.deallocate() }
 }
 
@@ -37,13 +42,17 @@ public struct SamplePlayback {
     public var loop: Bool
     public var trimSeconds: Double
     public var oneShot: Bool
+    /// Örneğin bittiği yer (saniye); nil = dosyanın sonu
+    public var endSeconds: Double?
 
-    public init(data: SampleData, rootNote: Int, loop: Bool = false, trimSeconds: Double = 0, oneShot: Bool = false) {
+    public init(data: SampleData, rootNote: Int, loop: Bool = false, trimSeconds: Double = 0, oneShot: Bool = false,
+                endSeconds: Double? = nil) {
         self.data = data
         self.rootNote = rootNote
         self.loop = loop
         self.trimSeconds = trimSeconds
         self.oneShot = oneShot
+        self.endSeconds = endSeconds
     }
 }
 
@@ -195,7 +204,7 @@ public final class SynthEngine: @unchecked Sendable {
         case .sample(let s):
             e.instrument = 2
             e.data = UnsafePointer(s.data.pointer)
-            e.frames = s.data.frames
+            e.frames = SynthEngine.endFrame(s.data, s.endSeconds)
             e.srcRate = s.data.sampleRate
             e.root = Float(s.rootNote)
             e.loop = s.loop
@@ -234,6 +243,11 @@ public final class SynthEngine: @unchecked Sendable {
             queueCount += 1
         }
         lock.unlock()
+    }
+
+    static func endFrame(_ d: SampleData, _ end: Double?) -> Int {
+        guard let end else { return d.frames }
+        return min(d.frames, max(2, Int(end * d.sampleRate)))
     }
 
     /// Çalan ses sayısı (yaklaşık, test/hata ayıklama için)

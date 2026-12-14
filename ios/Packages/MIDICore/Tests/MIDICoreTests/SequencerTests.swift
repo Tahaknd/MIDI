@@ -69,4 +69,16 @@ final class SequencerTests: XCTestCase {
         _ = render(e, seconds: 1)
         XCTAssertLessThan(render(e, seconds: 0.2).reduce(0) { max($0, abs($1)) }, 0.01)
     }
+
+    func testMutedTrackIsSilentAndLooperTrackPlays() {
+        let e = SynthEngine(sampleRate: sr)
+        e.sequencer.setTempo(bpm: 120)
+        let kick = SeqNote(step: 0, note: 36, velocity: 1, sound: .drum(.kick))
+        e.sequencer.launch(track: Sequencer.looperTrack, loop: SeqLoop(steps: 16, notes: [kick]))
+        XCTAssertGreaterThan(render(e, seconds: 1).reduce(0) { max($0, abs($1)) }, 0.1)
+        e.sequencer.setMix(track: Sequencer.looperTrack, gain: 1, muted: true)
+        _ = render(e, seconds: 2.2)
+        XCTAssertLessThan(render(e, seconds: 1.8).reduce(0) { max($0, abs($1)) }, 0.01)
+        XCTAssertGreaterThan(e.sequencer.state.position, 16)
+    }
 }

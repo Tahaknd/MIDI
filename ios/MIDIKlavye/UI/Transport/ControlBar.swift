@@ -7,6 +7,11 @@ struct ControlBar: View {
     @Binding var showRecordings: Bool
     @Binding var showSettings: Bool
     var compact: Bool
+    @State private var naming = false
+    @State private var newName = ""
+    @State private var shareURL: URL?
+    @State private var importing = false
+    @State private var errorText: String?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -28,6 +33,29 @@ struct ControlBar: View {
             .frame(minWidth: 0)
         }
         .background(Color(hex: 0x0A0B0D))
+        .alert("Save Kit As", isPresented: $naming) {
+            TextField("Kit name", text: $newName)
+            Button("Save") { state.saveKitAs(newName) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Saves this kit with all your pad sounds under a new name.")
+        }
+        .alert("Kit", isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(errorText ?? "") }
+        .sheet(item: Binding(get: { shareURL.map(ShareItem.init) }, set: { if $0 == nil { shareURL = nil } })) { item in
+            ActivityView(items: [item.url])
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
+            guard case .success(let urls) = result, let url = urls.first else { return }
+            guard url.pathExtension.lowercased() == "midikit" else {
+                errorText = String(localized: "Choose a .midikit file.")
+                return
+            }
+            Task {
+                do { try await state.importKit(from: url) } catch { errorText = String(localized: "This kit file could not be opened.") }
+            }
+        }
     }
 
     // MARK: Parçalar
@@ -49,6 +77,20 @@ struct ControlBar: View {
                     }
                 }
             }
+            if !state.userKits.isEmpty {
+                Section("Saved Kits") {
+                    Picker("Saved Kits", selection: Binding(get: { state.kit.id }, set: { state.selectKit($0) })) {
+                        ForEach(state.userKits) { k in Label(k.name, systemImage: "star.fill").tag(k.id) }
+                    }
+                }
+            }
+            Section {
+                Button { newName = ""; naming = true } label: { Label("Save Kit As…", systemImage: "square.and.arrow.down.on.square") }
+                Button {
+                    do { shareURL = try state.exportKit() } catch { errorText = String(localized: "The kit could not be exported.") }
+                } label: { Label("Share Kit…", systemImage: "square.and.arrow.up") }
+                Button { importing = true } label: { Label("Open Kit File…", systemImage: "folder") }
+            }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 caption("Style")
@@ -66,7 +108,7 @@ struct ControlBar: View {
     }
 
     private var playButton: some View {
-        let on = state.anyLoopLaunched
+        let on = state.anyLoopLaunched || state.looperState != .idle
         let color = on ? Color(hex: 0xFF5470) : Color(PadColors.column(3))
         return Button { state.playStop() } label: {
             HStack(spacing: 8) {
@@ -171,4 +213,18 @@ struct ControlBar: View {
         let s = Int(t)
         return String(format: "%d:%02d", s / 60, s % 60)
     }
+}
+
+private struct ShareItem: Identifiable {
+    let url: URL
+    var id: String { url.path }
+}
+
+/// Paylaşım ekranı (AirDrop, Mesajlar, Dosyalar…)
+struct ActivityView: UIViewControllerRepresentable {
+    let items: [Any]
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }

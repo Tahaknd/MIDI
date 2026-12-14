@@ -9,6 +9,10 @@ struct MIDIKlavyeApp: App {
             ContentView()
                 .environmentObject(state)
                 .preferredColorScheme(.dark)
+                .onOpenURL { url in
+                    guard url.pathExtension.lowercased() == "midikit" else { return }
+                    Task { try? await state.importKit(from: url) }
+                }
                 .onAppear {
                     UIApplication.shared.isIdleTimerDisabled = true  // çalarken ekran kararmasın
                     #if DEBUG
