@@ -13,7 +13,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "7"
+    CURRENT_PROJECT_VERSION: "8"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ZB2L72NPRS
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -34,7 +34,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, tr, de, es, fr, it, pt-BR, ru, ja, ko, zh-Hans]
+        CFBundleLocalizations: [en, tr, de, es, fr, it, pt-BR, ru, ja, ko, zh-Hans, zh-Hant, ar, hi, id, th, vi, ms, pl, cs, ro, nl, sv, da, uk]
         LSApplicationCategoryType: public.app-category.music
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:

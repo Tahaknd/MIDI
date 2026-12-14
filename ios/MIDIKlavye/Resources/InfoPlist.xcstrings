@@ -69,6 +69,90 @@
             "state": "translated",
             "value": "麦克风用于录制你自己的声音。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم الميكروفون لتسجيل أصواتك الخاصة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon se používá k nahrávání tvých vlastních zvuků."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonen bruges til at optage dine egne lyde."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माइक्रोफ़ोन का उपयोग आपकी अपनी आवाज़ें रिकॉर्ड करने के लिए होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon dipakai untuk merekam suaramu sendiri."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon digunakan untuk merakam bunyi anda sendiri."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De microfoon wordt gebruikt om je eigen geluiden op te nemen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon służy do nagrywania Twoich własnych dźwięków."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microfonul este folosit pentru a-ți înregistra propriile sunete."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonen används för att spela in dina egna ljud."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้ไมโครโฟนเพื่ออัดเสียงของคุณเอง"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мікрофон використовується для запису твоїх власних звуків."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro được dùng để thu âm thanh của riêng bạn."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麥克風用於錄製你自己的聲音。"
+          }
         }
       }
     },
@@ -139,6 +223,90 @@
             "state": "translated",
             "value": "用于将你的演奏视频保存到“照片”。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم لحفظ فيديوهات عزفك في الصور."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slouží k ukládání videí tvých vystoupení do Fotek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges til at gemme dine videoer i Fotos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी परफ़ॉर्मेंस के वीडियो फ़ोटो में सेव करने के लिए उपयोग होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipakai untuk menyimpan video permainanmu ke Foto."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menyimpan video persembahan anda ke Foto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt gebruikt om je optreden-video's in Foto's te bewaren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Służy do zapisywania wideo z Twoich występów w Zdjęciach."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosit pentru a salva videoclipurile interpretărilor tale în Poze."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Används för att spara dina videor i Bilder."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เพื่อบันทึกวิดีโอการเล่นของคุณลงในรูปภาพ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується для збереження твоїх відео у Фото."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để lưu video màn trình diễn của bạn vào Ảnh."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將你的演奏影片儲存到「照片」。"
+          }
         }
       }
     },
@@ -208,6 +376,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "用于连接蓝牙 MIDI 键盘和控制器。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم لربط لوحات ومتحكمات Bluetooth MIDI."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slouží k připojení Bluetooth MIDI klávesnic a kontrolerů."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges til at forbinde Bluetooth MIDI-keyboards og -controllere."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth MIDI कीबोर्ड और कंट्रोलर जोड़ने के लिए उपयोग होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipakai untuk menghubungkan keyboard dan kontroler Bluetooth MIDI."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menyambung papan kekunci dan pengawal Bluetooth MIDI."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt gebruikt om Bluetooth MIDI-keyboards en -controllers te verbinden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Służy do łączenia klawiatur i kontrolerów Bluetooth MIDI."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosit pentru a conecta claviaturi și controlere Bluetooth MIDI."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Används för att ansluta Bluetooth MIDI-keyboards och -kontroller."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เชื่อมต่อคีย์บอร์ดและคอนโทรลเลอร์ Bluetooth MIDI"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується для підключення Bluetooth MIDI-клавіатур і контролерів."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để kết nối bàn phím và bộ điều khiển Bluetooth MIDI."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於連接藍牙 MIDI 鍵盤與控制器。"
           }
         }
       }
