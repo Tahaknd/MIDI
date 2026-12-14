@@ -13,7 +13,7 @@ out = subprocess.run([sys.executable, os.path.join(HERE, 'extract.py')], capture
 keys = set(eval(l) for l in out.splitlines() if l.strip())
 keys = {k for k in keys if '\\(' not in k}
 keys.add('Could not read: %@')
-NO_TRANSLATE = {'KLAVYE','MIDI','SUS','808 Kick','808 Snare','MIDI Klavye','gearshape.fill','tray.full.fill','·','REC','BPM','minus','plus','M','arrow.uturn.backward','trash','MIDI KLAVYE'}
+NO_TRANSLATE = {'KLAVYE','MIDI','SUS','808 Kick','808 Snare','MIDI Klavye','gearshape.fill','tray.full.fill','·','REC','BPM','minus','plus','M','arrow.uturn.backward','trash','MIDI KLAVYE','TAP'}
 missing = sorted(k for k in keys if k not in T and k not in NO_TRANSLATE)
 unused = sorted(k for k in T if k not in keys)
 print('missing:', missing); print('unused:', unused)

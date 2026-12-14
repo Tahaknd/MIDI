@@ -190,6 +190,12 @@ struct MixerSheet: View {
         NavigationStack {
             List {
                 Section {
+                    Label {
+                        Text("The mixer sets how loud each column is. Example: turn the drums down so your melody stands out, or press M to silence the bass completely. It also changes the volume of your Looper recording.")
+                            .font(.subheadline)
+                    } icon: { Image(systemName: "slider.vertical.3").foregroundStyle(Color(PadColors.ring)) }
+                }
+                Section {
                     ForEach(0..<Sequencer.trackCount, id: \.self) { t in
                         HStack(spacing: 12) {
                             let color = t < 8 ? Color(PadColors.column(t)) : Color.white

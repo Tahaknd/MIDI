@@ -29,6 +29,8 @@ final class AppState: ObservableObject {
     let recordings = RecordingsStore()
     private var pollTimer: Timer?
     private var tapTimes: [Date] = []
+    /// TAP'e art arda kaç kez dokunuldu (ekranda gösterilir)
+    @Published private(set) var tapCount = 0
     var heldKeys: [Int: Int32] = [:]
     @Published var padOverrides: [String: PadOverride] = PadOverrideStore.load()
     @Published var userKits: [UserKit] = UserKit.load()
@@ -104,6 +106,7 @@ final class AppState: ObservableObject {
         if d.object(forKey: "uiPitch") != nil { pitchBend = d.float(forKey: "uiPitch") }
         if d.object(forKey: "uiMod") != nil { modulation = d.float(forKey: "uiMod") }
         if d.string(forKey: "uiKit") != nil || d.bool(forKey: "uiNoOnboarding") { showOnboarding = false }
+        if d.bool(forKey: "selfTest") { Task { @MainActor in await SelfTest.run(self) } }
         if let k = d.string(forKey: "uiKit") { selectKit(k) }
         if let rows = d.string(forKey: "uiLaunch") {
             for (c, r) in rows.split(separator: ",").enumerated() { if let r = Int(r), r >= 0 { padDown(column: c, row: r) } }
@@ -120,7 +123,11 @@ final class AppState: ObservableObject {
             audio.setDelay(fxDelay, bpm: settings.tempo)
             storeKitTempo()
         }
-        if settings.metronome != old.metronome { sequencer.setMetronome(settings.metronome) }
+        if settings.metronome != old.metronome {
+            sequencer.setMetronome(settings.metronome)
+            audio.start()
+            startPolling()
+        }
         if settings.instrument != old.instrument || settings.midiOut != old.midiOut || settings.midiChannel != old.midiChannel {
             allNotesOff()
         }
@@ -547,6 +554,15 @@ final class AppState: ObservableObject {
     func tapTempo() {
         let now = Date()
         tapTimes = tapTimes.filter { now.timeIntervalSince($0) < 2.5 } + [now]
+        tapCount = tapTimes.count
+        haptic.impactOccurred()
+        // her dokunuşta kısa bir tık: basıldığını duy
+        playOneShot([SeqNote(step: 0, note: 37, velocity: 0.6, sound: .drum(.rim))], velocity: 0.7)
+        let count = tapTimes.count
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            if self.tapCount == count { self.tapCount = 0 }
+        }
         guard tapTimes.count >= 3 else { return }
         let intervals = zip(tapTimes.dropFirst(), tapTimes).map { $0.timeIntervalSince($1) }
         let avg = intervals.reduce(0, +) / Double(intervals.count)

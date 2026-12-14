@@ -94,6 +94,32 @@ final class AudioController {
         }
     }
 
+    // MARK: Seviye ölçer (otomatik test için)
+
+    private let meterLock = NSLock()
+    private var meterPeak: Float = 0
+
+    func startMeter() {
+        start()
+        reverb.removeTap(onBus: 0)
+        reverb.installTap(onBus: 0, bufferSize: 1024, format: nil) { [weak self] buffer, _ in
+            guard let self, let ch = buffer.floatChannelData else { return }
+            var p: Float = 0
+            for c in 0..<Int(buffer.format.channelCount) {
+                for i in 0..<Int(buffer.frameLength) { p = max(p, abs(ch[c][i])) }
+            }
+            self.meterLock.lock(); self.meterPeak = max(self.meterPeak, p); self.meterLock.unlock()
+        }
+    }
+
+    /// Son okumadan beri en yüksek seviye
+    func takePeak() -> Float {
+        meterLock.lock(); defer { meterLock.unlock() }
+        let p = meterPeak
+        meterPeak = 0
+        return p
+    }
+
     // MARK: Efektler
 
     /// 0 = kapalı (filtre tamamen açık), 1 = çok boğuk

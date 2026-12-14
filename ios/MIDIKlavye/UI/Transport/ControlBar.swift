@@ -12,6 +12,7 @@ struct ControlBar: View {
     @State private var shareURL: URL?
     @State private var importing = false
     @State private var errorText: String?
+    @State private var showHelp = false
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -27,12 +28,14 @@ struct ControlBar: View {
                        title: state.editingPads ? "Done" : "Edit Pads", on: state.editingPads,
                        tint: PadColors.column(7)) { state.editingPads.toggle() }
                 toggle(icon: "gearshape.fill", title: "Settings", on: false) { showSettings = true }
+                toggle(icon: "questionmark.circle.fill", title: "Help", on: false, tint: PadColors.column(7)) { showHelp = true }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, compact ? 6 : 10)
             .frame(minWidth: 0)
         }
         .background(Color(hex: 0x0A0B0D))
+        .sheet(isPresented: $showHelp) { HelpSheet() }
         .alert("Save Kit As", isPresented: $naming) {
             TextField("Kit name", text: $newName)
             Button("Save") { state.saveKitAs(newName) }
@@ -138,13 +141,19 @@ struct ControlBar: View {
             .accessibilityElement(children: .combine)
             stepButton("plus") { state.nudgeTempo(1) }.accessibilityLabel(Text("Tempo up"))
             Button { state.tapTempo() } label: {
-                Text("TAP").font(.system(size: compact ? 13 : 15, weight: .black, design: .rounded))
-                    .foregroundStyle(.black)
-                    .frame(width: compact ? 46 : 54, height: height - 12)
-                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(PadColors.ring)))
+                VStack(spacing: 0) {
+                    Text("TAP").font(.system(size: compact ? 12 : 14, weight: .black, design: .rounded))
+                    Text(state.tapCount == 0 ? "tempo" : (state.tapCount < 3 ? "\(state.tapCount)/3" : "✓"))
+                        .font(.system(size: 9, weight: .heavy))
+                }
+                .foregroundStyle(.black)
+                .frame(width: compact ? 50 : 58, height: height - 12)
+                .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(state.tapCount > 0 ? Color.white : Color(PadColors.ring)))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Tap tempo"))
+            .accessibilityHint(Text("Tap 3 or more times to the beat to set the tempo"))
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 6)

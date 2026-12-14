@@ -191,7 +191,7 @@ public final class Sequencer: @unchecked Sendable {
 
         if !running {
             // ilk loop: hemen başla
-            if queuedSet.contains(where: { $0 }) && queued.contains(where: { $0 != nil }) {
+            if (queuedSet.contains(where: { $0 }) && queued.contains(where: { $0 != nil })) || metronome {
                 running = true
                 stepCounter = 0
                 samplesToNextStep = 0
@@ -231,7 +231,7 @@ public final class Sequencer: @unchecked Sendable {
                 queued[i] = nil
                 queuedSet[i] = false
             }
-            if !loops.contains(where: { $0 != nil }) {
+            if !loops.contains(where: { $0 != nil }) && !metronome {
                 running = false
                 return
             }

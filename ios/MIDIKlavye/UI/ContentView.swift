@@ -73,7 +73,7 @@ private struct OnboardingView: View {
     private struct Card { let icon: String; let color: UIColor; let title: LocalizedStringKey; let text: LocalizedStringKey }
     private let cards: [Card] = [
         Card(icon: "square.grid.3x3.fill", color: PadColors.column(3), title: "Tap a pad",
-             text: "Colored pads start loops in time. Tap again to stop. The bottom rows are one-shot hits and effects."),
+             text: "Pads in the first 6 columns start loops in time. Tap again to stop. The last 2 columns, Hits and FX, play once per tap."),
         Card(icon: "repeat.circle.fill", color: UIColor.systemPink, title: "Make your own loop",
              text: "Tap Record Loop and play pads: what you play repeats. Tap again to add another layer."),
         Card(icon: "slider.horizontal.3", color: PadColors.column(7), title: "Your sounds on any pad",

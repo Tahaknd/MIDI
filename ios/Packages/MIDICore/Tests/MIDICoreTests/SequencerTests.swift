@@ -81,4 +81,22 @@ final class SequencerTests: XCTestCase {
         XCTAssertLessThan(render(e, seconds: 1.8).reduce(0) { max($0, abs($1)) }, 0.01)
         XCTAssertGreaterThan(e.sequencer.state.position, 16)
     }
+
+    func testMetronomeClicksWithoutLoops() {
+        let e = SynthEngine(sampleRate: sr)
+        e.sequencer.setTempo(bpm: 120)
+        e.sequencer.setMetronome(true)
+        let out = render(e, seconds: 2)
+        XCTAssertTrue(e.sequencer.state.running)
+        XCTAssertGreaterThan(out.reduce(0) { max($0, abs($1)) }, 0.05)
+        // 120 BPM: 2 sn'de 4 tık; her yarım saniyede ses olmalı
+        for k in 0..<4 {
+            let start = Int(Double(k) * 0.5 * sr)
+            let seg = out[start..<min(out.count, start + Int(0.08 * sr))]
+            XCTAssertGreaterThan(seg.reduce(0) { max($0, abs($1)) }, 0.02, "tık \(k)")
+        }
+        e.sequencer.setMetronome(false)
+        _ = render(e, seconds: 2.5)
+        XCTAssertFalse(e.sequencer.state.running)
+    }
 }

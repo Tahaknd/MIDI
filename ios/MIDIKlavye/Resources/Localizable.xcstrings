@@ -839,6 +839,134 @@
         }
       }
     },
+    "Adds an echo that repeats in time with the tempo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempoya uygun tekrar eden bir eko ekler."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt ein Echo hinzu, das im Tempo wiederholt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un eco que se repite a tempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute un écho qui se répète en rythme."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunge un’eco che si ripete a tempo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona um eco que se repete no tempo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляет эхо, повторяющееся в темп."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンポに合わせて繰り返すエコーを加えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "템포에 맞춰 반복되는 에코를 더합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入随速度重复的回声。"
+          }
+        }
+      }
+    },
+    "Adds room sound, as if you were playing in a big hall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük bir salonda çalıyormuşsun gibi oda yankısı ekler."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt Raumklang hinzu, als würdest du in einer großen Halle spielen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade sonido de sala, como en un gran auditorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute un son de salle, comme dans une grande salle."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunge l’ambiente, come in una grande sala."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona som de ambiente, como em um grande salão."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляет звучание зала, будто вы играете в большом зале."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなホールで演奏しているような響きを加えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "큰 홀에서 연주하는 듯한 울림을 더합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入房间混响，就像在大厅里演奏。"
+          }
+        }
+      }
+    },
     "All devices": {
       "localizations": {
         "tr": {
@@ -1546,6 +1674,70 @@
         }
       }
     },
+    "Bottom bar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt şerit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untere Leiste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra inferior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre du bas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra inferiore"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra inferior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нижняя панель"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下のバー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하단 바"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底部栏"
+          }
+        }
+      }
+    },
     "Built-in Sounds": {
       "localizations": {
         "tr": {
@@ -1798,6 +1990,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "请选择 .midikit 文件。"
+          }
+        }
+      }
+    },
+    "Choose a music style. Every style fills the 64 pads with its own drums, bass, chords and melodies. My Kit starts empty for your own sounds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir müzik tarzı seç. Her tarz 64 padi kendi davul, bas, akor ve melodileriyle doldurur. Kendi Kitim, kendi seslerin için boş başlar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Musikstil. Jeder Stil füllt die 64 Pads mit eigenen Drums, Bass, Akkorden und Melodien. „Mein Kit“ ist leer für deine eigenen Sounds."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un estilo. Cada estilo llena los 64 pads con su batería, bajo, acordes y melodías. Mi kit empieza vacío para tus sonidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un style. Chaque style remplit les 64 pads de batterie, basse, accords et mélodies. Mon kit est vide pour vos propres sons."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli uno stile. Ogni stile riempie i 64 pad con batteria, basso, accordi e melodie. Il mio kit è vuoto per i tuoi suoni."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um estilo. Cada estilo preenche os 64 pads com bateria, baixo, acordes e melodias. Meu kit começa vazio para seus sons."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите стиль. Каждый стиль заполняет 64 пэда своими ударными, басом, аккордами и мелодиями. «Мой набор» пустой — для ваших звуков."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽スタイルを選びます。スタイルごとに64個のパッドがドラム・ベース・コード・メロディで埋まります。マイキットは自分の音用に空です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 스타일을 고르세요. 스타일마다 64개 패드가 드럼, 베이스, 코드, 멜로디로 채워집니다. 내 키트는 내 사운드용으로 비어 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择音乐风格。每种风格都会用自己的鼓、贝斯、和弦和旋律填满 64 个打击垫。“我的套件”为空，用来放你自己的声音。"
           }
         }
       }
@@ -2182,6 +2438,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "彩色打击垫按节拍启动循环，再点一次停止。底部几行是单次打击和效果。"
+          }
+        }
+      }
+    },
+    "Column names": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sütun adları"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spaltennamen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombres de columna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noms des colonnes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomi delle colonne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomes das colunas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Названия столбцов"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列の名前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열 이름"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列名称"
           }
         }
       }
@@ -3082,6 +3402,70 @@
         }
       }
     },
+    "Each column is one instrument (its name is on top). The first 6 columns are loops: tap a pad to start it, tap again to stop. It starts on the next bar, in time; one pad plays per column. The last 2 columns, Hits and FX, play once per tap.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sütun bir enstrüman (adı üstünde yazar). İlk 6 sütun loop'tur: başlatmak için bir pada dokun, durdurmak için tekrar dokun. Bir sonraki ölçüde tempoda başlar; her sütunda aynı anda bir pad çalar. Son 2 sütun, Vuruşlar ve Efekt, her dokunuşta bir kez çalar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Spalte ist ein Instrument (Name oben). Die ersten 6 Spalten sind Loops: Pad antippen zum Starten, erneut zum Stoppen. Start im nächsten Takt; pro Spalte spielt ein Pad. Die letzten 2 Spalten, Hits und FX, spielen pro Tippen einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada columna es un instrumento (nombre arriba). Las 6 primeras son loops: toca un pad para iniciar y otra vez para parar. Empieza en el siguiente compás; suena un pad por columna. Las 2 últimas, Golpes y FX, suenan una vez por toque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque colonne est un instrument (nom en haut). Les 6 premières sont des boucles : touchez un pad pour lancer, à nouveau pour arrêter. Départ à la mesure suivante ; un pad par colonne. Les 2 dernières, Coups et FX, jouent une fois par toucher."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni colonna è uno strumento (nome in alto). Le prime 6 sono loop: tocca un pad per avviarlo, di nuovo per fermarlo. Parte alla battuta successiva; suona un pad per colonna. Le ultime 2, Colpi e FX, suonano una volta per tocco."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada coluna é um instrumento (nome em cima). As 6 primeiras são loops: toque em um pad para iniciar e de novo para parar. Começa no próximo compasso; toca um pad por coluna. As 2 últimas, Batidas e FX, tocam uma vez por toque."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждый столбец — инструмент (название сверху). Первые 6 — лупы: коснитесь пэда для старта, снова — для остановки. Старт со следующего такта; в столбце играет один пэд. Последние 2, Удары и FX, звучат один раз на касание."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列ごとに1つの楽器です（名前は上）。最初の6列はループ：パッドをタップで開始、もう一度で停止。次の小節から始まり、各列で1つだけ鳴ります。最後の2列（ヒットとFX）はタップごとに1回鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 열은 하나의 악기입니다(이름은 위). 처음 6개 열은 루프: 패드를 누르면 시작, 다시 누르면 정지. 다음 마디에서 시작하며 열마다 한 패드만 재생됩니다. 마지막 2개 열(히트, FX)은 누를 때마다 한 번 재생됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每一列是一种乐器（名称在上方）。前 6 列是循环：点按打击垫开始，再点停止。从下一小节开始，每列同时只播放一个。最后 2 列（打击和效果）每点一次播放一次。"
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "tr": {
@@ -3914,6 +4298,70 @@
         }
       }
     },
+    "Help": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardım"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aiuto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuda"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Справка"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルプ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도움말"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助"
+          }
+        }
+      }
+    },
     "Hidden": {
       "localizations": {
         "tr": {
@@ -4230,6 +4678,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "按住演奏"
+          }
+        }
+      }
+    },
+    "How fast the music plays (beats per minute). − and + change it by 1, hold them to change it by 10.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müziğin hızı (dakikadaki vuruş). − ve + 1'er değiştirir, basılı tutarsan 10'ar değişir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie schnell die Musik läuft (Schläge pro Minute). − und + ändern um 1, gedrückt halten um 10."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo rápido que suena (pulsos por minuto). − y + cambian 1; mantén pulsado para 10."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vitesse de la musique (battements par minute). − et + changent de 1, maintenez pour 10."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La velocità della musica (battiti al minuto). − e + cambiano di 1, tieni premuto per 10."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A velocidade da música (batidas por minuto). − e + mudam 1; segure para mudar 10."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость музыки (ударов в минуту). − и + меняют на 1, удержание — на 10."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽の速さ（1分あたりの拍数）。−と+で1ずつ、長押しで10ずつ変わります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 속도(분당 박자 수). −와 +는 1씩, 길게 누르면 10씩 바뀝니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音乐的速度（每分钟节拍数）。− 和 + 每次改 1，按住每次改 10。"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl çalışır?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert’s"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode d’emploi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come funziona"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funciona"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как это работает"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使い方"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 방법"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用说明"
           }
         }
       }
@@ -5322,6 +5898,70 @@
         }
       }
     },
+    "Listen to, rename, share or delete your recordings. Video turns a recording into a vertical video with the glowing pads, ready for TikTok and Reels.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarını dinle, yeniden adlandır, paylaş ya da sil. Video, kaydı yanan padlerle dikey bir videoya çevirir; TikTok ve Reels için hazır."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahmen anhören, umbenennen, teilen oder löschen. Video macht daraus ein Hochformat-Video mit leuchtenden Pads, bereit für TikTok und Reels."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escucha, renombra, comparte o borra tus grabaciones. Vídeo crea un vídeo vertical con los pads iluminados, listo para TikTok y Reels."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoutez, renommez, partagez ou supprimez vos enregistrements. Vidéo crée une vidéo verticale avec les pads lumineux, prête pour TikTok et Reels."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta, rinomina, condividi o elimina le registrazioni. Video crea un video verticale con i pad luminosi, pronto per TikTok e Reels."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouça, renomeie, compartilhe ou apague suas gravações. Vídeo cria um vídeo vertical com os pads acesos, pronto para TikTok e Reels."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слушайте, переименовывайте, делитесь или удаляйте записи. «Видео» делает вертикальный ролик со светящимися пэдами для TikTok и Reels."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音を聴く・名前変更・共有・削除。「ビデオ」で光るパッド付きの縦型動画にでき、TikTokやReelsにすぐ使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "녹음을 듣고, 이름을 바꾸고, 공유하거나 삭제하세요. 비디오는 빛나는 패드가 담긴 세로 영상을 만들어 TikTok과 릴스에 바로 올릴 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收听、重命名、分享或删除录音。“视频”会生成带发光打击垫的竖屏视频，可直接发到 TikTok 和 Reels。"
+          }
+        }
+      }
+    },
     "Loading %@…": {
       "localizations": {
         "tr": {
@@ -5839,6 +6479,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "制作你自己的循环"
+          }
+        }
+      }
+    },
+    "Makes the sound darker and muffled, like music behind a wall. Slide it up and back down for a build-up and drop.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi boğuklaştırır, duvarın arkasından gelen müzik gibi. Yükseliş ve drop etkisi için yukarı kaydırıp geri indir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macht den Klang dunkler und dumpf, wie Musik hinter einer Wand. Hoch- und wieder runterziehen für Build-up und Drop."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace el sonido más oscuro y apagado, como música tras una pared. Súbelo y bájalo para un build-up y drop."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rend le son plus sombre et étouffé, comme derrière un mur. Montez puis redescendez pour une montée et un drop."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rende il suono più scuro e ovattato, come dietro un muro. Alzalo e riabbassalo per un build-up e un drop."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixa o som mais escuro e abafado, como música atrás de uma parede. Suba e desça para um build-up e drop."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делает звук глухим, как музыка за стеной. Поднимите и опустите для нарастания и дропа."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音をこもらせ、壁の向こうの音楽のようにします。上げて戻すとビルドアップとドロップになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소리를 어둡고 먹먹하게 만듭니다, 벽 너머 음악처럼. 올렸다 내리면 빌드업과 드롭이 됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让声音变暗变闷，像隔着墙的音乐。推上去再拉回来就是铺垫和 drop。"
           }
         }
       }
@@ -8211,6 +8915,70 @@
         }
       }
     },
+    "Pad grid": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padler"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pad-Raster"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuadrícula de pads"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grille de pads"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Griglia dei pad"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grade de pads"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сетка пэдов"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッド"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패드 그리드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打击垫网格"
+          }
+        }
+      }
+    },
     "Pad type": {
       "localizations": {
         "tr": {
@@ -8335,6 +9103,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "打击垫"
+          }
+        }
+      }
+    },
+    "Pads in the first 6 columns start loops in time. Tap again to stop. The last 2 columns, Hits and FX, play once per tap.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk 6 sütundaki padler loop'ları tempoda başlatır. Durdurmak için tekrar dokun. Son 2 sütun, Vuruşlar ve Efekt, her dokunuşta bir kez çalar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pads in den ersten 6 Spalten starten Loops im Takt. Erneut tippen zum Stoppen. Die letzten 2 Spalten, Hits und FX, spielen pro Tippen einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los pads de las 6 primeras columnas inician loops a tempo. Toca otra vez para parar. Las 2 últimas, Golpes y FX, suenan una vez por toque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les pads des 6 premières colonnes lancent des boucles en rythme. Touchez à nouveau pour arrêter. Les 2 dernières, Coups et FX, jouent une fois par toucher."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I pad delle prime 6 colonne avviano loop a tempo. Tocca di nuovo per fermarli. Le ultime 2, Colpi e FX, suonano una volta per tocco."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os pads das 6 primeiras colunas iniciam loops no tempo. Toque de novo para parar. As 2 últimas, Batidas e FX, tocam uma vez por toque."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пэды первых 6 столбцов запускают лупы в темпе. Коснитесь снова, чтобы остановить. Последние 2, Удары и FX, звучат один раз на касание."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の6列のパッドはテンポに合わせてループを開始。もう一度タップで停止。最後の2列（ヒットとFX）はタップごとに1回鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 6개 열의 패드는 템포에 맞춰 루프를 시작합니다. 다시 누르면 멈춥니다. 마지막 2개 열(히트, FX)은 누를 때마다 한 번 재생됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前 6 列的打击垫按节拍启动循环，再点一次停止。最后 2 列（打击和效果）每点一次播放一次。"
           }
         }
       }
@@ -8787,6 +9619,70 @@
         }
       }
     },
+    "Play / Stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlat / Durdur"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start / Stopp"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir / Parar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture / Stop"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia / Ferma"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar / Parar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Старт / Стоп"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生 / 停止"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 / 정지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放 / 停止"
+          }
+        }
+      }
+    },
     "Play Loop": {
       "localizations": {
         "tr": {
@@ -9039,6 +9935,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "敲击打击垫，自动重复"
+          }
+        }
+      }
+    },
+    "Play starts the first row of loops. Stop silences everything.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlat ilk satırdaki loop'ları çalar. Durdur her şeyi susturur."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start spielt die erste Reihe Loops. Stopp schaltet alles stumm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir inicia la primera fila de loops. Parar lo silencia todo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture lance la première rangée de boucles. Stop coupe tout."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia fa partire la prima riga di loop. Ferma silenzia tutto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar inicia a primeira linha de loops. Parar silencia tudo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Старт запускает первый ряд лупов. Стоп выключает всё."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生で1行目のループが始まります。停止ですべて止まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생은 첫 줄 루프를 시작합니다. 정지는 모두 멈춥니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放会启动第一行循环。停止让一切静音。"
           }
         }
       }
@@ -9810,6 +10770,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "录音"
+          }
+        }
+      }
+    },
+    "Records everything you hear as an audio file. Tap again to stop. Find it in Recordings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyduğun her şeyi ses dosyası olarak kaydeder. Durdurmak için tekrar dokun. Kayıtlar'da bulursun."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimmt alles Hörbare als Audiodatei auf. Erneut tippen zum Stoppen. Zu finden unter Aufnahmen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graba todo lo que oyes como archivo de audio. Toca otra vez para parar. Está en Grabaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre tout ce que vous entendez en fichier audio. Touchez à nouveau pour arrêter. Voir Enregistrements."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra tutto ciò che senti come file audio. Tocca di nuovo per fermare. Lo trovi in Registrazioni."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grava tudo o que você ouve como arquivo de áudio. Toque de novo para parar. Fica em Gravações."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записывает всё, что звучит, в аудиофайл. Нажмите снова, чтобы остановить. Ищите в «Записях»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聞こえるすべてをオーディオファイルに録音します。もう一度タップで停止。「録音」にあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "들리는 모든 소리를 오디오 파일로 녹음합니다. 다시 누르면 멈춥니다. 녹음에서 찾을 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把你听到的一切录成音频文件。再点一次停止。在“录音”中查看。"
           }
         }
       }
@@ -11222,6 +12246,70 @@
         }
       }
     },
+    "Sets how loud each column is. Turn the drums down, or press M to silence an instrument.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sütunun ses seviyesini ayarlar. Davulu kıs ya da bir enstrümanı susturmak için M'ye bas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt die Lautstärke jeder Spalte fest. Drums leiser oder M zum Stummschalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta el volumen de cada columna. Baja la batería o pulsa M para silenciar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règle le volume de chaque colonne. Baissez la batterie ou appuyez sur M pour couper."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regola il volume di ogni colonna. Abbassa la batteria o premi M per silenziare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta o volume de cada coluna. Abaixe a bateria ou toque em M para silenciar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Громкость каждого столбца. Сделайте ударные тише или нажмите M для отключения."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列ごとの音量を決めます。ドラムを下げたり、Mでミュートしたり。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열마다 볼륨을 정합니다. 드럼을 줄이거나 M으로 음소거하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置每一列的音量。调低鼓声，或按 M 静音某个乐器。"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "tr": {
@@ -11602,6 +12690,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享音频"
+          }
+        }
+      }
+    },
+    "Show the intro again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanıtımı tekrar göster"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einführung erneut zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver la introducción otra vez"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoir l’introduction"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra di nuovo l’introduzione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a introdução de novo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать вступление снова"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紹介をもう一度見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소개 다시 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次显示介绍"
           }
         }
       }
@@ -12246,6 +13398,70 @@
         }
       }
     },
+    "Starts the whole row at once: all instruments of that row together.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm satırı birden başlatır: o satırdaki bütün enstrümanlar birlikte çalar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet die ganze Reihe auf einmal: alle Instrumente dieser Reihe zusammen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia toda la fila a la vez: todos los instrumentos de esa fila juntos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance toute la rangée d’un coup : tous ses instruments ensemble."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia tutta la riga insieme: tutti gli strumenti di quella riga."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia a linha inteira de uma vez: todos os instrumentos dela juntos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускает весь ряд сразу: все инструменты этого ряда вместе."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その行全体を一度に開始します：行のすべての楽器が一緒に鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 줄 전체를 한꺼번에 시작합니다: 그 줄의 모든 악기가 함께 연주됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次启动整行：该行所有乐器一起播放。"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "tr": {
@@ -12823,65 +14039,68 @@
       }
     },
     "TAP": {
+      "shouldTranslate": false
+    },
+    "Tap 3 or more times to the beat to set the tempo": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VUR"
+            "value": "Tempoyu ayarlamak için ritme göre 3 veya daha fazla kez dokun"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "TAP"
+            "value": "Tippe 3-mal oder öfter im Takt, um das Tempo festzulegen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "TAP"
+            "value": "Toca 3 o más veces al ritmo para fijar el tempo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "TAP"
+            "value": "Touchez 3 fois ou plus en rythme pour régler le tempo"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "TAP"
+            "value": "Tocca 3 o più volte a tempo per impostare il tempo"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TAP"
+            "value": "Toque 3 ou mais vezes no ritmo para definir o tempo"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "ТАП"
+            "value": "Коснитесь 3 или более раз в ритм, чтобы задать темп"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "タップ"
+            "value": "リズムに合わせて3回以上タップするとテンポが決まります"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "탭"
+            "value": "박자에 맞춰 3번 이상 누르면 템포가 정해집니다"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "敲击"
+            "value": "跟着节拍点按 3 次以上来设定速度"
           }
         }
       }
@@ -13014,6 +14233,70 @@
         }
       }
     },
+    "Tap Record Loop and play pads: after 1, 2, 4 or 8 bars, what you played repeats by itself. Tap Add Layer to play more on top. Undo removes the last layer, Clear removes everything.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop kaydet'e dokun ve padlere vur: 1, 2, 4 ya da 8 ölçü sonra çaldığın şey kendi kendine tekrar eder. Üstüne çalmak için Katman ekle'ye dokun. Geri al son katmanı, Temizle hepsini siler."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Loop aufnehmen“ und spiele: Nach 1, 2, 4 oder 8 Takten wiederholt sich dein Spiel von selbst. „Ebene hinzufügen“ spielt weitere dazu. Rückgängig entfernt die letzte Ebene, Löschen alles."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca Grabar loop y toca pads: tras 1, 2, 4 u 8 compases, lo que tocaste se repite solo. Añadir capa para tocar encima. Deshacer quita la última capa, Borrar todo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez Enregistrer une boucle et jouez : après 1, 2, 4 ou 8 mesures, ce que vous avez joué se répète. Ajouter une couche pour jouer par-dessus. Annuler retire la dernière, Effacer tout."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca Registra loop e suona: dopo 1, 2, 4 o 8 battute ciò che hai suonato si ripete da solo. Aggiungi livello per suonare sopra. Annulla toglie l’ultimo, Cancella tutto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em Gravar loop e toque os pads: após 1, 2, 4 ou 8 compassos, o que você tocou se repete sozinho. Adicionar camada para tocar por cima. Desfazer remove a última, Limpar tudo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Записать луп» и играйте: через 1, 2, 4 или 8 тактов сыгранное повторяется само. «Добавить слой» — играть поверх. «Отменить» убирает последний слой, «Очистить» — всё."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ループを録音」をタップして演奏：1・2・4・8小節後に演奏が自動で繰り返します。「レイヤーを追加」で重ねて演奏。取り消すで最後のレイヤー、消去ですべて削除。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "루프 녹음을 누르고 패드를 치세요: 1, 2, 4, 8마디 뒤 연주가 저절로 반복됩니다. 레이어 추가로 위에 더 연주하세요. 실행 취소는 마지막 레이어, 지우기는 전부 삭제합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按“录制循环”并敲击：1、2、4 或 8 小节后，你弹的会自动重复。点“添加一层”在上面继续弹。撤销删除最后一层，清除删除全部。"
+          }
+        }
+      }
+    },
     "Tap Record Loop and play pads: what you play repeats. Tap again to add another layer.": {
       "localizations": {
         "tr": {
@@ -13074,6 +14357,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "点按“录制循环”并敲击打击垫：你弹的会重复。再点一次添加新的一层。"
+          }
+        }
+      }
+    },
+    "Tap a column name to stop that instrument.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O enstrümanı durdurmak için sütun adına dokun."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Spaltennamen, um das Instrument zu stoppen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el nombre de una columna para parar ese instrumento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez le nom d’une colonne pour arrêter cet instrument."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca il nome di una colonna per fermare quello strumento."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque no nome de uma coluna para parar esse instrumento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь названия столбца, чтобы остановить инструмент."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列の名前をタップするとその楽器が止まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열 이름을 누르면 그 악기가 멈춥니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按列名可停止该乐器。"
           }
         }
       }
@@ -13270,6 +14617,134 @@
         }
       }
     },
+    "Tap it 3 or more times to the beat of a song you hear: the tempo is set to your taps.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyduğun bir şarkının ritmine göre 3 veya daha fazla kez dokun: tempo dokunuşlarına göre ayarlanır."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe 3-mal oder öfter im Takt eines Songs, den du hörst: Das Tempo passt sich an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tócalo 3 o más veces al ritmo de una canción: el tempo se ajusta a tus toques."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez-le 3 fois ou plus au rythme d’un morceau : le tempo suit vos touches."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toccalo 3 o più volte a ritmo di una canzone: il tempo segue i tuoi tocchi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque 3 ou mais vezes no ritmo de uma música: o tempo segue seus toques."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь 3 или более раз в ритм песни — темп подстроится под касания."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聞こえる曲のリズムに合わせて3回以上タップすると、テンポがそれに合います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "들리는 노래 박자에 맞춰 3번 이상 누르면 템포가 맞춰집니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟着你听到的歌曲节拍点按 3 次以上，速度就会跟上。"
+          }
+        }
+      }
+    },
+    "Tap it, then tap any pad to put your own sound on it: import a file, record with the mic or pick a drum. You can also cut, change the pitch and play mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ona dokun, sonra herhangi bir pada dokunup kendi sesini koy: dosya yükle, mikrofonla kaydet ya da bir davul seç. Kırpma, perde ve çalma şeklini de değiştirebilirsin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe darauf, dann auf ein Pad, um deinen Sound darauf zu legen: Datei importieren, mit dem Mikro aufnehmen oder Drum wählen. Auch Schnitt, Tonhöhe und Wiedergabe lassen sich ändern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tócalo y luego un pad para poner tu sonido: importa un archivo, graba con el micrófono o elige una batería. También puedes recortar y cambiar el tono y el modo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez-le puis un pad pour y mettre votre son : importez un fichier, enregistrez au micro ou choisissez une batterie. Vous pouvez aussi couper, changer la hauteur et le mode."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toccalo e poi un pad per metterci il tuo suono: importa un file, registra col microfono o scegli una batteria. Puoi anche tagliare, cambiare intonazione e modalità."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque nele e depois em um pad para colocar seu som: importe um arquivo, grave com o microfone ou escolha uma bateria. Também dá para cortar e mudar o tom e o modo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите, затем любой пэд, чтобы поставить свой звук: файл, запись с микрофона или ударные. Можно обрезать, менять высоту и режим."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップしてからパッドをタップすると自分の音を置けます：ファイル読み込み、マイク録音、ドラム選択。カット、ピッチ、再生モードも変えられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누른 뒤 아무 패드나 눌러 내 사운드를 넣으세요: 파일 가져오기, 마이크 녹음, 드럼 선택. 자르기, 피치, 재생 방식도 바꿀 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按它，再点任意打击垫放入你的声音：导入文件、用麦克风录制或选鼓声。还能裁剪、改音高和播放方式。"
+          }
+        }
+      }
+    },
     "Tap tempo": {
       "localizations": {
         "tr": {
@@ -13458,6 +14933,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "速度"
+          }
+        }
+      }
+    },
+    "Tempo (BPM)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo (BPM)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo (BPM)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo (BPM)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo (BPM)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo (BPM)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andamento (BPM)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Темп (BPM)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンポ (BPM)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "템포 (BPM)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度 (BPM)"
           }
         }
       }
@@ -13846,6 +15385,70 @@
         }
       }
     },
+    "The mixer sets how loud each column is. Example: turn the drums down so your melody stands out, or press M to silence the bass completely. It also changes the volume of your Looper recording.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikser her sütunun ne kadar yüksek çalacağını ayarlar. Örneğin melodin öne çıksın diye davulu kısabilir ya da M'ye basıp bası tamamen susturabilirsin. Looper kaydının sesini de buradan ayarlarsın."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mixer legt fest, wie laut jede Spalte ist. Beispiel: Drums leiser, damit die Melodie heraussticht, oder M drücken, um den Bass ganz stummzuschalten. Auch die Looper-Lautstärke stellst du hier ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mezclador ajusta el volumen de cada columna. Por ejemplo: baja la batería para que destaque la melodía, o pulsa M para silenciar el bajo. También cambia el volumen del Looper."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mixeur règle le volume de chaque colonne. Par exemple : baissez la batterie pour faire ressortir la mélodie, ou appuyez sur M pour couper la basse. Il règle aussi le volume du Looper."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mixer regola il volume di ogni colonna. Esempio: abbassa la batteria per far risaltare la melodia, o premi M per silenziare il basso. Regola anche il volume del Looper."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O mixer ajusta o volume de cada coluna. Exemplo: abaixe a bateria para destacar a melodia, ou toque em M para silenciar o baixo. Também ajusta o volume do Looper."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микшер задаёт громкость каждого столбца. Например, сделайте ударные тише, чтобы выделить мелодию, или нажмите M, чтобы выключить бас. Здесь же громкость лупера."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミキサーは列ごとの音量を決めます。例：メロディを目立たせたいならドラムを下げる、Mでベースをミュート。ルーパーの音量もここで変えられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "믹서는 열마다 소리 크기를 정합니다. 예: 멜로디가 돋보이게 드럼을 줄이거나 M을 눌러 베이스를 음소거하세요. 루퍼 볼륨도 여기서 조절합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混音器设置每一列的音量。例如：调低鼓让旋律更突出，或按 M 让贝斯完全静音。循环录音的音量也在这里调。"
+          }
+        }
+      }
+    },
     "The recording could not be read.": {
       "localizations": {
         "tr": {
@@ -14166,6 +15769,70 @@
         }
       }
     },
+    "Top bar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üst panel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obere Leiste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra superior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre du haut"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra superiore"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra superior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Верхняя панель"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上のバー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상단 바"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顶部栏"
+          }
+        }
+      }
+    },
     "Touch position": {
       "localizations": {
         "tr": {
@@ -14226,6 +15893,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "触摸位置"
+          }
+        }
+      }
+    },
+    "Turns on a click on every beat, so you can play in time. The first beat of each bar sounds higher.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her vuruşta tık sesi verir, böylece tempoda çalarsın. Her ölçünün ilk vuruşu daha tiz çıkar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaltet einen Klick auf jedem Schlag ein, damit du im Takt spielst. Der erste Schlag jedes Takts klingt höher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa un clic en cada pulso para tocar a tempo. El primer pulso de cada compás suena más agudo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active un clic à chaque temps pour jouer en rythme. Le premier temps de chaque mesure est plus aigu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva un clic su ogni battito per suonare a tempo. Il primo battito di ogni battuta è più acuto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga um clique em cada batida para você tocar no tempo. A primeira batida de cada compasso é mais aguda."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включает щелчок на каждую долю, чтобы играть в темп. Первая доля такта звучит выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍ごとにクリック音を鳴らし、テンポに合わせて演奏できます。各小節の1拍目は高い音です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "박자마다 클릭 소리가 나서 템포에 맞춰 연주할 수 있습니다. 각 마디 첫 박은 더 높은 소리입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每拍发出咔嗒声，帮你跟上节拍。每小节第一拍音更高。"
           }
         }
       }
