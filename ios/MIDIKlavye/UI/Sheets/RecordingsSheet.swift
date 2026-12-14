@@ -6,6 +6,11 @@ struct RecordingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var renaming: RecordingsStore.Item?
     @State private var newName = ""
+    @State private var exporting: URL?
+    @State private var exportProgress: Double = 0
+    @State private var exportTask: Task<Void, Never>?
+    @State private var videoURL: URL?
+    @State private var exportError: String?
 
     var body: some View {
         NavigationStack {
@@ -35,6 +40,25 @@ struct RecordingsSheet: View {
                 Button("Save") { if let r = renaming { store.rename(r, to: newName) }; renaming = nil }
                 Button("Cancel", role: .cancel) { renaming = nil }
             }
+            .alert("Video", isPresented: Binding(get: { exportError != nil }, set: { if !$0 { exportError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(exportError ?? "") }
+            .sheet(item: Binding(get: { videoURL.map(VideoItem.init) }, set: { if $0 == nil { videoURL = nil } })) { v in
+                ActivityView(items: [v.url])
+            }
+            .overlay {
+                if exporting != nil {
+                    VStack(spacing: 14) {
+                        Image(systemName: "film.stack").font(.system(size: 36)).foregroundStyle(Color(PadColors.ring))
+                        Text("Creating video…").font(.headline)
+                        ProgressView(value: exportProgress).tint(Color(PadColors.ring)).frame(width: 220)
+                        Text("\(Int(exportProgress * 100))%").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        Button("Cancel", role: .cancel) { exportTask?.cancel() }
+                    }
+                    .padding(28)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(.regularMaterial))
+                }
+            }
         }
         .onDisappear { store.stop() }
     }
@@ -60,8 +84,17 @@ struct RecordingsSheet: View {
                 if playing { ProgressView(value: store.progress).tint(Color(PadColors.ring)) }
             }
             Spacer()
+            Button { makeVideo(item) } label: {
+                Label("Video", systemImage: "film").font(.system(size: 14, weight: .bold))
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(Capsule().fill(Color(PadColors.ring).opacity(0.18)))
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color(PadColors.ring))
+            .disabled(exporting != nil)
+            .accessibilityLabel(Text("Share as video"))
             ShareLink(item: item.url) { Image(systemName: "square.and.arrow.up").font(.system(size: 18)) }
-                .accessibilityLabel(Text("Share"))
+                .accessibilityLabel(Text("Share audio"))
             Menu {
                 Button { newName = item.name; renaming = item } label: { Label("Rename", systemImage: "pencil") }
                 Button(role: .destructive) { store.delete(item) } label: { Label("Delete", systemImage: "trash") }
@@ -72,4 +105,30 @@ struct RecordingsSheet: View {
         }
         .padding(.vertical, 4)
     }
+
+    private func makeVideo(_ item: RecordingsStore.Item) {
+        store.stop()
+        exporting = item.url
+        exportProgress = 0
+        let log = PerformanceLog.load(for: item.url)
+        exportTask = Task {
+            do {
+                let url = try await VideoExporter.export(audio: item.url, log: log, title: item.name) { p in
+                    Task { @MainActor in exportProgress = p }
+                }
+                exporting = nil
+                videoURL = url
+            } catch is CancellationError {
+                exporting = nil
+            } catch {
+                exporting = nil
+                exportError = error.localizedDescription
+            }
+        }
+    }
+}
+
+private struct VideoItem: Identifiable {
+    let url: URL
+    var id: String { url.path }
 }

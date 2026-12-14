@@ -45,6 +45,12 @@ final class AppState: ObservableObject {
     var looperTake: [SeqNote] = []
     var looperHeld: [Int: (index: Int, start: Double)] = [:]
     var reversedCache: [UUID: SampleData] = [:]
+    var perfLog: PerformanceLog?
+    var logTimer: Timer?
+    var recordingURL: URL?
+    var looperPadLayers: [[LooperPad]] = []
+    var looperTakePads: [LooperPad] = []
+    var lastLogBeat: Double = 0
     @Published var showOnboarding = !UserDefaults.standard.bool(forKey: "onboarded.v1")
     @Published var editingPads = false
 
@@ -380,6 +386,7 @@ final class AppState: ObservableObject {
     // MARK: Çalma
 
     func padDown(column: Int, row: Int, velocity: Float = 0.9) {
+        logHit(column: column, row: row)
         guard (0..<8).contains(column), (0..<8).contains(row) else { return }
         if let o = override(column: column, row: row) {
             switch o.source {
@@ -511,8 +518,12 @@ final class AppState: ObservableObject {
         launchedRow = Array(repeating: nil, count: Sequencer.trackCount)
         sequencer.stopAll()
         // looper katmanları saklanır; Looper butonu ya da Başlat tekrar çalar
-        if (looperState == .recording || looperState == .overdub) && !looperTake.isEmpty { looperLayers.append(looperTake) }
+        if (looperState == .recording || looperState == .overdub) && !looperTake.isEmpty {
+            looperLayers.append(looperTake)
+            looperPadLayers.append(looperTakePads)
+        }
         looperTake = []
+        looperTakePads = []
         looperHeld = [:]
         looperState = .idle
         startPolling()
@@ -573,6 +584,14 @@ final class AppState: ObservableObject {
             audio.stopCapture()
             isRecording = false
             recordingStarted = nil
+            logTimer?.invalidate()
+            logTimer = nil
+            if let url = recordingURL, var log = perfLog {
+                log.tempo = settings.tempo
+                log.save(for: url)
+            }
+            perfLog = nil
+            recordingURL = nil
             recordings.reload()
             lastSavedRecording = recordings.items.first?.url
         } else {
@@ -582,6 +601,8 @@ final class AppState: ObservableObject {
                 try audio.startCapture(to: url)
                 isRecording = true
                 recordingStarted = Date()
+                recordingURL = url
+                startPerformanceLog()
             } catch {
                 print("Kayıt başlatılamadı: \(error)")
             }

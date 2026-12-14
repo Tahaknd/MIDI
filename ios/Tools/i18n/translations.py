@@ -1,6 +1,13 @@
 # key -> [tr, de, es, fr, it, pt-BR, ru, ja, ko, zh-Hans]
 LANGS = ["tr", "de", "es", "fr", "it", "pt-BR", "ru", "ja", "ko", "zh-Hans"]
 T = {
+"Video": ["Video", "Video", "Vídeo", "Vidéo", "Video", "Vídeo", "Видео", "ビデオ", "비디오", "视频"],
+"Creating video…": ["Video hazırlanıyor…", "Video wird erstellt…", "Creando vídeo…", "Création de la vidéo…", "Creazione video…", "Criando vídeo…", "Создание видео…", "ビデオを作成中…", "비디오 만드는 중…", "正在生成视频…"],
+"Share as video": ["Video olarak paylaş", "Als Video teilen", "Compartir como vídeo", "Partager en vidéo", "Condividi come video", "Compartilhar como vídeo", "Поделиться видео", "ビデオで共有", "비디오로 공유", "以视频分享"],
+"Share audio": ["Sesi paylaş", "Audio teilen", "Compartir audio", "Partager l’audio", "Condividi audio", "Compartilhar áudio", "Поделиться аудио", "オーディオを共有", "오디오 공유", "分享音频"],
+"The video could not be created.": ["Video oluşturulamadı.", "Das Video konnte nicht erstellt werden.", "No se pudo crear el vídeo.", "Impossible de créer la vidéo.", "Impossibile creare il video.", "Não foi possível criar o vídeo.", "Не удалось создать видео.", "ビデオを作成できませんでした。", "비디오를 만들 수 없습니다.", "无法生成视频。"],
+"Made with MIDI Klavye": ["MIDI Klavye ile yapıldı", "Erstellt mit MIDI Klavye", "Hecho con MIDI Klavye", "Créé avec MIDI Klavye", "Creato con MIDI Klavye", "Feito com MIDI Klavye", "Сделано в MIDI Klavye", "MIDI Klavyeで作成", "MIDI Klavye로 제작", "使用 MIDI Klavye 制作"],
+"Open · Make video": ["Aç · Video yap", "Öffnen · Video", "Abrir · Crear vídeo", "Ouvrir · Vidéo", "Apri · Crea video", "Abrir · Criar vídeo", "Открыть · Видео", "開く · ビデオ作成", "열기 · 비디오 만들기", "打开 · 生成视频"],
 "%@ bars": ["%@ ölçü", "%@ Takte", "%@ compases", "%@ mesures", "%@ battute", "%@ compassos", "%@ такта", "%@小節", "%@마디", "%@小节"],
 "%lld bars": ["%lld ölçü", "%lld Takte", "%lld compases", "%lld mesures", "%lld battute", "%lld compassos", "%lld такта", "%lld小節", "%lld마디", "%lld小节"],
 "bars": ["ölçü", "Takte", "compases", "mesures", "battute", "compassos", "такта", "小節", "마디", "小节"],

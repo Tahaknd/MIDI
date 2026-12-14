@@ -47,7 +47,7 @@ private struct SavedToast: View {
                 HStack(spacing: 8) {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(Color(PadColors.column(3)))
                     Text("Recording saved")
-                    Text("Open").foregroundStyle(Color(PadColors.ring))
+                    Text("Open · Make video").foregroundStyle(Color(PadColors.ring))
                 }
                 .font(.system(size: 14, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)

@@ -88,12 +88,14 @@ final class RecordingsStore: NSObject, ObservableObject, AVAudioPlayerDelegate {
         let dest = Self.folder.appendingPathComponent(clean).appendingPathExtension("m4a")
         guard !FileManager.default.fileExists(atPath: dest.path) else { return }
         try? FileManager.default.moveItem(at: item.url, to: dest)
+        try? FileManager.default.moveItem(at: PerformanceLog.url(for: item.url), to: PerformanceLog.url(for: dest))
         reload()
     }
 
     func delete(_ item: Item) {
         if playingURL == item.url { stop() }
         try? FileManager.default.removeItem(at: item.url)
+        try? FileManager.default.removeItem(at: PerformanceLog.url(for: item.url))
         reload()
     }
 }

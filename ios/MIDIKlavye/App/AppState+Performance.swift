@@ -89,6 +89,7 @@ extension AppState {
             finishTake()
         case .playing:
             looperTake = []
+            looperTakePads = []
             looperStart = st.position
             looperState = .overdub
         case .overdub:
@@ -101,6 +102,8 @@ extension AppState {
         guard !looperLayers.isEmpty else { return }
         if looperState == .overdub || looperState == .recording { looperTake = [] }
         looperLayers.removeLast()
+        if !looperPadLayers.isEmpty { looperPadLayers.removeLast() }
+        looperTakePads = []
         if looperLayers.isEmpty {
             looperClear()
         } else {
@@ -112,6 +115,8 @@ extension AppState {
     func looperClear() {
         looperLayers = []
         looperTake = []
+        looperPadLayers = []
+        looperTakePads = []
         looperHeld = [:]
         looperState = .idle
         looperProgress = 0
@@ -129,8 +134,12 @@ extension AppState {
             looperTake[h.index].length = max(0.25, pos - h.start)
         }
         looperHeld = [:]
-        if !looperTake.isEmpty { looperLayers.append(looperTake) }
+        if !looperTake.isEmpty {
+            looperLayers.append(looperTake)
+            looperPadLayers.append(looperTakePads)
+        }
         looperTake = []
+        looperTakePads = []
         if looperLayers.isEmpty {
             looperClear()
         } else {
@@ -163,6 +172,7 @@ extension AppState {
             r.velocity = min(1, n.velocity * (0.55 + velocity * 0.45) * gain)
             if r.length >= Double(steps) { r.length = Double(steps) - 0.5 }
             looperTake.append(r)
+            looperTakePads.append(LooperPad(step: r.step, column: column, row: row))
             if hold { looperHeld[column * 8 + row] = (looperTake.count - 1, pos) }
         }
         relaunchLooper(including: looperTake)
@@ -312,3 +322,50 @@ extension AppState {
         selectKit(uk.id)
     }
 }
+
+// MARK: - Video için performans günlüğü
+
+extension AppState {
+    func startPerformanceLog() {
+        perfLog = PerformanceLog(kitName: kitDisplayName, tempo: settings.tempo)
+        logTimer?.invalidate()
+        logFrame()
+        logTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.logFrame() }
+        }
+    }
+
+    private var logTime: Double { recordingStarted.map { Date().timeIntervalSince($0) } ?? 0 }
+
+    private func logFrame() {
+        guard perfLog != nil else { return }
+        let t = logTime
+        let st = sequencer.state
+        let fs = faces.map { PerformanceLog.Face(color: $0.color, label: $0.label, empty: $0.empty) }
+        if perfLog!.faces.last?.faces != fs { perfLog!.faces.append(.init(t: t, faces: fs)) }
+        // looper'ın çaldığı vuruşların padlerini de yak
+        if !looperPadLayers.isEmpty && st.running && (looperState == .playing || looperState == .overdub) {
+            let steps = looperSteps
+            let from = Int(lastLogBeat.rounded(.down)) + 1
+            let to = Int(st.position.rounded(.down))
+            if to >= from && to - from < 64 {
+                for step in from...to {
+                    let local = ((step % steps) + steps) % steps
+                    for layer in looperPadLayers { for p in layer where p.step == local {
+                        perfLog!.hits.append(.init(t: t, column: p.column, row: p.row))
+                    } }
+                }
+            }
+        }
+        lastLogBeat = st.position
+        let sounding = Array(soundingRow.prefix(8))
+        perfLog!.frames.append(.init(t: t, sounding: sounding, beat: st.position, running: st.running))
+    }
+
+    func logHit(column: Int, row: Int) {
+        guard perfLog != nil else { return }
+        perfLog!.hits.append(.init(t: logTime, column: column, row: row))
+    }
+}
+
+struct LooperPad { let step: Int; let column: Int; let row: Int }
