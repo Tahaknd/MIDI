@@ -9630,6 +9630,9 @@
         }
       }
     },
+    "GLOWPAD": {
+      "shouldTranslate": false
+    },
     "Get ready…": {
       "localizations": {
         "tr": {
@@ -14520,9 +14523,6 @@
     "MIDI": {
       "shouldTranslate": false
     },
-    "MIDI KLAVYE": {
-      "shouldTranslate": false
-    },
     "MIDI channel": {
       "localizations": {
         "tr": {
@@ -14671,150 +14671,150 @@
         }
       }
     },
-    "Made with MIDI Klavye": {
+    "Made with Glowpad": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "MIDI Klavye ile yapıldı"
+            "value": "Glowpad ile yapıldı"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erstellt mit MIDI Klavye"
+            "value": "Erstellt mit Glowpad"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hecho con MIDI Klavye"
+            "value": "Hecho con Glowpad"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Créé avec MIDI Klavye"
+            "value": "Créé avec Glowpad"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creato con MIDI Klavye"
+            "value": "Creato con Glowpad"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feito com MIDI Klavye"
+            "value": "Feito com Glowpad"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сделано в MIDI Klavye"
+            "value": "Сделано в Glowpad"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "MIDI Klavyeで作成"
+            "value": "Glowpadで作成"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "MIDI Klavye로 제작"
+            "value": "Glowpad로 제작"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 MIDI Klavye 制作"
+            "value": "使用 Glowpad 制作"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "صُنع بواسطة MIDI Klavye"
+            "value": "صُنع بواسطة Glowpad"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vytvořeno v MIDI Klavye"
+            "value": "Vytvořeno v Glowpad"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lavet med MIDI Klavye"
+            "value": "Lavet med Glowpad"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "MIDI Klavye से बनाया"
+            "value": "Glowpad से बनाया"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dibuat dengan MIDI Klavye"
+            "value": "Dibuat dengan Glowpad"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dibuat dengan MIDI Klavye"
+            "value": "Dibuat dengan Glowpad"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemaakt met MIDI Klavye"
+            "value": "Gemaakt met Glowpad"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stworzone w MIDI Klavye"
+            "value": "Stworzone w Glowpad"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creat cu MIDI Klavye"
+            "value": "Creat cu Glowpad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skapad med MIDI Klavye"
+            "value": "Skapad med Glowpad"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สร้างด้วย MIDI Klavye"
+            "value": "สร้างด้วย Glowpad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Створено в MIDI Klavye"
+            "value": "Створено в Glowpad"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tạo bằng MIDI Klavye"
+            "value": "Tạo bằng Glowpad"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 MIDI Klavye 製作"
+            "value": "使用 Glowpad 製作"
           }
         }
       }
@@ -20147,150 +20147,150 @@
         }
       }
     },
-    "Other apps (GarageBand, AUM, DAWs) see this app as the MIDI source “MIDI Klavye”. USB and network MIDI devices appear automatically.": {
+    "Other apps (GarageBand, AUM, DAWs) see this app as the MIDI source “Glowpad”. USB and network MIDI devices appear automatically.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diğer uygulamalar (GarageBand, AUM, DAW'lar) bu uygulamayı “MIDI Klavye” adlı MIDI kaynağı olarak görür. USB ve ağ MIDI cihazları otomatik olarak listelenir."
+            "value": "Diğer uygulamalar (GarageBand, AUM, DAW'lar) bu uygulamayı “Glowpad” adlı MIDI kaynağı olarak görür. USB ve ağ MIDI cihazları otomatik olarak listelenir."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andere Apps (GarageBand, AUM, DAWs) sehen diese App als MIDI-Quelle „MIDI Klavye“. USB- und Netzwerk-MIDI-Geräte erscheinen automatisch."
+            "value": "Andere Apps (GarageBand, AUM, DAWs) sehen diese App als MIDI-Quelle „Glowpad“. USB- und Netzwerk-MIDI-Geräte erscheinen automatisch."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otras apps (GarageBand, AUM, DAW) ven esta app como la fuente MIDI «MIDI Klavye». Los dispositivos MIDI USB y de red aparecen automáticamente."
+            "value": "Otras apps (GarageBand, AUM, DAW) ven esta app como la fuente MIDI «Glowpad». Los dispositivos MIDI USB y de red aparecen automáticamente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les autres apps (GarageBand, AUM, DAW) voient cette app comme la source MIDI « MIDI Klavye ». Les appareils MIDI USB et réseau apparaissent automatiquement."
+            "value": "Les autres apps (GarageBand, AUM, DAW) voient cette app comme la source MIDI « Glowpad ». Les appareils MIDI USB et réseau apparaissent automatiquement."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le altre app (GarageBand, AUM, DAW) vedono questa app come sorgente MIDI “MIDI Klavye”. I dispositivi MIDI USB e di rete compaiono automaticamente."
+            "value": "Le altre app (GarageBand, AUM, DAW) vedono questa app come sorgente MIDI “Glowpad”. I dispositivi MIDI USB e di rete compaiono automaticamente."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outros apps (GarageBand, AUM, DAWs) veem este app como a fonte MIDI “MIDI Klavye”. Dispositivos MIDI USB e de rede aparecem automaticamente."
+            "value": "Outros apps (GarageBand, AUM, DAWs) veem este app como a fonte MIDI “Glowpad”. Dispositivos MIDI USB e de rede aparecem automaticamente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Другие приложения (GarageBand, AUM, DAW) видят это приложение как MIDI-источник «MIDI Klavye». USB- и сетевые MIDI-устройства появляются автоматически."
+            "value": "Другие приложения (GarageBand, AUM, DAW) видят это приложение как MIDI-источник «Glowpad». USB- и сетевые MIDI-устройства появляются автоматически."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "他のアプリ（GarageBand、AUM、DAW）からは、このアプリがMIDIソース「MIDI Klavye」として見えます。USBやネットワークのMIDIデバイスは自動的に表示されます。"
+            "value": "他のアプリ（GarageBand、AUM、DAW）からは、このアプリがMIDIソース「Glowpad」として見えます。USBやネットワークのMIDIデバイスは自動的に表示されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다른 앱(GarageBand, AUM, DAW)에서는 이 앱이 MIDI 소스 “MIDI Klavye”로 표시됩니다. USB 및 네트워크 MIDI 기기는 자동으로 나타납니다."
+            "value": "다른 앱(GarageBand, AUM, DAW)에서는 이 앱이 MIDI 소스 “Glowpad”로 표시됩니다. USB 및 네트워크 MIDI 기기는 자동으로 나타납니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "其他应用（GarageBand、AUM、DAW）会将本应用识别为 MIDI 源“MIDI Klavye”。USB 和网络 MIDI 设备会自动出现。"
+            "value": "其他应用（GarageBand、AUM、DAW）会将本应用识别为 MIDI 源“Glowpad”。USB 和网络 MIDI 设备会自动出现。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تستطيع تطبيقات أخرى (GarageBand وAUM وDAW) رؤية هذا التطبيق كمصدر MIDI باسم «MIDI Klavye». تظهر أجهزة USB وMIDI الشبكية تلقائياً."
+            "value": "تستطيع تطبيقات أخرى (GarageBand وAUM وDAW) رؤية هذا التطبيق كمصدر MIDI باسم «Glowpad». تظهر أجهزة USB وMIDI الشبكية تلقائياً."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jiné aplikace (GarageBand, AUM, DAW) vidí tuto aplikaci jako zdroj MIDI „MIDI Klavye“. Zařízení USB a síťová MIDI se objeví automaticky."
+            "value": "Jiné aplikace (GarageBand, AUM, DAW) vidí tuto aplikaci jako zdroj MIDI „Glowpad“. Zařízení USB a síťová MIDI se objeví automaticky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andre apps (GarageBand, AUM, DAW'er) ser denne app som MIDI-kilden “MIDI Klavye”. USB- og netværks-MIDI-enheder vises automatisk."
+            "value": "Andre apps (GarageBand, AUM, DAW'er) ser denne app som MIDI-kilden “Glowpad”. USB- og netværks-MIDI-enheder vises automatisk."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दूसरे ऐप (GarageBand, AUM, DAW) इस ऐप को MIDI सोर्स “MIDI Klavye” के रूप में देखते हैं। USB और नेटवर्क MIDI डिवाइस अपने आप दिखते हैं।"
+            "value": "दूसरे ऐप (GarageBand, AUM, DAW) इस ऐप को MIDI सोर्स “Glowpad” के रूप में देखते हैं। USB और नेटवर्क MIDI डिवाइस अपने आप दिखते हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi lain (GarageBand, AUM, DAW) melihat aplikasi ini sebagai sumber MIDI “MIDI Klavye”. Perangkat MIDI USB dan jaringan muncul otomatis."
+            "value": "Aplikasi lain (GarageBand, AUM, DAW) melihat aplikasi ini sebagai sumber MIDI “Glowpad”. Perangkat MIDI USB dan jaringan muncul otomatis."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apl lain (GarageBand, AUM, DAW) melihat apl ini sebagai sumber MIDI “MIDI Klavye”. Peranti MIDI USB dan rangkaian muncul secara automatik."
+            "value": "Apl lain (GarageBand, AUM, DAW) melihat apl ini sebagai sumber MIDI “Glowpad”. Peranti MIDI USB dan rangkaian muncul secara automatik."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andere apps (GarageBand, AUM, DAW's) zien deze app als MIDI-bron “MIDI Klavye”. USB- en netwerk-MIDI-apparaten verschijnen automatisch."
+            "value": "Andere apps (GarageBand, AUM, DAW's) zien deze app als MIDI-bron “Glowpad”. USB- en netwerk-MIDI-apparaten verschijnen automatisch."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inne aplikacje (GarageBand, AUM, DAW-y) widzą tę aplikację jako źródło MIDI „MIDI Klavye”. Urządzenia USB i sieciowe MIDI pojawiają się automatycznie."
+            "value": "Inne aplikacje (GarageBand, AUM, DAW-y) widzą tę aplikację jako źródło MIDI „Glowpad”. Urządzenia USB i sieciowe MIDI pojawiają się automatycznie."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alte aplicații (GarageBand, AUM, DAW-uri) văd această aplicație ca sursă MIDI „MIDI Klavye”. Dispozitivele MIDI USB și de rețea apar automat."
+            "value": "Alte aplicații (GarageBand, AUM, DAW-uri) văd această aplicație ca sursă MIDI „Glowpad”. Dispozitivele MIDI USB și de rețea apar automat."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andra appar (GarageBand, AUM, DAW:er) ser den här appen som MIDI-källan ”MIDI Klavye”. USB- och nätverks-MIDI-enheter visas automatiskt."
+            "value": "Andra appar (GarageBand, AUM, DAW:er) ser den här appen som MIDI-källan ”Glowpad”. USB- och nätverks-MIDI-enheter visas automatiskt."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอปอื่น (GarageBand, AUM, DAW) จะเห็นแอปนี้เป็นแหล่ง MIDI “MIDI Klavye” อุปกรณ์ MIDI แบบ USB และเครือข่ายจะปรากฏอัตโนมัติ"
+            "value": "แอปอื่น (GarageBand, AUM, DAW) จะเห็นแอปนี้เป็นแหล่ง MIDI “Glowpad” อุปกรณ์ MIDI แบบ USB และเครือข่ายจะปรากฏอัตโนมัติ"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Інші додатки (GarageBand, AUM, DAW) бачать цей додаток як джерело MIDI «MIDI Klavye». Пристрої USB і мережевого MIDI з’являються автоматично."
+            "value": "Інші додатки (GarageBand, AUM, DAW) бачать цей додаток як джерело MIDI «Glowpad». Пристрої USB і мережевого MIDI з’являються автоматично."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Các ứng dụng khác (GarageBand, AUM, DAW) thấy ứng dụng này là nguồn MIDI “MIDI Klavye”. Thiết bị MIDI USB và mạng tự động xuất hiện."
+            "value": "Các ứng dụng khác (GarageBand, AUM, DAW) thấy ứng dụng này là nguồn MIDI “Glowpad”. Thiết bị MIDI USB và mạng tự động xuất hiện."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "其他 App（GarageBand、AUM、DAW）會將此 App 視為 MIDI 來源「MIDI Klavye」。USB 與網路 MIDI 裝置會自動顯示。"
+            "value": "其他 App（GarageBand、AUM、DAW）會將此 App 視為 MIDI 來源「Glowpad」。USB 與網路 MIDI 裝置會自動顯示。"
           }
         }
       }

@@ -1,4 +1,4 @@
-# MIDI Klavye (iOS / iPadOS)
+# Glowpad (iOS / iPadOS)
 
 iPhone ve iPad için **native** (Swift + SwiftUI) MIDI klavye ve pad kontrolcüsü. App Store'a gönderilmek üzere hazırlandı.
 
@@ -17,11 +17,11 @@ iPhone ve iPad için **native** (Swift + SwiftUI) MIDI klavye ve pad kontrolcüs
 - **Sesler:** 8 sentez enstrümanı (piyano, e-piyano, org, synth, pad, bas, pluck, yaylı) ve 17 sentezlenmiş davul
 - **Kendi sesini yükle:** WAV, MP3, M4A, AIFF, CAF dosyaları içe aktarılabilir veya mikrofonla kaydedilebilir. Kök nota, loop ve baştaki sessizliğin otomatik kırpılması desteklenir. Yüklenen sesler klavyede çalınabilir veya padlere atanabilir.
 - **MIDI:**
-  - CoreMIDI sanal kaynak ve hedef ("MIDI Klavye"): GarageBand, AUM, Logic gibi uygulamalarla çalışır
+  - CoreMIDI sanal kaynak ve hedef ("Glowpad"): GarageBand, AUM, Logic gibi uygulamalarla çalışır
   - USB MIDI cihazları, Bluetooth MIDI ve ağ üzerinden MIDI (Network Session)
   - MIDI giriş: harici bir klavyeyle uygulamanın seslerini çalabilirsin
   - Kanal seçimi, davullar için kanal 10 (GM eşlemesi), CC1/CC64/pitch bend gönderimi
-- **11 dil:** English, Türkçe, Deutsch, Español, Français, Italiano, Português (BR), Русский, 日本語, 한국어, 简体中文. Dil, iOS Ayarlar → MIDI Klavye → Dil bölümünden uygulamaya özel seçilebilir.
+- **11 dil:** English, Türkçe, Deutsch, Español, Français, Italiano, Português (BR), Русский, 日本語, 한국어, 简体中文. Dil, iOS Ayarlar → Glowpad → Dil bölümünden uygulamaya özel seçilebilir.
 - Arka planda çalma (başka bir müzik uygulamasına MIDI gönderirken de)
 
 ## Proje yapısı

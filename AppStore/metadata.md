@@ -2,8 +2,8 @@
 
 ## English (U.S.) — birincil
 
-**Name:** MIDI Klavye
-**Subtitle:** Beat Maker & Loop Soundpad
+**Name:** Glowpad: Beat Maker & Loops
+**Subtitle:** Drum Pads, Looper, Music Maker
 **Promotional Text:** Tap glowing pads, loop what you play and share your beat as a video. 6 styles, your own sounds on any pad, mixer and effects. No account, no ads.
 **Keywords:** beat maker,drum pad,loops,sampler,music maker,soundpad,dj,hip hop,trap,remix,groove,rhythm,lofi
 **Support URL:** https://github.com/Tahaknd/MIDI/blob/main/docs/SUPPORT.md
@@ -12,7 +12,7 @@
 **Copyright:** 2026 Taha Çalışkan
 
 **Description:**
-Make beats in seconds. MIDI Klavye turns your iPhone and iPad into a glowing 8×8 soundpad.
+Make beats in seconds. Glowpad turns your iPhone and iPad into a glowing 8×8 soundpad.
 
 TAP, LOOP, PLAY
 • 64 glowing pads: drums, percussion, bass, chords, melody, texture, hits and FX
@@ -41,12 +41,12 @@ No account. No ads. No tracking. Your sounds stay on your device.
 
 ## Türkçe
 
-**Name:** MIDI Klavye
+**Name:** Glowpad: Beat Maker & Loops
 **Subtitle:** Beat Yap, Loop Kur, Paylaş
 **Promotional Text:** Işıklı padlere dokun, çaldığını loop'a çevir, beat'ini video olarak paylaş. 6 tarz, her pada kendi sesin, mikser ve efektler. Hesap yok, reklam yok.
 **Keywords:** beat,davul,pad,loop,ritim,müzik yap,sampler,soundpad,dj,hip hop,trap,remix,lofi,beat maker
 **Description:**
-Saniyeler içinde beat yap. MIDI Klavye, iPhone ve iPad'ini ışıklı bir 8×8 soundpad'e çevirir.
+Saniyeler içinde beat yap. Glowpad, iPhone ve iPad'ini ışıklı bir 8×8 soundpad'e çevirir.
 
 DOKUN, LOOP'LA, ÇAL
 • 64 ışıklı pad: davul, perküsyon, bas, akor, melodi, doku, vuruşlar ve efektler

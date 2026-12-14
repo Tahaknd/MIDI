@@ -136,7 +136,7 @@ private struct FramePainter {
                                endCenter: CGPoint(x: size.width / 2, y: 960), endRadius: 1300, options: .drawsAfterEndLocation)
 
         // başlık
-        drawText("MIDI KLAVYE", at: CGPoint(x: size.width / 2, y: 190), size: 64, weight: .black, color: .white, kern: 8)
+        drawText("GLOWPAD", at: CGPoint(x: size.width / 2, y: 190), size: 64, weight: .black, color: .white, kern: 8)
         let sub = [log?.kitName ?? title, log.map { "\(Int($0.tempo)) BPM" }].compactMap { $0 }.joined(separator: "  ·  ")
         drawText(sub, at: CGPoint(x: size.width / 2, y: 280), size: 38, weight: .bold, color: UIColor.white.withAlphaComponent(0.6))
 
@@ -207,7 +207,7 @@ private struct FramePainter {
                  color: UIColor.white.withAlphaComponent(0.6))
         drawText(Self.time(duration), at: CGPoint(x: barX + barW - 40, y: barY + 50), size: 30, weight: .semibold,
                  color: UIColor.white.withAlphaComponent(0.6))
-        drawText(String(localized: "Made with MIDI Klavye"), at: CGPoint(x: size.width / 2, y: 1830), size: 30, weight: .bold,
+        drawText(String(localized: "Made with Glowpad"), at: CGPoint(x: size.width / 2, y: 1830), size: 30, weight: .bold,
                  color: UIColor.white.withAlphaComponent(0.45))
     }
 

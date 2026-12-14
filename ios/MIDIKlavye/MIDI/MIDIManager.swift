@@ -6,7 +6,7 @@ struct MIDIDestinationInfo: Identifiable, Hashable {
     let name: String
 }
 
-/// CoreMIDI: sanal kaynak/hedef ("MIDI Klavye" adıyla diğer uygulamalarda görünür),
+/// CoreMIDI: sanal kaynak/hedef ("Glowpad" adıyla diğer uygulamalarda görünür),
 /// donanım çıkışları (USB, Bluetooth, ağ) ve tüm girişlerin dinlenmesi.
 final class MIDIManager: ObservableObject {
     @Published private(set) var destinations: [MIDIDestinationInfo] = []
@@ -25,7 +25,7 @@ final class MIDIManager: ObservableObject {
     private var virtualDestination = MIDIEndpointRef()
 
     init() {
-        let name = "MIDI Klavye" as CFString
+        let name = "Glowpad" as CFString
         let status = MIDIClientCreateWithBlock(name, &client) { [weak self] _ in
             DispatchQueue.main.async { self?.refresh() }
         }

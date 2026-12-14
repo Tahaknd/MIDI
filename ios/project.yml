@@ -13,7 +13,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "8"
+    CURRENT_PROJECT_VERSION: "9"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ZB2L72NPRS
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -30,7 +30,7 @@ targets:
     info:
       path: MIDIKlavye/Info.plist
       properties:
-        CFBundleDisplayName: MIDI Klavye
+        CFBundleDisplayName: Glowpad
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
@@ -58,12 +58,12 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: com.tahaknd.midiklavye.kit
-            UTTypeDescription: MIDI Klavye Kit
+            UTTypeDescription: Glowpad Kit
             UTTypeConformsTo: [public.data]
             UTTypeTagSpecification:
               public.filename-extension: [midikit]
         CFBundleDocumentTypes:
-          - CFBundleTypeName: MIDI Klavye Kit
+          - CFBundleTypeName: Glowpad Kit
             CFBundleTypeRole: Editor
             LSHandlerRank: Owner
             LSItemContentTypes: [com.tahaknd.midiklavye.kit]

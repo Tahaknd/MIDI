@@ -56,7 +56,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("MIDI")
                 } footer: {
-                    Text("Other apps (GarageBand, AUM, DAWs) see this app as the MIDI source “MIDI Klavye”. USB and network MIDI devices appear automatically.")
+                    Text("Other apps (GarageBand, AUM, DAWs) see this app as the MIDI source “Glowpad”. USB and network MIDI devices appear automatically.")
                 }
 
                 Section {

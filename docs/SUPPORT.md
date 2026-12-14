@@ -1,4 +1,4 @@
-# MIDI Klavye – Support
+# Glowpad – Support
 
 **How do I start?** Tap a colored pad: loops start in time on the next bar. Tap again to stop. The last two columns (Hits, FX) play once per tap. Tap **Help (?)** in the app for an explanation of every control.
 
