@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld सेमीटोन",
  "__NSMicrophoneUsageDescription": "माइक्रोफ़ोन का उपयोग आपकी अपनी आवाज़ें रिकॉर्ड करने के लिए होता है।",
  "__NSPhotoLibraryAddUsageDescription": "आपकी परफ़ॉर्मेंस के वीडियो फ़ोटो में सेव करने के लिए उपयोग होता है।",
- "__NSBluetoothAlwaysUsageDescription": "Bluetooth MIDI कीबोर्ड और कंट्रोलर जोड़ने के लिए उपयोग होता है।"
+ "__NSBluetoothAlwaysUsageDescription": "Bluetooth MIDI कीबोर्ड और कंट्रोलर जोड़ने के लिए उपयोग होता है।",
+ "Silicone": "सिलिकॉन",
+ "Arcade Buttons": "आर्केड बटन",
+ "Pad style": "पैड स्टाइल"
 }

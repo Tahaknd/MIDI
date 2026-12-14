@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld نصف نغمة",
  "__NSMicrophoneUsageDescription": "يُستخدم الميكروفون لتسجيل أصواتك الخاصة.",
  "__NSPhotoLibraryAddUsageDescription": "يُستخدم لحفظ فيديوهات عزفك في الصور.",
- "__NSBluetoothAlwaysUsageDescription": "يُستخدم لربط لوحات ومتحكمات Bluetooth MIDI."
+ "__NSBluetoothAlwaysUsageDescription": "يُستخدم لربط لوحات ومتحكمات Bluetooth MIDI.",
+ "Silicone": "سيليكون",
+ "Arcade Buttons": "أزرار أركيد",
+ "Pad style": "نمط الوسادات"
 }

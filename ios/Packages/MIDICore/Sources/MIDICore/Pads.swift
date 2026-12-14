@@ -11,7 +11,7 @@ public enum PadMode: String, Codable, CaseIterable, Sendable {
 }
 
 public enum PadStyle: String, Codable, CaseIterable, Sendable {
-    case rubber, grid, neon, flat
+    case rubber, arcade, grid, neon, flat
 }
 
 public enum PadLayout: String, Codable, CaseIterable, Sendable {

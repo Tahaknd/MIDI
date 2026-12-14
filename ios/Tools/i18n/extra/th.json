@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld เซมิโทน",
  "__NSMicrophoneUsageDescription": "แอปใช้ไมโครโฟนเพื่ออัดเสียงของคุณเอง",
  "__NSPhotoLibraryAddUsageDescription": "ใช้เพื่อบันทึกวิดีโอการเล่นของคุณลงในรูปภาพ",
- "__NSBluetoothAlwaysUsageDescription": "ใช้เชื่อมต่อคีย์บอร์ดและคอนโทรลเลอร์ Bluetooth MIDI"
+ "__NSBluetoothAlwaysUsageDescription": "ใช้เชื่อมต่อคีย์บอร์ดและคอนโทรลเลอร์ Bluetooth MIDI",
+ "Silicone": "ซิลิโคน",
+ "Arcade Buttons": "ปุ่มอาร์เคด",
+ "Pad style": "สไตล์แพด"
 }

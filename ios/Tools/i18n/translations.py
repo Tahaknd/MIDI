@@ -1,6 +1,9 @@
 # key -> [tr, de, es, fr, it, pt-BR, ru, ja, ko, zh-Hans]
 LANGS = ["tr", "de", "es", "fr", "it", "pt-BR", "ru", "ja", "ko", "zh-Hans"]
 T = {
+"Silicone": ["Silikon", "Silikon", "Silicona", "Silicone", "Silicone", "Silicone", "Силикон", "シリコン", "실리콘", "硅胶"],
+"Arcade Buttons": ["Arcade butonlar", "Arcade-Tasten", "Botones arcade", "Boutons d'arcade", "Pulsanti arcade", "Botões arcade", "Аркадные кнопки", "アーケードボタン", "아케이드 버튼", "街机按钮"],
+"Pad style": ["Pad görünümü", "Pad-Stil", "Estilo de pads", "Style des pads", "Stile dei pad", "Estilo dos pads", "Стиль пэдов", "パッドのスタイル", "패드 스타일", "打击垫样式"],
 "Bottom bar": ["Alt şerit", "Untere Leiste", "Barra inferior", "Barre du bas", "Barra inferiore", "Barra inferior", "Нижняя панель", "下のバー", "하단 바", "底部栏"],
 "Top bar": ["Üst panel", "Obere Leiste", "Barra superior", "Barre du haut", "Barra superiore", "Barra superior", "Верхняя панель", "上のバー", "상단 바", "顶部栏"],
 "Pad grid": ["Padler", "Pad-Raster", "Cuadrícula de pads", "Grille de pads", "Griglia dei pad", "Grade de pads", "Сетка пэдов", "パッド", "패드 그리드", "打击垫网格"],

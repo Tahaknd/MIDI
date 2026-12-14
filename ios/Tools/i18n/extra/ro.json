@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld semitonuri",
  "__NSMicrophoneUsageDescription": "Microfonul este folosit pentru a-ți înregistra propriile sunete.",
  "__NSPhotoLibraryAddUsageDescription": "Folosit pentru a salva videoclipurile interpretărilor tale în Poze.",
- "__NSBluetoothAlwaysUsageDescription": "Folosit pentru a conecta claviaturi și controlere Bluetooth MIDI."
+ "__NSBluetoothAlwaysUsageDescription": "Folosit pentru a conecta claviaturi și controlere Bluetooth MIDI.",
+ "Silicone": "Silicon",
+ "Arcade Buttons": "Butoane arcade",
+ "Pad style": "Stilul padurilor"
 }

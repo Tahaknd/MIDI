@@ -106,6 +106,7 @@ final class AppState: ObservableObject {
             lastNote = pressedNotes.max()
             lastVelocity = 100
         }
+        if let ps = d.string(forKey: "uiPadStyle"), let st = PadStyle(rawValue: ps) { settings.padStyle = st }
         if d.bool(forKey: "uiSustain") { sustain = true }
         if d.object(forKey: "uiPitch") != nil { pitchBend = d.float(forKey: "uiPitch") }
         if d.object(forKey: "uiMod") != nil { modulation = d.float(forKey: "uiMod") }

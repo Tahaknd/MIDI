@@ -147,7 +147,7 @@ struct SoundpadGrid: UIViewRepresentable {
         v.onEdit = onEdit
         let loops = (0..<64).map { state.isLoopPad(column: $0 % 8, row: $0 / 8) }
         v.configure(faces: state.faces, loopPads: loops, launched: state.launchedRow, sounding: state.soundingRow,
-                    editing: state.editingPads)
+                    editing: state.editingPads, style: state.settings.padStyle)
     }
 }
 

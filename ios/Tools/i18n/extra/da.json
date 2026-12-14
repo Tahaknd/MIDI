@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld halvtoner",
  "__NSMicrophoneUsageDescription": "Mikrofonen bruges til at optage dine egne lyde.",
  "__NSPhotoLibraryAddUsageDescription": "Bruges til at gemme dine videoer i Fotos.",
- "__NSBluetoothAlwaysUsageDescription": "Bruges til at forbinde Bluetooth MIDI-keyboards og -controllere."
+ "__NSBluetoothAlwaysUsageDescription": "Bruges til at forbinde Bluetooth MIDI-keyboards og -controllere.",
+ "Silicone": "Silikone",
+ "Arcade Buttons": "Arkadeknapper",
+ "Pad style": "Pad-stil"
 }

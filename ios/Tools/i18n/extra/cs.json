@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld půltónů",
  "__NSMicrophoneUsageDescription": "Mikrofon se používá k nahrávání tvých vlastních zvuků.",
  "__NSPhotoLibraryAddUsageDescription": "Slouží k ukládání videí tvých vystoupení do Fotek.",
- "__NSBluetoothAlwaysUsageDescription": "Slouží k připojení Bluetooth MIDI klávesnic a kontrolerů."
+ "__NSBluetoothAlwaysUsageDescription": "Slouží k připojení Bluetooth MIDI klávesnic a kontrolerů.",
+ "Silicone": "Silikon",
+ "Arcade Buttons": "Arkádová tlačítka",
+ "Pad style": "Styl padů"
 }

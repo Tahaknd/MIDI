@@ -70,7 +70,8 @@ enum Names {
 
     static func padStyle(_ s: PadStyle) -> String {
         switch s {
-        case .rubber: return String(localized: "Rubber (dotted)")
+        case .rubber: return String(localized: "Silicone")
+        case .arcade: return String(localized: "Arcade Buttons")
         case .grid: return String(localized: "Backlit Grid")
         case .neon: return String(localized: "Neon")
         case .flat: return String(localized: "Flat Color")

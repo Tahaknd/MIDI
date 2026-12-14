@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld 個半音",
  "__NSMicrophoneUsageDescription": "麥克風用於錄製你自己的聲音。",
  "__NSPhotoLibraryAddUsageDescription": "用於將你的演奏影片儲存到「照片」。",
- "__NSBluetoothAlwaysUsageDescription": "用於連接藍牙 MIDI 鍵盤與控制器。"
+ "__NSBluetoothAlwaysUsageDescription": "用於連接藍牙 MIDI 鍵盤與控制器。",
+ "Silicone": "矽膠",
+ "Arcade Buttons": "街機按鈕",
+ "Pad style": "打擊墊樣式"
 }

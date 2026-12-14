@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld півтонів",
  "__NSMicrophoneUsageDescription": "Мікрофон використовується для запису твоїх власних звуків.",
  "__NSPhotoLibraryAddUsageDescription": "Використовується для збереження твоїх відео у Фото.",
- "__NSBluetoothAlwaysUsageDescription": "Використовується для підключення Bluetooth MIDI-клавіатур і контролерів."
+ "__NSBluetoothAlwaysUsageDescription": "Використовується для підключення Bluetooth MIDI-клавіатур і контролерів.",
+ "Silicone": "Силікон",
+ "Arcade Buttons": "Аркадні кнопки",
+ "Pad style": "Стиль пэдів"
 }

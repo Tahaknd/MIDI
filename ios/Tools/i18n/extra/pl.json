@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld półtonów",
  "__NSMicrophoneUsageDescription": "Mikrofon służy do nagrywania Twoich własnych dźwięków.",
  "__NSPhotoLibraryAddUsageDescription": "Służy do zapisywania wideo z Twoich występów w Zdjęciach.",
- "__NSBluetoothAlwaysUsageDescription": "Służy do łączenia klawiatur i kontrolerów Bluetooth MIDI."
+ "__NSBluetoothAlwaysUsageDescription": "Służy do łączenia klawiatur i kontrolerów Bluetooth MIDI.",
+ "Silicone": "Silikon",
+ "Arcade Buttons": "Przyciski arcade",
+ "Pad style": "Styl padów"
 }

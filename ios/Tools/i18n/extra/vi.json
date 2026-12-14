@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld nửa cung",
  "__NSMicrophoneUsageDescription": "Micro được dùng để thu âm thanh của riêng bạn.",
  "__NSPhotoLibraryAddUsageDescription": "Dùng để lưu video màn trình diễn của bạn vào Ảnh.",
- "__NSBluetoothAlwaysUsageDescription": "Dùng để kết nối bàn phím và bộ điều khiển Bluetooth MIDI."
+ "__NSBluetoothAlwaysUsageDescription": "Dùng để kết nối bàn phím và bộ điều khiển Bluetooth MIDI.",
+ "Silicone": "Silicone",
+ "Arcade Buttons": "Nút arcade",
+ "Pad style": "Kiểu pad"
 }

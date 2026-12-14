@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld semiton",
  "__NSMicrophoneUsageDescription": "Mikrofon digunakan untuk merakam bunyi anda sendiri.",
  "__NSPhotoLibraryAddUsageDescription": "Digunakan untuk menyimpan video persembahan anda ke Foto.",
- "__NSBluetoothAlwaysUsageDescription": "Digunakan untuk menyambung papan kekunci dan pengawal Bluetooth MIDI."
+ "__NSBluetoothAlwaysUsageDescription": "Digunakan untuk menyambung papan kekunci dan pengawal Bluetooth MIDI.",
+ "Silicone": "Silikon",
+ "Arcade Buttons": "Butang arked",
+ "Pad style": "Gaya pad"
 }

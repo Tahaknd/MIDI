@@ -262,5 +262,8 @@
  "± %lld semitones": "± %lld halve tonen",
  "__NSMicrophoneUsageDescription": "De microfoon wordt gebruikt om je eigen geluiden op te nemen.",
  "__NSPhotoLibraryAddUsageDescription": "Wordt gebruikt om je optreden-video's in Foto's te bewaren.",
- "__NSBluetoothAlwaysUsageDescription": "Wordt gebruikt om Bluetooth MIDI-keyboards en -controllers te verbinden."
+ "__NSBluetoothAlwaysUsageDescription": "Wordt gebruikt om Bluetooth MIDI-keyboards en -controllers te verbinden.",
+ "Silicone": "Siliconen",
+ "Arcade Buttons": "Arcadeknoppen",
+ "Pad style": "Padstijl"
 }

@@ -26,6 +26,9 @@ struct SettingsSheet: View {
                 }
 
                 Section("Pads") {
+                    Picker("Pad style", selection: $state.settings.padStyle) {
+                        ForEach(PadStyle.allCases, id: \.self) { Text(Names.padStyle($0)).tag($0) }
+                    }
                     Toggle("Haptic feedback", isOn: $state.settings.haptics)
                     Toggle("Send drums on MIDI channel 10", isOn: $state.settings.drumsOnChannel10)
                 }
