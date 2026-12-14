@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import MIDICore
 
 private struct PadRef: Identifiable { let column: Int; let row: Int; var id: Int { column * 8 + row } }
@@ -47,6 +48,12 @@ struct SoundpadArea: View {
             .frame(width: geo.size.width, height: geo.size.height)
         }
         .padding(10)
+        .onChange(of: state.demoOpen) { v in
+            if let v, v.hasPrefix("pad:") {
+                let n = v.dropFirst(4).split(separator: ",").compactMap { Int($0) }
+                if n.count == 2 { editing = PadRef(column: n[0], row: n[1]) }
+            }
+        }
         .sheet(item: $editing) { ref in
             PadSetupSheet(column: ref.column, row: ref.row, library: state.library, recorder: state.recorder)
         }
@@ -129,8 +136,12 @@ struct SoundpadGrid: UIViewRepresentable {
         v.sequencer = state.sequencer
         v.onTap = { [weak state] c, r, vel in state?.padDown(column: c, row: r, velocity: vel) }
         v.onRelease = { [weak state] c, r in state?.padUp(column: c, row: r) }
+        context.coordinator.cancel = state.hitFlash.sink { [weak v] c, r in v?.flashPad(column: c, row: r) }
         return v
     }
+
+    final class Coordinator { var cancel: AnyCancellable? }
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func updateUIView(_ v: SoundpadGridUIView, context: Context) {
         v.onEdit = onEdit

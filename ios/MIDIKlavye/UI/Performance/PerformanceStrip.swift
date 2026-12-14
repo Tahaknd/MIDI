@@ -6,8 +6,41 @@ struct PerformanceStrip: View {
     @EnvironmentObject var state: AppState
     @Binding var showMixer: Bool
     var compact: Bool
+    var stacked = false
 
     var body: some View {
+        if stacked {
+            VStack(spacing: 8) {
+                looper
+                HStack(spacing: 8) {
+                    FXSlider(title: "Filter", icon: "line.diagonal", value: $state.fxFilter, color: PadColors.column(2), compact: true, wide: true)
+                    FXSlider(title: "Delay", icon: "repeat", value: $state.fxDelay, color: PadColors.column(4), compact: true, wide: true)
+                    FXSlider(title: "Reverb", icon: "dot.radiowaves.left.and.right", value: $state.fxReverb, color: PadColors.column(5), compact: true, wide: true)
+                    mixerButton
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Color(hex: 0x0A0B0D))
+        } else {
+            rowBody
+        }
+    }
+
+    private var mixerButton: some View {
+        Button { showMixer = true } label: {
+            VStack(spacing: 3) {
+                Image(systemName: "slider.vertical.3").font(.system(size: compact ? 15 : 17, weight: .bold))
+                Text("Mixer").font(.system(size: compact ? 9 : 10, weight: .heavy))
+            }
+            .foregroundStyle(.white)
+            .frame(minWidth: compact || stacked ? 58 : 70, minHeight: height)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(hex: 0x1C1E23)))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var rowBody: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: compact ? 8 : 12) {
                 looper
@@ -65,7 +98,7 @@ struct PerformanceStrip: View {
                         .disabled(state.looperState != .idle || !state.looperLayers.isEmpty)
                         .accessibilityLabel(Text("\(b) bars"))
                     }
-                    Text("bars").font(.system(size: 9, weight: .bold)).opacity(0.5)
+                    Text("bars").font(.system(size: 9, weight: .bold)).opacity(0.5).fixedSize()
                 }
             }
             .foregroundStyle(.white)
@@ -161,6 +194,7 @@ struct FXSlider: View {
     @Binding var value: Float
     let color: UIColor
     var compact: Bool
+    var wide = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -176,7 +210,8 @@ struct FXSlider: View {
                 .accessibilityLabel(Text(title))
         }
         .padding(.horizontal, 10)
-        .frame(width: compact ? 120 : 150, height: compact ? 44 : 54)
+        .frame(width: wide ? nil : (compact ? 120 : 150), height: compact ? 44 : 54)
+        .frame(maxWidth: wide ? .infinity : nil)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(hex: 0x1C1E23)))
     }
 }

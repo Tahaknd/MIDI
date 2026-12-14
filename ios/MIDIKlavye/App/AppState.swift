@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UIKit
 import MIDICore
 
@@ -53,6 +54,9 @@ final class AppState: ObservableObject {
     var looperPadLayers: [[LooperPad]] = []
     var looperTakePads: [LooperPad] = []
     var lastLogBeat: Double = 0
+    let hitFlash = PassthroughSubject<(Int, Int), Never>()
+    /// Demo/ekran görüntüsü: açılacak ekran ("mixer", "help", "recordings", "pad:c,r")
+    @Published var demoOpen: String?
     @Published var showOnboarding = !UserDefaults.standard.bool(forKey: "onboarded.v1")
     @Published var editingPads = false
 
@@ -107,6 +111,7 @@ final class AppState: ObservableObject {
         if d.object(forKey: "uiMod") != nil { modulation = d.float(forKey: "uiMod") }
         if d.string(forKey: "uiKit") != nil || d.bool(forKey: "uiNoOnboarding") { showOnboarding = false }
         if d.bool(forKey: "selfTest") { Task { @MainActor in await SelfTest.run(self) } }
+        if d.string(forKey: "uiScene") != nil || d.bool(forKey: "uiDemo") { showOnboarding = false; Task { @MainActor in await Demo.run(self) } }
         if let k = d.string(forKey: "uiKit") { selectKit(k) }
         if let rows = d.string(forKey: "uiLaunch") {
             for (c, r) in rows.split(separator: ",").enumerated() { if let r = Int(r), r >= 0 { padDown(column: c, row: r) } }
@@ -394,6 +399,7 @@ final class AppState: ObservableObject {
 
     func padDown(column: Int, row: Int, velocity: Float = 0.9) {
         logHit(column: column, row: row)
+        hitFlash.send((column, row))
         guard (0..<8).contains(column), (0..<8).contains(row) else { return }
         if let o = override(column: column, row: row) {
             switch o.source {

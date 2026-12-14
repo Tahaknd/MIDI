@@ -10,10 +10,12 @@ struct ContentView: View {
     var body: some View {
         GeometryReader { geo in
             VStack(spacing: 0) {
-                ControlBar(showRecordings: $showRecordings, showSettings: $showSettings, compact: geo.size.height < 500)
+                let stacked = geo.size.width < 1100 && geo.size.height > geo.size.width
+                ControlBar(showRecordings: $showRecordings, showSettings: $showSettings, compact: geo.size.height < 500,
+                           stacked: stacked)
                 SoundpadArea()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                PerformanceStrip(showMixer: $showMixer, compact: geo.size.height < 500)
+                PerformanceStrip(showMixer: $showMixer, compact: geo.size.height < 500, stacked: stacked)
             }
             .background(RadialGradient(colors: [Color(hex: 0x1A1C22), Color(hex: 0x050507)], center: .center,
                                        startRadius: 0, endRadius: 900).ignoresSafeArea())
@@ -23,6 +25,10 @@ struct ContentView: View {
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .all)
+        .onChange(of: state.demoOpen) { v in
+            if v == "mixer" { showMixer = true }
+            if v == "recordings" { showRecordings = true }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsSheet(midi: state.midi)
         }

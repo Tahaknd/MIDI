@@ -135,6 +135,13 @@ final class SoundpadGridUIView: UIView {
         }
     }
 
+    /// Koddan çalınan vuruşlarda da padi parlat
+    func flashPad(column: Int, row: Int, strength: CGFloat = 0.9) {
+        let i = row * 8 + column
+        guard cells.indices.contains(i) else { return }
+        cells[i].flash(strength)
+    }
+
     func configure(faces: [PadFace], loopPads: [Bool], launched: [Int?], sounding: [Int?], editing: Bool) {
         self.launched = launched
         self.sounding = sounding
