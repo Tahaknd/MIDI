@@ -43,7 +43,7 @@ struct RecordingsSheet: View {
             .alert("Video", isPresented: Binding(get: { exportError != nil }, set: { if !$0 { exportError = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: { Text(exportError ?? "") }
-            .sheet(item: Binding(get: { videoURL.map(VideoItem.init) }, set: { if $0 == nil { videoURL = nil } })) { v in
+            .sheet(item: Binding(get: { videoURL.map(VideoItem.init) }, set: { if $0 == nil { videoURL = nil } }), onDismiss: { ReviewPrompter.record(.videoShared) }) { v in
                 ActivityView(items: [v.url])
             }
             .overlay {

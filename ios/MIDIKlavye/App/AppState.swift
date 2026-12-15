@@ -606,6 +606,7 @@ final class AppState: ObservableObject {
         if isRecording {
             audio.stopCapture()
             isRecording = false
+            let duration = recordingStarted.map { Date().timeIntervalSince($0) } ?? 0
             recordingStarted = nil
             logTimer?.invalidate()
             logTimer = nil
@@ -617,6 +618,7 @@ final class AppState: ObservableObject {
             recordingURL = nil
             recordings.reload()
             lastSavedRecording = recordings.items.first?.url
+            ReviewPrompter.record(.recordingSaved(seconds: duration))
         } else {
             recordings.stop()
             let url = recordings.newURL()
